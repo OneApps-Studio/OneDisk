@@ -3,20 +3,20 @@
 import PackageDescription
 
 let package = Package(
-    name: "RadixCore",
+    name: "OneDiskCore",
     platforms: [
         .macOS("14.0")
     ],
     products: [
         .library(
-            name: "RadixCore",
-            targets: ["RadixCore"]
+            name: "OneDiskCore",
+            targets: ["OneDiskCore"]
         )
     ],
     targets: [
         .target(
-            name: "RadixCore",
-            path: "Radix",
+            name: "OneDiskCore",
+            path: "OneDisk",
             exclude: [
                 "App",
                 "AppIcon.icon",
@@ -27,17 +27,28 @@ let package = Package(
                 "Info.plist",
                 "Interface.xcstrings",
                 "Localizable.xcstrings",
-                "RadixApp.swift",
+                "OneDiskApp.swift",
                 "Shared"
             ],
             sources: [
                 "Models/FileNodeActions.swift",
                 "Models/FileNodeRecord.swift",
                 "Models/FileTreeStore.swift",
+                "Models/GrowthAnalysis.swift",
+                "Models/GrowthChange.swift",
+                "Models/GrowthNodeRecord.swift",
+                "Models/GrowthSnapshotRecord.swift",
                 "Models/ScanProgress.swift",
                 "Models/ScanSnapshot.swift",
                 "Models/ScanTarget.swift",
                 "Models/TrashSafetyPolicy.swift",
+                "Models/WorkspaceMode.swift",
+                "CleanupKit/CleanupAdvisor.swift",
+                "CleanupKit/CleanupAnalysisService.swift",
+                "CleanupKit/CleanupCatalog.swift",
+                "CleanupKit/CleanupRisk.swift",
+                "CleanupKit/CleanupRule.swift",
+                "CleanupKit/CleanupSuggestion.swift",
                 "Services/AtomicDirectoryParallelSummary.swift",
                 "Services/AtomicDirectorySummaryPool.swift",
                 "Services/AtomicDirectorySummaryProbe.swift",
@@ -58,10 +69,16 @@ let package = Package(
                 "Services/FileBrowserSorting.swift",
                 "Services/FileSizeFormatter.swift",
                 "Services/FileSystemEventHistory.swift",
+                "Services/GrowthAnalysisService.swift",
+                "Services/GrowthAnalyzer.swift",
+                "Services/GrowthHistoryStore.swift",
+                "Services/GrowthHistoryStoring.swift",
                 "Services/HardLinkDeduplicator.swift",
                 "Services/HardLinkIdentityOwnerAccumulator.swift",
                 "Services/IncrementalRescanPlanner.swift",
                 "Services/IncrementalScanService.swift",
+                "Services/InMemoryGrowthHistoryStore.swift",
+                "Services/OneDiskReportService.swift",
                 "Services/PackageClassifier.swift",
                 "Services/QuickLookIntegration.swift",
                 "Services/RecentTargetStore.swift",
@@ -114,9 +131,9 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "RadixCoreTests",
-            dependencies: ["RadixCore"],
-            path: "RadixCoreTests"
+            name: "OneDiskCoreTests",
+            dependencies: ["OneDiskCore"],
+            path: "OneDiskCoreTests"
         )
     ]
 )

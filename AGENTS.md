@@ -2,7 +2,7 @@
 
 ## Project
 
-Radix is a native macOS 14+ disk-space analyzer built with Swift 6.2,
+OneDisk is a native macOS 14+ disk-space analyzer built with Swift 6.2,
 SwiftUI, and Xcode 26+.
 
 Preserve these product guarantees:
@@ -15,16 +15,16 @@ Prefer SwiftUI for UI. Use AppKit only when required for macOS system integratio
 
 ## Architecture and task routing
 
-- Scanner or data behavior: `Radix/Services/`, `Radix/Models/`
-- Tree and indexing: `Radix/Models/FileTreeStore.swift`
-- App coordination, navigation, or selection: `Radix/ViewModels/AppModel.swift`
-- Search and sorting: `Radix/Services/FileBrowserModel.swift`
+- Scanner or data behavior: `OneDisk/Services/`, `OneDisk/Models/`
+- Tree and indexing: `OneDisk/Models/FileTreeStore.swift`
+- App coordination, navigation, or selection: `OneDisk/ViewModels/AppModel.swift`
+- Search and sorting: `OneDisk/Services/FileBrowserModel.swift`
 - Sunburst or treemap layout: the corresponding geometry/chart model in
-  `Radix/Services/`
-- Feature UI: `Radix/Features/`
-- Tests: `RadixCoreTests/`
+  `OneDisk/Services/`
+- Feature UI: `OneDisk/Features/`
+- Tests: `OneDiskCoreTests/`
 
-`Package.swift` defines the non-UI `RadixCore` target. When adding or moving a
+`Package.swift` defines the non-UI `OneDiskCore` target. When adding or moving a
 non-UI Swift file, update its explicit source list. The Xcode project builds
 the complete app.
 
@@ -35,8 +35,8 @@ the complete app.
   search, and formatting changes.
 - Add new user-facing text to the appropriate `.xcstrings` catalog for every
   supported locale: `en`, `de`, `es`, `fr`, `it`, and `zh-Hans`.
-- Avoid new dependencies unless clearly justified. `RadixCore` has none.
-- Sparkle is managed through Xcode Swift Package Manager; never vendor it.
+- Avoid new dependencies unless clearly justified. `OneDiskCore` has none.
+- Keep release updates explicit until OneDisk has its own signed update feed.
 - Use current documentation for version-sensitive Apple or external APIs.
 
 ## Validation
@@ -47,7 +47,7 @@ Run core tests:
 
 Build the complete app:
 
-    xcodebuild -project Radix.xcodeproj -scheme Radix \
+    xcodebuild -project OneDisk.xcodeproj -scheme OneDisk \
       -configuration Debug -destination 'platform=macOS' build
 
 Use small, focused Conventional Commits and Conventional Commit PR titles.
