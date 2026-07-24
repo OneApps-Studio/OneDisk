@@ -8,33 +8,38 @@ struct GrowthListView: View {
 
     var body: some View {
         List(nodes) { node in
-            Button {
-                select(node.id)
-            } label: {
-                HStack(spacing: 10) {
-                    Image(systemName: node.systemImageName)
-                        .foregroundStyle(node.isDirectory ? Color.accentColor : Color.secondary)
+            HStack(spacing: 10) {
+                Button {
+                    select(node.id)
+                } label: {
+                    HStack(spacing: 10) {
+                        Image(systemName: node.systemImageName)
+                            .foregroundStyle(node.isDirectory ? Color.accentColor : Color.secondary)
 
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(node.name)
-                            .lineLimit(1)
-                        Text(signedSize(deltaByPath[node.url.standardizedFileURL.path] ?? 0))
-                            .font(.caption)
-                            .foregroundStyle(.green)
-                    }
-
-                    Spacer()
-
-                    if node.isDirectory {
-                        Button("Enter Folder", systemImage: "chevron.right") {
-                            enter(node.id)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(node.name)
+                                .lineLimit(1)
+                            Text(signedSize(deltaByPath[node.url.standardizedFileURL.path] ?? 0))
+                                .font(.caption)
+                                .foregroundStyle(.green)
                         }
-                        .labelStyle(.iconOnly)
-                        .buttonStyle(.plain)
+
+                        Spacer()
                     }
+                    .contentShape(Rectangle())
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                .buttonStyle(.plain)
+
+                if node.isDirectory {
+                    Button("Enter Folder", systemImage: "chevron.right") {
+                        enter(node.id)
+                    }
+                    .labelStyle(.iconOnly)
+                    .buttonStyle(.plain)
                 }
             }
-            .buttonStyle(.plain)
+            .accessibilityElement(children: .contain)
         }
         .listStyle(.inset)
     }

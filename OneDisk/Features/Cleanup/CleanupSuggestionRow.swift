@@ -57,6 +57,7 @@ struct CleanupSuggestionRow: View {
             }
         }
         .padding(.vertical, 6)
+        .accessibilityElement(children: .contain)
     }
 
     private var riskColor: Color {
