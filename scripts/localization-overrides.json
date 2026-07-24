@@ -1,0 +1,452 @@
+{
+  "translations": {
+    "%lld items moved to Trash": {
+      "de": "%lld Elemente in den Papierkorb verschoben",
+      "es": "%lld elementos movidos a la papelera",
+      "fr": "%lld éléments déplacés vers la Corbeille",
+      "it": "%lld elementi spostati nel Cestino",
+      "zh-Hans": "%lld 项已移到废纸篓"
+    },
+    "%lld selected": {
+      "de": "%lld ausgewählt",
+      "es": "%lld seleccionados",
+      "fr": "%lld sélectionnés",
+      "it": "%lld selezionati",
+      "zh-Hans": "已选择 %lld 项"
+    },
+    "Clean %@": {
+      "de": "%@ bereinigen",
+      "es": "Limpiar %@",
+      "fr": "Nettoyer %@",
+      "it": "Pulisci %@",
+      "zh-Hans": "清理 %@"
+    },
+    "Cleanup Needs Attention": {
+      "de": "Bereinigung erfordert Aufmerksamkeit",
+      "es": "La limpieza requiere atención",
+      "fr": "Le nettoyage nécessite votre attention",
+      "it": "La pulizia richiede attenzione",
+      "zh-Hans": "清理需要处理"
+    },
+    "Cleanup finished, but the verification scan failed: %@": {
+      "de": "Die Bereinigung ist abgeschlossen, aber der Prüfscan ist fehlgeschlagen: %@",
+      "es": "La limpieza terminó, pero falló el análisis de verificación: %@",
+      "fr": "Le nettoyage est terminé, mais l’analyse de vérification a échoué : %@",
+      "it": "La pulizia è terminata, ma la scansione di verifica non è riuscita: %@",
+      "zh-Hans": "清理已完成，但复核扫描失败：%@"
+    },
+    "Cleanup was cancelled.": {
+      "de": "Die Bereinigung wurde abgebrochen.",
+      "es": "La limpieza se canceló.",
+      "fr": "Le nettoyage a été annulé.",
+      "it": "La pulizia è stata annullata.",
+      "zh-Hans": "清理已取消。"
+    },
+    "Close %@ and scan again before cleaning.": {
+      "de": "Beende %@ und scanne vor der Bereinigung erneut.",
+      "es": "Cierra %@ y vuelve a analizar antes de limpiar.",
+      "fr": "Fermez %@ et relancez l’analyse avant le nettoyage.",
+      "it": "Chiudi %@ ed esegui una nuova scansione prima della pulizia.",
+      "zh-Hans": "请关闭 %@，重新扫描后再清理。"
+    },
+    "Current scan": {
+      "de": "Aktueller Scan",
+      "es": "Análisis actual",
+      "fr": "Analyse actuelle",
+      "it": "Scansione attuale",
+      "zh-Hans": "当前扫描"
+    },
+    "Disks": {
+      "de": "Datenträger",
+      "es": "Discos",
+      "fr": "Disques",
+      "it": "Dischi",
+      "zh-Hans": "磁盘"
+    },
+    "Estimated %@. Physical APFS recovery could not be measured.": {
+      "de": "Geschätzt %@. Die physische APFS-Freigabe konnte nicht gemessen werden.",
+      "es": "Estimado: %@. No se pudo medir la recuperación física de APFS.",
+      "fr": "Estimation : %@. La récupération physique APFS n’a pas pu être mesurée.",
+      "it": "Stima: %@. Non è stato possibile misurare il recupero fisico APFS.",
+      "zh-Hans": "估算 %@。无法测量 APFS 实际释放空间。"
+    },
+    "Estimated %@; available space changed by %@.": {
+      "de": "Geschätzt %@; der verfügbare Speicher änderte sich um %@.",
+      "es": "Estimado: %@; el espacio disponible cambió en %@.",
+      "fr": "Estimation : %@ ; l’espace disponible a varié de %@.",
+      "it": "Stima: %@; lo spazio disponibile è cambiato di %@.",
+      "zh-Hans": "估算 %@；可用空间变化了 %@。"
+    },
+    "Estimated Safe Cleanup": {
+      "de": "Geschätzte sichere Bereinigung",
+      "es": "Limpieza segura estimada",
+      "fr": "Nettoyage sûr estimé",
+      "it": "Pulizia sicura stimata",
+      "zh-Hans": "预计可安全清理"
+    },
+    "Finding safe cleanup candidates…": {
+      "de": "Sichere Bereinigungskandidaten werden gesucht …",
+      "es": "Buscando candidatos seguros para limpiar…",
+      "fr": "Recherche de candidats sûrs au nettoyage…",
+      "it": "Ricerca di elementi sicuri da pulire…",
+      "zh-Hans": "正在查找可安全清理的项目…"
+    },
+    "Incomplete Measurements": {
+      "de": "Unvollständige Messungen",
+      "es": "Mediciones incompletas",
+      "fr": "Mesures incomplètes",
+      "it": "Misurazioni incomplete",
+      "zh-Hans": "测量不完整"
+    },
+    "Macintosh HD": {
+      "de": "Macintosh HD",
+      "es": "Macintosh HD",
+      "fr": "Macintosh HD",
+      "it": "Macintosh HD",
+      "zh-Hans": "Macintosh HD"
+    },
+    "Measuring only known cache locations without scanning personal folders.": {
+      "de": "Es werden nur bekannte Cache-Orte gemessen, persönliche Ordner werden nicht gescannt.",
+      "es": "Solo se miden ubicaciones de caché conocidas, sin analizar carpetas personales.",
+      "fr": "Seuls les emplacements de cache connus sont mesurés, sans analyser les dossiers personnels.",
+      "it": "Vengono misurate solo le cache note, senza esaminare le cartelle personali.",
+      "zh-Hans": "仅测量已知缓存位置，不扫描个人文件夹。"
+    },
+    "Move Selected Caches to Trash?": {
+      "de": "Ausgewählte Caches in den Papierkorb verschieben?",
+      "es": "¿Mover las cachés seleccionadas a la papelera?",
+      "fr": "Déplacer les caches sélectionnés vers la Corbeille ?",
+      "it": "Spostare le cache selezionate nel Cestino?",
+      "zh-Hans": "将所选缓存移到废纸篓？"
+    },
+    "Moved to Trash, never permanently deleted": {
+      "de": "In den Papierkorb verschoben, nie dauerhaft gelöscht",
+      "es": "Se mueve a la papelera, nunca se elimina de forma permanente",
+      "fr": "Déplacé vers la Corbeille, jamais supprimé définitivement",
+      "it": "Spostato nel Cestino, mai eliminato definitivamente",
+      "zh-Hans": "只移到废纸篓，绝不永久删除"
+    },
+    "Moving selected caches to Trash…": {
+      "de": "Ausgewählte Caches werden in den Papierkorb verschoben …",
+      "es": "Moviendo las cachés seleccionadas a la papelera…",
+      "fr": "Déplacement des caches sélectionnés vers la Corbeille…",
+      "it": "Spostamento delle cache selezionate nel Cestino…",
+      "zh-Hans": "正在将所选缓存移到废纸篓…"
+    },
+    "Needs Your Review": {
+      "de": "Deine Prüfung erforderlich",
+      "es": "Requiere tu revisión",
+      "fr": "Votre vérification est requise",
+      "it": "Richiede la tua verifica",
+      "zh-Hans": "需要你确认"
+    },
+    "No Safe Cleanup Needed": {
+      "de": "Keine sichere Bereinigung erforderlich",
+      "es": "No hace falta una limpieza segura",
+      "fr": "Aucun nettoyage sûr nécessaire",
+      "it": "Nessuna pulizia sicura necessaria",
+      "zh-Hans": "无需安全清理"
+    },
+    "No eligible item was found in the known cache catalog.": {
+      "de": "Im bekannten Cache-Katalog wurde kein geeignetes Element gefunden.",
+      "es": "No se encontró ningún elemento apto en el catálogo de cachés conocidas.",
+      "fr": "Aucun élément admissible n’a été trouvé dans le catalogue de caches connus.",
+      "it": "Non è stato trovato alcun elemento idoneo nel catalogo delle cache note.",
+      "zh-Hans": "已知缓存目录中未发现符合条件的项目。"
+    },
+    "No matching cache was found.": {
+      "de": "Kein passender Cache gefunden.",
+      "es": "No se encontró ninguna caché coincidente.",
+      "fr": "Aucun cache correspondant n’a été trouvé.",
+      "it": "Non è stata trovata alcuna cache corrispondente.",
+      "zh-Hans": "未发现匹配的缓存。"
+    },
+    "One click for known, regenerable caches. Personal data and broad application folders stay protected.": {
+      "de": "Ein Klick für bekannte, wiederherstellbare Caches. Persönliche Daten und allgemeine App-Ordner bleiben geschützt.",
+      "es": "Un clic para cachés conocidas y regenerables. Los datos personales y las carpetas generales de apps permanecen protegidos.",
+      "fr": "Un clic pour les caches connus et régénérables. Les données personnelles et les dossiers d’app généraux restent protégés.",
+      "it": "Un clic per le cache note e rigenerabili. I dati personali e le cartelle generiche delle app restano protetti.",
+      "zh-Hans": "一键清理已知、可再生成的缓存。个人数据和宽泛的应用文件夹始终受保护。"
+    },
+    "OneDisk is revalidating identities and will verify available space afterward.": {
+      "de": "OneDisk prüft die Identitäten erneut und kontrolliert anschließend den verfügbaren Speicher.",
+      "es": "OneDisk vuelve a validar las identidades y comprobará después el espacio disponible.",
+      "fr": "OneDisk revalide les identités et vérifiera ensuite l’espace disponible.",
+      "it": "OneDisk sta riconvalidando le identità e verificherà poi lo spazio disponibile.",
+      "zh-Hans": "OneDisk 正在重新校验文件身份，之后会复核可用空间。"
+    },
+    "OneDisk will revalidate every path and move eligible items to the Trash. The estimate may differ from physical space recovered on APFS.": {
+      "de": "OneDisk prüft jeden Pfad erneut und verschiebt geeignete Elemente in den Papierkorb. Die Schätzung kann vom physisch auf APFS freigegebenen Speicher abweichen.",
+      "es": "OneDisk volverá a validar cada ruta y moverá los elementos aptos a la papelera. La estimación puede diferir del espacio físico recuperado en APFS.",
+      "fr": "OneDisk revalidera chaque chemin et déplacera les éléments admissibles vers la Corbeille. L’estimation peut différer de l’espace physique récupéré sur APFS.",
+      "it": "OneDisk riconvaliderà ogni percorso e sposterà gli elementi idonei nel Cestino. La stima può differire dallo spazio fisico recuperato su APFS.",
+      "zh-Hans": "OneDisk 会重新校验每个路径，并将符合条件的项目移到废纸篓。估算值可能与 APFS 实际释放空间不同。"
+    },
+    "Open Trash": {
+      "de": "Papierkorb öffnen",
+      "es": "Abrir papelera",
+      "fr": "Ouvrir la Corbeille",
+      "it": "Apri Cestino",
+      "zh-Hans": "打开废纸篓"
+    },
+    "Personal data and high-risk locations are excluded from cleanup scans.": {
+      "de": "Persönliche Daten und riskante Orte sind von Bereinigungsscans ausgeschlossen.",
+      "es": "Los datos personales y las ubicaciones de alto riesgo se excluyen de los análisis de limpieza.",
+      "fr": "Les données personnelles et les emplacements à haut risque sont exclus des analyses de nettoyage.",
+      "it": "I dati personali e le posizioni ad alto rischio sono esclusi dalle scansioni di pulizia.",
+      "zh-Hans": "个人数据和高风险位置不会进入清理扫描。"
+    },
+    "Protected by OneDisk": {
+      "de": "Von OneDisk geschützt",
+      "es": "Protegido por OneDisk",
+      "fr": "Protégé par OneDisk",
+      "it": "Protetto da OneDisk",
+      "zh-Hans": "受 OneDisk 保护"
+    },
+    "Ready to Find Safe Caches": {
+      "de": "Bereit, sichere Caches zu finden",
+      "es": "Listo para buscar cachés seguras",
+      "fr": "Prêt à rechercher des caches sûrs",
+      "it": "Pronto a trovare cache sicure",
+      "zh-Hans": "可以开始查找安全缓存"
+    },
+    "Reviews every selected path again before moving it to the Trash.": {
+      "de": "Prüft jeden ausgewählten Pfad erneut, bevor er in den Papierkorb verschoben wird.",
+      "es": "Vuelve a revisar cada ruta seleccionada antes de moverla a la papelera.",
+      "fr": "Revérifie chaque chemin sélectionné avant de le déplacer vers la Corbeille.",
+      "it": "Ricontrolla ogni percorso selezionato prima di spostarlo nel Cestino.",
+      "zh-Hans": "移到废纸篓前会再次检查每个所选路径。"
+    },
+    "Safe Cleanup": {
+      "de": "Sichere Bereinigung",
+      "es": "Limpieza segura",
+      "fr": "Nettoyage sûr",
+      "it": "Pulizia sicura",
+      "zh-Hans": "安全清理"
+    },
+    "Safe to Regenerate": {
+      "de": "Sicher wiederherstellbar",
+      "es": "Seguro de regenerar",
+      "fr": "Régénération sûre",
+      "it": "Rigenerabile in sicurezza",
+      "zh-Hans": "可安全再生成"
+    },
+    "Scan Again": {
+      "de": "Erneut scannen",
+      "es": "Volver a analizar",
+      "fr": "Analyser à nouveau",
+      "it": "Scansiona di nuovo",
+      "zh-Hans": "重新扫描"
+    },
+    "Scan for Cleanup": {
+      "de": "Für Bereinigung scannen",
+      "es": "Analizar para limpiar",
+      "fr": "Analyser pour nettoyer",
+      "it": "Scansiona per la pulizia",
+      "zh-Hans": "扫描清理项目"
+    },
+    "Select %@": {
+      "de": "%@ auswählen",
+      "es": "Seleccionar %@",
+      "fr": "Sélectionner %@",
+      "it": "Seleziona %@",
+      "zh-Hans": "选择 %@"
+    },
+    "Selected by default. These caches can be downloaded or rebuilt.": {
+      "de": "Standardmäßig ausgewählt. Diese Caches können erneut geladen oder aufgebaut werden.",
+      "es": "Seleccionadas de forma predeterminada. Estas cachés pueden descargarse o reconstruirse.",
+      "fr": "Sélectionnés par défaut. Ces caches peuvent être retéléchargés ou reconstruits.",
+      "it": "Selezionate per impostazione predefinita. Queste cache possono essere riscaricate o ricostruite.",
+      "zh-Hans": "默认选中。这些缓存可以重新下载或重新生成。"
+    },
+    "Shared downloads and browser runtimes are never selected automatically.": {
+      "de": "Gemeinsam genutzte Downloads und Browser-Laufzeiten werden nie automatisch ausgewählt.",
+      "es": "Las descargas compartidas y los entornos de navegador nunca se seleccionan automáticamente.",
+      "fr": "Les téléchargements partagés et les environnements de navigateur ne sont jamais sélectionnés automatiquement.",
+      "it": "I download condivisi e i runtime del browser non vengono mai selezionati automaticamente.",
+      "zh-Hans": "共享下载内容和浏览器运行时绝不会自动选中。"
+    },
+    "Symbolic links are never cleanup candidates.": {
+      "de": "Symbolische Links sind niemals Bereinigungskandidaten.",
+      "es": "Los enlaces simbólicos nunca son candidatos de limpieza.",
+      "fr": "Les liens symboliques ne sont jamais proposés au nettoyage.",
+      "it": "I collegamenti simbolici non sono mai candidati alla pulizia.",
+      "zh-Hans": "符号链接绝不会作为清理候选。"
+    },
+    "The item at %@ changed after the scan. Scan again before cleaning.": {
+      "de": "Das Element unter %@ wurde nach dem Scan geändert. Scanne vor der Bereinigung erneut.",
+      "es": "El elemento de %@ cambió después del análisis. Vuelve a analizar antes de limpiar.",
+      "fr": "L’élément à %@ a changé après l’analyse. Relancez l’analyse avant le nettoyage.",
+      "it": "L’elemento in %@ è cambiato dopo la scansione. Esegui una nuova scansione prima della pulizia.",
+      "zh-Hans": "%@ 中的项目在扫描后发生了变化。请重新扫描后再清理。"
+    },
+    "The item at %@ is outside its declared cleanup rule.": {
+      "de": "Das Element unter %@ liegt außerhalb seiner deklarierten Bereinigungsregel.",
+      "es": "El elemento de %@ está fuera de su regla de limpieza declarada.",
+      "fr": "L’élément à %@ se trouve hors de sa règle de nettoyage déclarée.",
+      "it": "L’elemento in %@ non rientra nella regola di pulizia dichiarata.",
+      "zh-Hans": "%@ 中的项目超出了声明的清理规则范围。"
+    },
+    "The protected item at %@ cannot be cleaned.": {
+      "de": "Das geschützte Element unter %@ kann nicht bereinigt werden.",
+      "es": "El elemento protegido de %@ no se puede limpiar.",
+      "fr": "L’élément protégé à %@ ne peut pas être nettoyé.",
+      "it": "L’elemento protetto in %@ non può essere pulito.",
+      "zh-Hans": "无法清理 %@ 中的受保护项目。"
+    },
+    "The targeted scan checks only known cache locations.": {
+      "de": "Der gezielte Scan prüft nur bekannte Cache-Orte.",
+      "es": "El análisis dirigido solo comprueba ubicaciones de caché conocidas.",
+      "fr": "L’analyse ciblée vérifie uniquement les emplacements de cache connus.",
+      "it": "La scansione mirata controlla solo le posizioni di cache note.",
+      "zh-Hans": "定向扫描只检查已知缓存位置。"
+    },
+    "These paths were skipped instead of reusing stale or uncertain sizes.": {
+      "de": "Diese Pfade wurden übersprungen, statt veraltete oder unsichere Größen wiederzuverwenden.",
+      "es": "Estas rutas se omitieron en vez de reutilizar tamaños obsoletos o inciertos.",
+      "fr": "Ces chemins ont été ignorés plutôt que de réutiliser des tailles obsolètes ou incertaines.",
+      "it": "Questi percorsi sono stati ignorati invece di riutilizzare dimensioni obsolete o incerte.",
+      "zh-Hans": "这些路径已跳过，不会复用过期或不确定的大小。"
+    },
+    "Cargo Download Cache": {
+      "de": "Cargo-Download-Cache",
+      "es": "Caché de descargas de Cargo",
+      "fr": "Cache de téléchargements Cargo",
+      "it": "Cache download Cargo",
+      "zh-Hans": "Cargo 下载缓存"
+    },
+    "Downloaded Rust crates that Cargo can fetch again.": {
+      "de": "Heruntergeladene Rust-Crates, die Cargo erneut abrufen kann.",
+      "es": "Crates de Rust descargados que Cargo puede volver a obtener.",
+      "fr": "Crates Rust téléchargés que Cargo peut récupérer à nouveau.",
+      "it": "Crate Rust scaricati che Cargo può recuperare di nuovo.",
+      "zh-Hans": "Cargo 可重新获取的 Rust crate 下载缓存。"
+    },
+    "pip Download Cache": {
+      "de": "pip-Download-Cache",
+      "es": "Caché de descargas de pip",
+      "fr": "Cache de téléchargements pip",
+      "it": "Cache download pip",
+      "zh-Hans": "pip 下载缓存"
+    },
+    "Downloaded Python packages that pip can fetch again.": {
+      "de": "Heruntergeladene Python-Pakete, die pip erneut abrufen kann.",
+      "es": "Paquetes de Python descargados que pip puede volver a obtener.",
+      "fr": "Paquets Python téléchargés que pip peut récupérer à nouveau.",
+      "it": "Pacchetti Python scaricati che pip può recuperare di nuovo.",
+      "zh-Hans": "pip 可重新获取的 Python 软件包下载缓存。"
+    },
+    "Gradle Build Cache": {
+      "de": "Gradle-Build-Cache",
+      "es": "Caché de compilación de Gradle",
+      "fr": "Cache de build Gradle",
+      "it": "Cache di build Gradle",
+      "zh-Hans": "Gradle 构建缓存"
+    },
+    "Gradle dependency and build caches that can be regenerated.": {
+      "de": "Gradle-Abhängigkeits- und Build-Caches, die neu erzeugt werden können.",
+      "es": "Cachés de dependencias y compilación de Gradle que pueden regenerarse.",
+      "fr": "Caches de dépendances et de build Gradle pouvant être régénérés.",
+      "it": "Cache delle dipendenze e di build Gradle che possono essere rigenerate.",
+      "zh-Hans": "可重新生成的 Gradle 依赖与构建缓存。"
+    },
+    "Gradle Wrapper Downloads": {
+      "de": "Gradle-Wrapper-Downloads",
+      "es": "Descargas de Gradle Wrapper",
+      "fr": "Téléchargements Gradle Wrapper",
+      "it": "Download Gradle Wrapper",
+      "zh-Hans": "Gradle Wrapper 下载"
+    },
+    "Downloaded Gradle distributions that the wrapper can fetch again.": {
+      "de": "Heruntergeladene Gradle-Distributionen, die der Wrapper erneut abrufen kann.",
+      "es": "Distribuciones de Gradle descargadas que el wrapper puede volver a obtener.",
+      "fr": "Distributions Gradle téléchargées que le wrapper peut récupérer à nouveau.",
+      "it": "Distribuzioni Gradle scaricate che il wrapper può recuperare di nuovo.",
+      "zh-Hans": "Wrapper 可重新获取的 Gradle 发行版下载缓存。"
+    },
+    "Swift Package Manager Cache": {
+      "de": "Swift-Package-Manager-Cache",
+      "es": "Caché de Swift Package Manager",
+      "fr": "Cache Swift Package Manager",
+      "it": "Cache Swift Package Manager",
+      "zh-Hans": "Swift Package Manager 缓存"
+    },
+    "Downloaded Swift package data that SwiftPM can fetch again.": {
+      "de": "Heruntergeladene Swift-Paketdaten, die SwiftPM erneut abrufen kann.",
+      "es": "Datos de paquetes Swift descargados que SwiftPM puede volver a obtener.",
+      "fr": "Données de paquets Swift téléchargées que SwiftPM peut récupérer à nouveau.",
+      "it": "Dati dei pacchetti Swift scaricati che SwiftPM può recuperare di nuovo.",
+      "zh-Hans": "SwiftPM 可重新获取的 Swift 软件包下载缓存。"
+    },
+    "CocoaPods Cache": {
+      "de": "CocoaPods-Cache",
+      "es": "Caché de CocoaPods",
+      "fr": "Cache CocoaPods",
+      "it": "Cache CocoaPods",
+      "zh-Hans": "CocoaPods 缓存"
+    },
+    "Downloaded pod archives that CocoaPods can fetch again.": {
+      "de": "Heruntergeladene Pod-Archive, die CocoaPods erneut abrufen kann.",
+      "es": "Archivos de pods descargados que CocoaPods puede volver a obtener.",
+      "fr": "Archives de pods téléchargées que CocoaPods peut récupérer à nouveau.",
+      "it": "Archivi pod scaricati che CocoaPods può recuperare di nuovo.",
+      "zh-Hans": "CocoaPods 可重新获取的 pod 下载归档。"
+    },
+    "Codex Temporary Cache": {
+      "de": "Temporärer Codex-Cache",
+      "es": "Caché temporal de Codex",
+      "fr": "Cache temporaire Codex",
+      "it": "Cache temporanea Codex",
+      "zh-Hans": "Codex 临时缓存"
+    },
+    "Temporary Codex files. Sessions, memory, configuration, and history are excluded.": {
+      "de": "Temporäre Codex-Dateien. Sitzungen, Speicher, Konfiguration und Verlauf sind ausgeschlossen.",
+      "es": "Archivos temporales de Codex. Se excluyen las sesiones, la memoria, la configuración y el historial.",
+      "fr": "Fichiers temporaires Codex. Les sessions, la mémoire, la configuration et l’historique sont exclus.",
+      "it": "File temporanei di Codex. Sessioni, memoria, configurazione e cronologia sono esclusi.",
+      "zh-Hans": "Codex 临时文件，不包含会话、记忆、配置和历史记录。"
+    },
+    "Codex Download Cache": {
+      "de": "Codex-Download-Cache",
+      "es": "Caché de descargas de Codex",
+      "fr": "Cache de téléchargements Codex",
+      "it": "Cache download Codex",
+      "zh-Hans": "Codex 下载缓存"
+    },
+    "Regenerable Codex cache data. Sessions, memory, configuration, and history are excluded.": {
+      "de": "Wiederherstellbare Codex-Cache-Daten. Sitzungen, Speicher, Konfiguration und Verlauf sind ausgeschlossen.",
+      "es": "Datos de caché de Codex regenerables. Se excluyen las sesiones, la memoria, la configuración y el historial.",
+      "fr": "Données de cache Codex régénérables. Les sessions, la mémoire, la configuration et l’historique sont exclus.",
+      "it": "Dati di cache Codex rigenerabili. Sessioni, memoria, configurazione e cronologia sono esclusi.",
+      "zh-Hans": "可再生成的 Codex 缓存数据，不包含会话、记忆、配置和历史记录。"
+    },
+    "Cursor App Cache": {
+      "de": "Cursor-App-Cache",
+      "es": "Caché de la app Cursor",
+      "fr": "Cache de l’app Cursor",
+      "it": "Cache dell’app Cursor",
+      "zh-Hans": "Cursor 应用缓存"
+    },
+    "Cursor application cache. User settings, projects, history, and extensions are excluded.": {
+      "de": "Cursor-App-Cache. Benutzereinstellungen, Projekte, Verlauf und Erweiterungen sind ausgeschlossen.",
+      "es": "Caché de la aplicación Cursor. Se excluyen los ajustes, proyectos, historial y extensiones del usuario.",
+      "fr": "Cache de l’application Cursor. Les réglages utilisateur, projets, historique et extensions sont exclus.",
+      "it": "Cache dell’applicazione Cursor. Impostazioni utente, progetti, cronologia ed estensioni sono esclusi.",
+      "zh-Hans": "Cursor 应用缓存，不包含用户设置、项目、历史记录和扩展。"
+    },
+    "Cursor Code Cache": {
+      "de": "Cursor-Code-Cache",
+      "es": "Caché de código de Cursor",
+      "fr": "Cache de code Cursor",
+      "it": "Cache del codice Cursor",
+      "zh-Hans": "Cursor 代码缓存"
+    },
+    "Cursor compiled code cache. User settings, projects, history, and extensions are excluded.": {
+      "de": "Cache für kompilierten Cursor-Code. Benutzereinstellungen, Projekte, Verlauf und Erweiterungen sind ausgeschlossen.",
+      "es": "Caché de código compilado de Cursor. Se excluyen los ajustes, proyectos, historial y extensiones del usuario.",
+      "fr": "Cache de code compilé Cursor. Les réglages utilisateur, projets, historique et extensions sont exclus.",
+      "it": "Cache del codice compilato di Cursor. Impostazioni utente, progetti, cronologia ed estensioni sono esclusi.",
+      "zh-Hans": "Cursor 编译代码缓存，不包含用户设置、项目、历史记录和扩展。"
+    }
+  }
+}

@@ -1,0 +1,122 @@
+import Foundation
+import XCTest
+@testable import OneDiskCore
+
+final class CleanupScannerTests: XCTestCase {
+    func testExactRuleMeasuresKnownCacheWithoutScanningHome() async throws {
+        let fixture = try TemporaryCleanupFixture()
+        defer { fixture.remove() }
+        let cache = fixture.root.appending(path: "cache", directoryHint: .isDirectory)
+        try FileManager.default.createDirectory(at: cache, withIntermediateDirectories: true)
+        try Data(repeating: 0xA5, count: 32 * 1_024).write(to: cache.appending(path: "payload.bin"))
+
+        let report = try await CleanupScanner().scan(
+            rules: [
+                CleanupRule(
+                    id: "test-cache",
+                    title: "Test Cache",
+                    pathTemplate: "~/cache",
+                    risk: .regenerable,
+                    scope: .exact,
+                    minimumAgeDays: nil,
+                    explanation: "Test data",
+                    blockedProcessNames: []
+                ),
+            ],
+            homeDirectory: fixture.root
+        )
+
+        let candidate = try XCTUnwrap(report.candidates.first)
+        XCTAssertEqual(candidate.url.standardizedFileURL, cache.standardizedFileURL)
+        XCTAssertGreaterThan(candidate.allocatedSize, 0)
+        XCTAssertTrue(candidate.isSelectedByDefault)
+        XCTAssertTrue(report.issues.isEmpty)
+    }
+
+    func testChildrenRuleOnlyIncludesOldEnoughDirectChildren() async throws {
+        let fixture = try TemporaryCleanupFixture()
+        defer { fixture.remove() }
+        let cache = fixture.root.appending(path: "children", directoryHint: .isDirectory)
+        let old = cache.appending(path: "old", directoryHint: .isDirectory)
+        let recent = cache.appending(path: "recent", directoryHint: .isDirectory)
+        try FileManager.default.createDirectory(at: old, withIntermediateDirectories: true)
+        try FileManager.default.createDirectory(at: recent, withIntermediateDirectories: true)
+        try Data(repeating: 1, count: 8 * 1_024).write(to: old.appending(path: "old.bin"))
+        try Data(repeating: 2, count: 8 * 1_024).write(to: recent.appending(path: "recent.bin"))
+
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        try FileManager.default.setAttributes(
+            [.modificationDate: now.addingTimeInterval(-10 * 86_400)],
+            ofItemAtPath: old.path
+        )
+        try FileManager.default.setAttributes(
+            [.modificationDate: now.addingTimeInterval(-1 * 86_400)],
+            ofItemAtPath: recent.path
+        )
+
+        let report = try await CleanupScanner().scan(
+            rules: [
+                CleanupRule(
+                    id: "old-children",
+                    title: "Old Children",
+                    pathTemplate: "~/children",
+                    risk: .regenerable,
+                    scope: .children,
+                    minimumAgeDays: 7,
+                    explanation: "Test data",
+                    blockedProcessNames: []
+                ),
+            ],
+            homeDirectory: fixture.root,
+            now: now
+        )
+
+        XCTAssertEqual(report.candidates.map(\.url.lastPathComponent), ["old"])
+    }
+
+    func testSymbolicLinkCandidateIsSkippedAndReported() async throws {
+        let fixture = try TemporaryCleanupFixture()
+        defer { fixture.remove() }
+        let cache = fixture.root.appending(path: "links", directoryHint: .isDirectory)
+        let destination = fixture.root.appending(path: "destination", directoryHint: .isDirectory)
+        try FileManager.default.createDirectory(at: cache, withIntermediateDirectories: true)
+        try FileManager.default.createDirectory(at: destination, withIntermediateDirectories: true)
+        try FileManager.default.createSymbolicLink(
+            at: cache.appending(path: "alias"),
+            withDestinationURL: destination
+        )
+
+        let report = try await CleanupScanner().scan(
+            rules: [
+                CleanupRule(
+                    id: "links",
+                    title: "Links",
+                    pathTemplate: "~/links",
+                    risk: .regenerable,
+                    scope: .children,
+                    minimumAgeDays: nil,
+                    explanation: "Test data",
+                    blockedProcessNames: []
+                ),
+            ],
+            homeDirectory: fixture.root
+        )
+
+        XCTAssertTrue(report.candidates.isEmpty)
+        XCTAssertEqual(report.issues.count, 1)
+    }
+}
+
+private struct TemporaryCleanupFixture {
+    let root: URL
+
+    init() throws {
+        root = FileManager.default.temporaryDirectory
+            .appending(path: "OneDiskCleanupTests-\(UUID().uuidString)", directoryHint: .isDirectory)
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+    }
+
+    func remove() {
+        try? FileManager.default.removeItem(at: root)
+    }
+}

@@ -39,37 +39,13 @@ struct SelectionInspectorView: View {
                         zoomAction: actions.zoomIntoSelection
                     )
 
-                    if !scanWarningsPreview.isEmpty {
-                        InspectorWarningsSection(
-                            warnings: scanWarningsPreview,
-                            shouldSuggestFullDiskAccess: shouldSuggestFullDiskAccess
-                        ) {
-                            actions.openFullDiskAccessSettings()
-                        }
-                    }
                 }
                 .formStyle(.grouped)
             } else {
-                InspectorNoSelectionView(
-                    scanWarningsPreview: scanWarningsPreview,
-                    shouldSuggestFullDiskAccess: shouldSuggestFullDiskAccess
-                ) {
-                    actions.openFullDiskAccessSettings()
-                }
+                EmptyView()
             }
         }
         .background(Color(nsColor: .windowBackgroundColor))
-    }
-
-    private var scanWarningsPreview: [ScanWarning] {
-        Array((scanState.snapshot?.scanWarnings ?? []).prefix(5))
-    }
-
-    private var shouldSuggestFullDiskAccess: Bool {
-        PermissionAdvisor.shouldSuggestFullDiskAccess(
-            for: scanState.snapshot,
-            fullDiskAccessStatus: fullDiskAccessStatus
-        )
     }
 
     private var selectedActionAvailability: FileNodeActionAvailability {

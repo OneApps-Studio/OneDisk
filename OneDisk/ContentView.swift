@@ -15,7 +15,7 @@ struct ContentView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.scenePhase) private var scenePhase
 
-    @State private var showsInspector = true
+    @State private var showsInspector = false
     @State private var inspectorPresentationBeforeComparison: Bool?
     @State private var discardPileDragIsActive = false
     @State private var discardPileDragMonitorTask: Task<Void, Never>?
@@ -24,31 +24,43 @@ struct ContentView: View {
     var body: some View {
         let discardPileSnapshot = appModel.discardPileSnapshot
 
-        WorkspaceDetailView(
-            scanState: appModel.scanState,
-            navigation: appModel.navigation,
-            scanComparison: appModel.scanComparison,
-            isInspectorPresented: $showsInspector,
-            focusedWorkspaceTarget: $focusedWorkspaceTarget,
-            visualizationMode: Binding(
-                get: { appModel.scanVisualizationMode },
-                set: { appModel.setScanVisualizationModeAfterViewUpdate($0) }
-            ),
-            maxRenderedDepth: appModel.maxRenderedDepth,
-            showFreeSpaceInDiskMaps: appModel.showFreeSpaceInDiskMaps,
-            discardPileHiddenNodeIDs: appModel.discardPileHiddenNodeIDs,
-            startupDiskTarget: appModel.startupDiskTarget,
-            fullDiskAccessStatus: appModel.fullDiskAccessStatus,
-            freeSpaceAvailableCapacity: { snapshot, focusNode in
-                appModel.cachedFreeSpaceAvailableCapacity(for: snapshot, focusNode: focusNode)
-            },
-            closeScanComparison: {
-                closeScanComparison()
-            },
-            workspaceDidAppear: workspaceDidAppear,
-            comparisonRowActions: comparisonRowActions,
-            actions: workspaceActions
-        )
+        NavigationSplitView {
+            SidebarView(
+                model: appModel.sidebar,
+                scanState: appModel.scanState,
+                focusedWorkspaceTarget: $focusedWorkspaceTarget,
+                discardPileSummary: appModel.discardPileSummary,
+                discardPileDragIsActive: discardPileDragIsActive,
+                actions: sidebarActions
+            )
+            .navigationSplitViewColumnWidth(min: 190, ideal: 220, max: 280)
+        } detail: {
+            WorkspaceDetailView(
+                scanState: appModel.scanState,
+                navigation: appModel.navigation,
+                scanComparison: appModel.scanComparison,
+                isInspectorPresented: $showsInspector,
+                focusedWorkspaceTarget: $focusedWorkspaceTarget,
+                visualizationMode: Binding(
+                    get: { appModel.scanVisualizationMode },
+                    set: { appModel.setScanVisualizationModeAfterViewUpdate($0) }
+                ),
+                maxRenderedDepth: appModel.maxRenderedDepth,
+                showFreeSpaceInDiskMaps: appModel.showFreeSpaceInDiskMaps,
+                discardPileHiddenNodeIDs: appModel.discardPileHiddenNodeIDs,
+                startupDiskTarget: appModel.startupDiskTarget,
+                fullDiskAccessStatus: appModel.fullDiskAccessStatus,
+                freeSpaceAvailableCapacity: { snapshot, focusNode in
+                    appModel.cachedFreeSpaceAvailableCapacity(for: snapshot, focusNode: focusNode)
+                },
+                closeScanComparison: {
+                    closeScanComparison()
+                },
+                workspaceDidAppear: workspaceDidAppear,
+                comparisonRowActions: comparisonRowActions,
+                actions: workspaceActions
+            )
+        }
         .focusedSceneValue(\.workspaceFocusAction) { target in
             focusedWorkspaceTarget = target
         }
@@ -65,6 +77,14 @@ struct ContentView: View {
                 .inspectorColumnWidth(min: 260, ideal: 320, max: 380)
         }
         .focusedSceneValue(\.inspectorVisibility, $showsInspector)
+        .onChange(of: appModel.workspaceMode) { _, mode in
+            if mode == .cleanup {
+                setInspectorPresented(false)
+            }
+        }
+        .onChange(of: appModel.navigation.selectedNodeID) { _, nodeID in
+            setInspectorPresented(nodeID != nil && appModel.workspaceMode != .cleanup)
+        }
         .onChange(of: appModel.archiveOperation) { previousOperation, currentOperation in
             guard previousOperation?.kind == .compare,
                   currentOperation == nil else {

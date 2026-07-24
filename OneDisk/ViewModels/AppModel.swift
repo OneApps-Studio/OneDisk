@@ -253,7 +253,7 @@ final class AppModel: ObservableObject {
     }
     @Published private(set) var discardPile = DiscardPileState()
     @Published private(set) var usageStats = AppUsageStats.empty
-    @Published var workspaceMode: WorkspaceMode = .storage
+    @Published var workspaceMode: WorkspaceMode = .cleanup
     @Published private(set) var growthRecords: [GrowthSnapshotRecord] = []
     @Published private(set) var selectedGrowthBaselineID: UUID?
     @Published private(set) var growthAnalysis: GrowthAnalysis?
@@ -264,6 +264,7 @@ final class AppModel: ObservableObject {
 
     private let dependencies: AppDependencies
     let presentationCoordinator: AppPresentationCoordinator
+    let cleanupCoordinator: CleanupCoordinator
     private let scanCoordinator: ScanCoordinator
     private let sidebarModel: SidebarModel
     private let quickLookController: AppQuickLookController
@@ -312,6 +313,7 @@ final class AppModel: ObservableObject {
         completedScanCacheMaxTotalNodeCount: Int = 250_000
     ) {
         self.dependencies = dependencies
+        self.cleanupCoordinator = CleanupCoordinator(systemActions: dependencies.systemActions)
         self.scanCoordinator = ScanCoordinator(scanService: dependencies.scanService)
         self.sidebarModel = SidebarModel(
             recentTargetStore: dependencies.recentTargets,
@@ -400,6 +402,7 @@ final class AppModel: ObservableObject {
         comparisonPanelTask?.cancel()
         comparisonPanelTask = nil
         comparisonPanelRequestID = nil
+        cleanupCoordinator.shutdown()
         isExportPanelPresented = false
         readyDeferredArchiveImportURL = nil
         cancelArchiveOperation()
