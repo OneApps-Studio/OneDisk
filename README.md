@@ -1,166 +1,76 @@
 <div align="center">
-  <img src="./icon.png" alt="Radix" width="220">
+  <img src="./icon.png" alt="OneDisk" width="180">
 </div>
 
-<h1 align="center">Radix</h1>
+<h1 align="center">OneDisk</h1>
 
-A fast, native macOS disk space analyzer that makes crowded drives easy to understand. Scan folders and volumes, explore where your storage is going, compare results over time, and safely clean up — all without leaving the app. Visit the [Radix website](https://tryradix.app) to learn more!
+<p align="center">A native macOS disk analyzer that shows what is large, what is growing, and what is safe to review.</p>
 
-## Why Radix?
+OneDisk is a free, open-source SwiftUI app for macOS 14 and later. It is a substantial fork of [Radix](https://github.com/colinvkim/Radix), with a new navigation model, daily growth history, a conservative cleanup advisor, menu bar status, scheduled scans, and reports designed for Codex or another AI agent.
 
-Storage fills up quietly. Radix makes it obvious where it went — no Terminal commands, no waiting through scans that crawl forever. Point it at a folder, sit back, and explore a clean visual breakdown of directories and files.
+## What OneDisk adds
 
-It's built with Swift and SwiftUI, designed to feel like a natural part of macOS.
+- A focused three-column workspace: folders by size, an interactive one-level Treemap, and a concise inspector.
+- Breadcrumb navigation. Enter a folder to redraw the list and Treemap for that folder instead of rendering the whole hierarchy at once.
+- Daily local growth snapshots with baseline selection, increase/decrease lists, and a Treemap whose area represents positive growth.
+- A conservative Cleanup workspace. Known regenerable caches can be added to a review list; personal data, source code, Xcode Archives, simulator devices, Codex sessions, Downloads, and Trash are protected.
+- Markdown or text reports with previous size, current size, delta, modification evidence, and cleanup risk.
+- Copy Report and Copy & Open Codex actions.
+- Menu bar free-space status, launch-at-login support, and opt-in scheduled scans.
+- Quick Look, Reveal in Finder, Copy Path, Open, Add to Cleanup, and Move to Trash actions from the list, Treemap, inspector, and context menus.
 
-## Highlights
+OneDisk never performs background cleanup. Scheduled work scans and records history only. File removal always requires an explicit user action and uses the macOS Trash flow.
 
-### Visualize Disk Usage
+## Install
 
-Switch between **sunburst** and **treemap** views to understand how space is distributed. Hover over an item to inspect it, then double-click a folder to drill deeper.
+Download the latest DMG from [GitHub Releases](https://github.com/OneApps-Studio/OneDisk/releases/latest), open it, and drag OneDisk to Applications.
 
-|                                  Sunburst                                  |                                 Treemap                                  |
-| :------------------------------------------------------------------------: | :----------------------------------------------------------------------: |
-| ![Radix sunburst disk-usage visualization](docs/images/radix-sunburst.png) | ![Radix treemap disk-usage visualization](docs/images/radix-treemap.png) |
+OneDisk currently requires macOS Sonoma 14 or later.
 
-### Browse and Search
+## Build and test
 
-Use the sortable file table to inspect sizes, search the current folder or the entire scan, and move through the hierarchy with breadcrumbs and back/forward navigation.
-
-### Compare Scans Over Time
-
-Compare two scans to see which files and folders grew, shrank, appeared, or disappeared.
-
-![Radix scan comparison showing files and folders that changed over time](docs/images/radix-scan-comparison.png)
-
-### Review Cleanup Candidates
-
-Add items from the disk map, file browser, or inspector to the **Discard Pile**. Review everything together before deciding whether to move anything to the Trash.
-
-### Save and Reopen Results
-
-Export completed scans and reopen them later as read-only snapshots.
-
-## More Features
-
-- Fast, iterative file-system scanning with live progress
-- Faster follow-up scans by reusing previous results when possible
-- Automatic summarization of directories containing thousands of tiny files
-- Custom scan exclusions for paths you do not want to include
-- Optional free-space display in disk maps
-- Smart Locations for mounted volumes, Home, Desktop, Documents, Downloads, Library, and Applications
-- Recent scan history in the sidebar
-- Detailed inspector with sizes, access information, parent directory, and largest children
-- Usage stats showing scans completed, data scanned, scan speeds, chart interactions, and cleanup totals — all stored locally on your Mac
-- Quick Look, Open, Reveal in Finder, Copy Path, and Move to Trash actions
-- Drag and drop a folder into the window to start scanning
-- Automatic updates powered by [Sparkle](https://sparkle-project.org/)
-
-### Privacy & Permissions
-
-Radix works out of the box on any folder you can already access. For some folders, the app may require **Full Disk Access**. Radix detects when files are skipped due to permissions and guides you through enabling them in System Settings.
-
-## Installation
-
-Radix requires **macOS Sonoma 14 or later**.
-
-### Homebrew
+OneDisk requires Xcode 26 or later with Swift 6.2+.
 
 ```bash
-brew install --cask radix
-```
-
-<details>
-<summary>View a quick note from me, the developer behind Radix</summary>
-
-When people began asking me to get Radix on Homebrew, I never imagined we'd get there so quickly. We only had half of the required stars, and I thought it might take a while before the project was ready.
-
-But here we are now. Radix is on Homebrew, and it's because of your incredible support. Thank you for all the stars, comments, and feedback. Moreover, thank you for giving Radix a chance. I am so, so grateful for the positive feedback you all have given me.
-
-I'm excited to continue improving Radix. Please keep the feedback coming, and thank you again!
-
-</details>
-
-### Manual Installation
-
-Download the latest version from [Releases](https://github.com/colinvkim/Radix/releases/latest) or the [Radix website](https://tryradix.app), then drag Radix into your Applications folder.
-
-## Developer Documentation
-
-<details>
-<summary>View build instructions, project structure, and architecture</summary>
-
-## Building from Source
-
-Building Radix requires **Xcode 26 or later** with a Swift 6.2 toolchain.
-
-Clone the repository and run the Swift package tests:
-
-```bash
-git clone https://github.com/colinvkim/Radix.git
-cd Radix
+git clone https://github.com/OneApps-Studio/OneDisk.git
+cd OneDisk
 swift test
-```
-
-Open `Radix.xcodeproj` in Xcode to build and run the complete app, or build it from the command line:
-
-```bash
 xcodebuild \
-  -project Radix.xcodeproj \
-  -scheme Radix \
+  -project OneDisk.xcodeproj \
+  -scheme OneDisk \
   -configuration Debug \
   -destination 'platform=macOS' \
   build
 ```
 
-The SwiftPM package contains `RadixCore` and its tests. Use `swift test` to run the test suite, and use the Xcode project to build the complete app.
+`OneDiskCore` intentionally has no external package dependencies. The complete app is built by `OneDisk.xcodeproj`.
 
-## Project Structure
+## Project structure
 
 ```text
-Radix/
-├── Radix/                    # App and core source code
-│   ├── App/                  # App entry point, commands, and window management
-│   ├── Models/               # Scan targets, node records, snapshots, and safety models
-│   ├── Services/             # Scanning, archives, comparison, geometry, and formatting
-│   ├── ViewModels/           # Application state and UI coordination
-│   ├── Features/
-│   │   ├── Comparison/       # Scan comparison setup and results
-│   │   ├── DiscardPile/      # Cleanup candidate review
-│   │   ├── FileList/         # Sortable file browser
-│   │   ├── Inspector/        # Selection details and actions
-│   │   ├── Onboarding/       # First-run and permission guidance
-│   │   ├── Settings/         # Scan, visualization, and app preferences
-│   │   ├── Sidebar/          # Smart Locations, recent scans, and Discard Pile
-│   │   ├── Visualization/    # Sunburst and treemap views
-│   │   └── Workspace/        # Main scanning and exploration interface
-│   └── Shared/               # Reusable SwiftUI components and helpers
-├── RadixCoreTests/           # Unit, integration, and benchmark-style tests
-├── Package.swift             # RadixCore Swift package definition
-└── Radix.xcodeproj/          # Complete macOS app project
+OneDisk/
+├── OneDisk/
+│   ├── App/                 # App scenes, menu bar, login and scheduling
+│   ├── CleanupKit/          # Conservative cleanup catalog and advisor
+│   ├── Features/            # Workspace, growth, cleanup, reports and settings
+│   ├── Models/              # Scan tree, history and growth models
+│   ├── Services/            # Scanner, comparison, persistence and reports
+│   └── ViewModels/          # Main-actor app and navigation state
+├── OneDiskCoreTests/
+├── Package.swift
+└── OneDisk.xcodeproj/
 ```
 
-## Architecture
+## Privacy
 
-- `ScanEngine` is an actor-based asynchronous scanner that uses iterative file-system traversal.
-- `AppModel` is the central `@MainActor` state and coordination layer for the application.
-- `ScanSnapshot` and `FileTreeStore` represent scan results using flat tree storage and indexed lookups.
-- Archive and comparison services import, export, validate, and compare `.radixscan` snapshots.
-- Sunburst and treemap services separate layout and interaction models from their SwiftUI presentation.
-- `RadixCore` has no external Swift package dependencies; the app target uses Sparkle for updates.
+Scans and growth history remain on the Mac. Reports are generated locally. “Copy & Open Codex” copies the report to the pasteboard and activates Codex; OneDisk does not upload the report itself.
 
-</details>
+macOS may require Full Disk Access to scan protected locations. OneDisk keeps the original permission guidance and reports paths it could not read.
 
-## Contributing
+## Attribution
 
-Contributions are welcome! Here's how to get started:
-
-1. Fork the repository and create a feature branch. Before getting started, consider reviewing the developer documentation above for build instructions and an overview of the project’s structure and architecture.
-2. Make your changes and add or update tests where appropriate. Keep them focused and well-documented.
-3. Run `swift test`.
-4. Open a pull request explaining what changed and why.
-
-Use [Conventional Commits](https://www.conventionalcommits.org/) for commit messages and PR titles. If you're tackling something big, consider opening an issue first so the approach can be discussed.
+OneDisk is based on [Radix](https://github.com/colinvkim/Radix) by Colin Kim. The original MIT copyright and license are preserved. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## License
 
-Radix is available under the [MIT License](LICENSE).
+[MIT](LICENSE). Contributions are welcome.

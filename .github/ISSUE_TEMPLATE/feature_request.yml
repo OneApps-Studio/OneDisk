@@ -1,5 +1,5 @@
 name: Feature Request
-description: Suggest a focused Radix improvement.
+description: Suggest a focused OneDisk improvement.
 labels:
   - enhancement
   - needs-triage
@@ -8,23 +8,26 @@ body:
     id: latest_version
     attributes:
       label: Latest Version
-      description: Please confirm you are using the latest Radix release before requesting a feature.
+      description: Please confirm you are using the latest OneDisk release before requesting a feature.
       options:
-        - label: I am using the latest version of Radix.
+        - label: I am using the latest version of OneDisk.
           required: true
 
   - type: dropdown
     id: affected_area
     attributes:
       label: Affected Area
-      description: Pick the closest part of Radix.
+      description: Pick the closest part of OneDisk.
       options:
         - Scan engine / scan progress estimation / scan results
         - Onboarding / welcome screen
-        - Sunburst visualization
-        - File browser
+        - Treemap visualization
+        - Folder list and navigation
+        - Growth history
+        - Cleanup review
+        - Reports or Codex handoff
+        - Menu bar or scheduling
         - Inspector
-        - Sidebar / recent scans
         - Settings
         - Other
     validations:
@@ -49,8 +52,8 @@ body:
     id: summary
     attributes:
       label: Summary
-      description: What should Radix support or improve?
-      placeholder: Radix should let me compare two scans of the same folder to see what changed.
+      description: What should OneDisk support or improve?
+      placeholder: OneDisk should let me compare two scans of the same folder to see what changed.
     validations:
       required: true
 

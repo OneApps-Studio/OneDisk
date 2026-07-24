@@ -1,0 +1,142 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "CFBundleDisplayName": {
+      "comment": "The application name shown by macOS in Finder, menus, and system settings.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OneDisk"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "OneDisk"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "OneDisk"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "OneDisk"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OneDisk"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "OneDisk"
+          }
+        }
+      }
+    },
+    "CFBundleName": {
+      "comment": "Bundle name",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OneDisk"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "OneDisk"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OneDisk"
+          }
+        }
+      }
+    },
+    "NSHumanReadableCopyright": {
+      "comment": "Copyright (human-readable)",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copyright © 2026 Colin Kim."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Copyright © 2026 Colin Kim."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copyright © 2026 Colin Kim."
+          }
+        }
+      }
+    },
+    "OneDisk Discard Pile Drag Payload": {
+      "comment": "Exported drag payload type description",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OneDisk-Ziehdaten der Löschliste"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "OneDisk Discard Pile Drag Payload"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dati di trascinamento dell'elenco di eliminazione OneDisk"
+          }
+        }
+      }
+    },
+    "OneDisk Scan Snapshot": {
+      "comment": "Exported scan snapshot type description",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OneDisk-Scan-Snapshot"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "OneDisk Scan Snapshot"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Istantanea di scansione OneDisk"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
