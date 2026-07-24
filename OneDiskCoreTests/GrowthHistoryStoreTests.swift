@@ -53,15 +53,34 @@ final class GrowthHistoryStoreTests: XCTestCase {
         XCTAssertTrue(contents.isEmpty)
     }
 
-    private func snapshot(size: Int64, date: Date) -> ScanSnapshot {
+    func testAllRecordsLoadsEveryTargetInChronologicalOrder() async throws {
+        let directory = try makeTemporaryDirectory()
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let store = GrowthHistoryStore(rootDirectory: directory)
+        let later = Date(timeIntervalSince1970: 200)
+        let earlier = Date(timeIntervalSince1970: 100)
+
+        _ = try await store.save(snapshot(size: 20, date: later))
+        _ = try await store.save(snapshot(size: 10, date: earlier, path: "/other-root"))
+
+        let records = try await store.allRecords()
+
+        XCTAssertEqual(records.map(\.targetPath), ["/other-root", "/history-root"])
+    }
+
+    private func snapshot(
+        size: Int64,
+        date: Date,
+        path: String = "/history-root"
+    ) -> ScanSnapshot {
         let file = makeTestFileNode(
-            id: "/history-root/file",
+            id: "\(path)/file",
             name: "file",
             size: size
         )
         let root = makeTestDirectoryNode(
-            id: "/history-root",
-            name: "history-root",
+            id: path,
+            name: URL(filePath: path).lastPathComponent,
             children: [file]
         )
         let tree = FileTreeStore(

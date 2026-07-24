@@ -18,4 +18,10 @@ actor InMemoryGrowthHistoryStore: GrowthHistoryStoring {
     func records(for targetPath: String) async throws -> [GrowthSnapshotRecord] {
         recordsByTarget[URL(filePath: targetPath).standardizedFileURL.path, default: []]
     }
+
+    func allRecords() async throws -> [GrowthSnapshotRecord] {
+        recordsByTarget.values
+            .flatMap { $0 }
+            .sorted { $0.scannedAt < $1.scannedAt }
+    }
 }

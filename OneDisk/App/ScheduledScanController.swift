@@ -4,6 +4,7 @@ import Foundation
 enum ScheduledScanController {
     static let enabledKey = "scheduledScanEnabled"
     static let intervalHoursKey = "scheduledScanIntervalHours"
+    static let targetPathKey = "scheduledScanTargetPath"
     static let lastStartedAtKey = "scheduledScanLastStartedAt"
 
     static func run(
@@ -23,21 +24,30 @@ enum ScheduledScanController {
     static func startIfDue(appModel: AppModel, intervalHours: Int) {
         guard !appModel.scanState.isScanOperationInProgress else { return }
         let defaults = UserDefaults.standard
-        let lastStartedAt = defaults.object(forKey: lastStartedAtKey) as? Date
+        let storedLastStartedAt = defaults.object(forKey: lastStartedAtKey)
+        let lastStartedAt = (storedLastStartedAt as? Date) ?? {
+            guard let timestamp = storedLastStartedAt as? Double, timestamp > 0 else {
+                return nil
+            }
+            return Date(timeIntervalSince1970: timestamp)
+        }()
         let interval = TimeInterval(max(intervalHours, 1) * 3_600)
         guard lastStartedAt.map({ Date().timeIntervalSince($0) >= interval }) ?? true else {
             return
         }
 
-        defaults.set(Date(), forKey: lastStartedAtKey)
-        if appModel.scanState.snapshot != nil {
-            appModel.rescan()
+        let preferredPath = defaults.string(forKey: targetPathKey) ?? "/"
+        guard let target = ScheduledScanTargetResolver.resolve(
+            preferredPath: preferredPath,
+            availableTargets: appModel.availableTargets
+        ) else {
+            return
+        }
+
+        defaults.set(Date().timeIntervalSince1970, forKey: lastStartedAtKey)
+        if appModel.scanState.snapshot?.target.id == target.id {
+            appModel.rescanEntireScan()
         } else {
-            let target = appModel.recentScanTargets.first
-                ?? ScanTarget(
-                    url: FileManager.default.homeDirectoryForCurrentUser,
-                    kind: .folder
-                )
             appModel.startScan(target)
         }
     }

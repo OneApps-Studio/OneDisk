@@ -1,6 +1,6 @@
 import Foundation
 
-nonisolated enum CleanupRisk: Int, Codable, CaseIterable, Sendable {
+nonisolated enum CleanupRisk: Int, Codable, CaseIterable, Hashable, Sendable {
     case regenerable
     case reviewRequired
     case protected

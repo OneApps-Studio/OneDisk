@@ -22,10 +22,12 @@ OneDisk 是一款免费、开源、原生的 macOS 磁盘空间分析与安全�
 - **磁盘空间分析**：左侧按大小排序，右侧展示当前文件夹的一层 Treemap；点击文件夹继续深入，不一次铺满整棵目录树。
 - **完整面包屑**：从物理卷根目录一直显示到当前文件夹；点击任意层级即可返回或重新扫描该位置。
 - **多磁盘切换**：侧边栏列出当前挂载的磁盘卷，可直接切换扫描目标。
-- **增长归因**：保存本地历史快照，比较上次与当前大小，按路径显示增长、减少、修改时间和证据；增长 Treemap 的面积代表增长量。
+- **先回答“多出来的空间去哪了”**：打开增长页就能直接使用历史快照，不必先重新扫描；整盘 APFS 变化与可归因的文件夹变化分开显示。
+- **逐层增长归因**：按净增长排序具体路径，并显示上次大小、当前大小与变化量；点击路径后用完整面包屑继续下钻，增长 Treemap 的面积代表增长量。
+- **开发者缓存识别**：识别 Xcode、包管理器、浏览器运行时等可再生成缓存，同时把源码、Git 数据和个人内容明确标为受保护。
 - **经典视图**：可切换到原 Radix 的全深度 Treemap 或 Sunburst。
 - **报告与 Codex**：清理、空间和增长结果都可复制或导出为 Markdown/TXT，也可复制后直接打开 Codex。
-- **日常入口**：菜单栏显示剩余空间，支持开机启动和用户主动开启的定时扫描。定时任务只扫描并记录历史，不会后台清理。
+- **日常入口**：菜单栏显示剩余空间，支持开机启动和用户主动开启的定时扫描。定时任务始终扫描用户选定的同一磁盘、只记录历史，不会后台清理。
 - **多语言**：英语、简体中文、德语、西班牙语、法语和意大利语。
 
 ### 清理安全模型
@@ -105,10 +107,12 @@ OneDisk is a free, open-source, native macOS disk analyzer and safety-first clea
 - **Focused disk analysis:** folders are sorted by size beside a one-level interactive Treemap. Enter a folder to redraw both views for that folder.
 - **Complete breadcrumbs:** navigation starts at the physical volume root and continues to the current folder.
 - **Multiple disks:** mounted volumes appear in the sidebar and can be selected directly.
-- **Growth attribution:** local snapshots show which concrete paths grew or shrank, with previous size, current size, delta, modification evidence, and a growth-area Treemap.
+- **Answer “where did the extra space go?” first:** Growth opens directly from saved history, without forcing a new scan, and separates APFS volume change from attributable folder change.
+- **Drill-down growth attribution:** ranks concrete paths by net change, shows before/current/delta, and lets users follow full breadcrumbs into a Treemap whose area represents growth.
+- **Developer-cache awareness:** identifies regenerable Xcode, package-manager, and browser-runtime caches while marking source code, Git data, and personal content as protected.
 - **Classic Radix view:** the original full-depth Treemap and Sunburst remain available.
 - **AI-ready reports:** copy or export cleanup, storage, and growth reports as Markdown/TXT, or copy and open Codex.
-- **Everyday convenience:** menu bar free-space status, launch at login, and opt-in scheduled scans. Scheduled work records history only and never cleans in the background.
+- **Everyday convenience:** menu bar free-space status, launch at login, and opt-in scheduled scans. Scheduled work always scans the same user-selected disk, records history only, and never cleans in the background.
 - **Localized UI:** English, Simplified Chinese, German, Spanish, French, and Italian.
 
 ### Safety architecture

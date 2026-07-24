@@ -97,6 +97,16 @@ struct WorkspaceView: View {
         Group {
             if appModel.workspaceMode == .cleanup {
                 CleanupWorkspaceView()
+            } else if appModel.workspaceMode == .growth {
+                GrowthOverviewWorkspaceView(
+                    scanState: scanState,
+                    records: appModel.growthOverviewRecords,
+                    isLoading: appModel.isGrowthHistoryLoading,
+                    historyError: appModel.historyStatusMessage,
+                    availableTargets: appModel.availableTargets,
+                    startupDiskTarget: startupDiskTarget,
+                    actions: actions
+                )
             } else if let snapshot = scanState.snapshot,
                let focusNode = navigation.currentFocusNode {
                 ActiveWorkspaceView(
@@ -156,44 +166,46 @@ struct WorkspaceView: View {
             TopBannerPresentation.animation(reduceMotion: reduceMotion),
             value: scanState.scanCompletionNotice
         )
+        .id(appModel.workspaceMode)
         .hidingWindowToolbarBackgroundWhenAvailable()
         .toolbar {
-            ToolbarItem(placement: .automatic) { Spacer() }
-            ToolbarItemGroup(placement: .automatic) {
-                Button {
-                    actions.chooseFolder()
-                } label: {
-                    Label("Choose Folder", systemImage: "folder.badge.plus")
-                }
-                .disabled(scanState.isScanOperationInProgress)
-                .help("Choose Folder")
+            if appModel.workspaceMode == .storage {
+                ToolbarItem(placement: .automatic) { Spacer() }
+                ToolbarItemGroup(placement: .automatic) {
+                    Button {
+                        actions.chooseFolder()
+                    } label: {
+                        Label("Choose Folder", systemImage: "folder.badge.plus")
+                    }
+                    .disabled(scanState.isScanOperationInProgress)
+                    .help("Choose Folder")
 
-                if scanState.canStopScan {
-                    Button {
-                        actions.stopScan()
-                    } label: {
-                        Label("Stop", systemImage: "stop.fill")
-                    }
-                    .help("Stop Scan")
-                } else {
-                    Button {
-                        actions.rescan()
-                    } label: {
-                        Label(rescanButtonTitle, systemImage: "arrow.clockwise")
-                    }
-                    .disabled(!actions.canRescanCurrentFolder())
-                    .help(rescanButtonTitle)
+                    if scanState.canStopScan {
+                        Button {
+                            actions.stopScan()
+                        } label: {
+                            Label("Stop", systemImage: "stop.fill")
+                        }
+                        .help("Stop Scan")
+                    } else {
+                        Button {
+                            actions.rescan()
+                        } label: {
+                            Label(rescanButtonTitle, systemImage: "arrow.clockwise")
+                        }
+                        .disabled(!actions.canRescanCurrentFolder())
+                        .help(rescanButtonTitle)
 
-                    Button {
-                        actions.compareScans()
-                    } label: {
-                        Label("Compare Scans", systemImage: "rectangle.split.2x1")
+                        Button {
+                            actions.compareScans()
+                        } label: {
+                            Label("Compare Scans", systemImage: "rectangle.split.2x1")
+                        }
+                        .disabled(!actions.canCompareScans())
+                        .help("Compare Scans")
                     }
-                    .disabled(!actions.canCompareScans())
-                    .help("Compare Scans")
                 }
-            }
-            if appModel.workspaceMode != .cleanup {
+
                 ToolbarItem(placement: .automatic) {
                     Button {
                         isInspectorPresented.toggle()

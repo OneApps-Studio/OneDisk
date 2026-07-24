@@ -696,6 +696,40 @@
         }
       }
     },
+    "%lld baselines" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Vergleichspunkte"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld referencias"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld points de référence"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld riferimenti"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld 个基线"
+          }
+        }
+      }
+    },
     "%lld items • %@" : {
       "comment" : "Discard Pile subtitle showing the marked item count and total allocated size. The item count controls pluralization.",
       "localizations" : {
@@ -2268,6 +2302,74 @@
         }
       }
     },
+    "APFS capacity reading" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "APFS-Kapazitätswert"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lectura de capacidad APFS"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mesure de capacité APFS"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lettura della capacità APFS"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "APFS 容量读数"
+          }
+        }
+      }
+    },
+    "APFS used space can differ from folder totals because snapshots and purgeable space fluctuate. Path changes below come only from completed folder snapshots." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der von APFS belegte Speicher kann wegen Momentaufnahmen und löschbarem Speicher von Ordnersummen abweichen. Die Pfadänderungen unten stammen nur aus abgeschlossenen Ordner-Momentaufnahmen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El espacio usado por APFS puede diferir de las carpetas por las instantáneas y el espacio purgable. Los cambios de ruta proceden solo de instantáneas completas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’espace utilisé par APFS peut différer des totaux de dossiers à cause des instantanés et de l’espace purgeable. Les changements ci-dessous proviennent uniquement d’instantanés terminés."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lo spazio usato da APFS può differire dai totali delle cartelle per istantanee e spazio eliminabile. Le variazioni dei percorsi derivano solo da istantanee completate."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "APFS 已用空间会受快照和可清除空间影响，可能与文件夹总量不同。下方路径变化只来自两次完整的文件夹快照。"
+          }
+        }
+      }
+    },
     "Application Containers" : {
       "localizations" : {
         "de" : {
@@ -2675,6 +2777,74 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "返回扫描根目录"
+          }
+        }
+      }
+    },
+    "Baseline" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ausgangswert"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Referencia"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Référence"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riferimento"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "基线"
+          }
+        }
+      }
+    },
+    "Baseline Saved" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ausgangswert gespeichert"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Referencia guardada"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Référence enregistrée"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riferimento salvato"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "基线已保存"
           }
         }
       }
@@ -3569,6 +3739,74 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "选择 OneDisk 扫描快照。"
+          }
+        }
+      }
+    },
+    "Choose a path from the ranked list for keyboard navigation." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle für die Tastaturnavigation einen Pfad aus der Rangliste."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elige una ruta de la lista para navegar con el teclado."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisissez un chemin dans la liste pour naviguer au clavier."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scegli un percorso dall’elenco per navigare con la tastiera."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "如需键盘导航，请从排行列表选择路径。"
+          }
+        }
+      }
+    },
+    "Choose a path from the ranked list or go back in the breadcrumb." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle einen Pfad aus der Rangliste oder gehe in der Pfadleiste zurück."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elige una ruta de la lista o vuelve atrás en la ruta de navegación."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisissez un chemin dans la liste ou revenez avec le fil d’Ariane."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scegli un percorso dall’elenco o torna indietro con il breadcrumb."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "从排行列表选择路径，或通过面包屑返回上级。"
           }
         }
       }
@@ -4532,6 +4770,40 @@
         }
       }
     },
+    "Click to explore" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klicken zum Erkunden"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haz clic para explorar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cliquez pour explorer"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fai clic per esplorare"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "点击继续查看"
+          }
+        }
+      }
+    },
     "Close %@ and scan again before cleaning." : {
       "localizations" : {
         "de" : {
@@ -5080,6 +5352,40 @@
         }
       }
     },
+    "Compared with" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verglichen mit"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comparado con"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comparé à"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confrontato con"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "对比基线"
+          }
+        }
+      }
+    },
     "Comparing Snapshots" : {
       "comment" : "Progress banner title while comparing snapshots.",
       "localizations" : {
@@ -5111,6 +5417,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "正在比较快照"
+          }
+        }
+      }
+    },
+    "Comparing Snapshots…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Momentaufnahmen werden verglichen …"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comparando instantáneas…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comparaison des instantanés…"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confronto delle istantanee…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在对比快照…"
           }
         }
       }
@@ -5420,6 +5760,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "复制并打开 Codex"
+          }
+        }
+      }
+    },
+    "Copy Growth Report" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wachstumsbericht kopieren"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar informe de crecimiento"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copier le rapport de croissance"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copia il rapporto di crescita"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "复制增长报告"
           }
         }
       }
@@ -6179,6 +6553,40 @@
         }
       }
     },
+    "Daily Disk History" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Täglicher Datenträgerverlauf"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Historial diario del disco"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Historique quotidien du disque"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cronologia giornaliera del disco"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每日磁盘趋势"
+          }
+        }
+      }
+    },
     "Date" : {
       "localizations" : {
         "de" : {
@@ -6420,6 +6828,40 @@
         }
       }
     },
+    "Developer Caches" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entwickler-Caches"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cachés de desarrollo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caches de développement"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cache di sviluppo"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "开发者缓存"
+          }
+        }
+      }
+    },
     "Discard Pile" : {
       "localizations" : {
         "de" : {
@@ -6654,6 +7096,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "磁盘使用情况图表"
+          }
+        }
+      }
+    },
+    "Disk Used" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Belegter Speicher"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disco usado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Espace utilisé"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spazio usato"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "磁盘已用"
           }
         }
       }
@@ -8247,6 +8723,40 @@
         }
       }
     },
+    "Export Growth Report…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wachstumsbericht exportieren …"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exportar informe de crecimiento…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exporter le rapport de croissance…"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esporta il rapporto di crescita…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "导出增长报告…"
+          }
+        }
+      }
+    },
     "Export Markdown…" : {
       "localizations" : {
         "de" : {
@@ -9252,6 +9762,40 @@
         }
       }
     },
+    "Folder snapshot attribution" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zuordnung aus Ordner-Momentaufnahmen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atribución por instantáneas de carpetas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attribution par instantanés de dossiers"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attribuzione dalle istantanee delle cartelle"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "文件夹快照归因"
+          }
+        }
+      }
+    },
     "Folders" : {
       "comment" : "Comparison metric label for folders.\nWorkspace metric label for folder count.",
       "localizations" : {
@@ -10005,6 +10549,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "增长"
+          }
+        }
+      }
+    },
+    "Growth Treemap" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wachstums-Treemap"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mapa de crecimiento"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Treemap de croissance"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Treemap della crescita"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "增长树状图"
           }
         }
       }
@@ -10800,6 +11378,40 @@
         }
       }
     },
+    "Known cache paths grew" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bekannte Cache-Pfade sind gewachsen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aumentaron rutas de caché conocidas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Des chemins de cache connus ont augmenté"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sono cresciuti percorsi cache noti"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已知缓存路径增长"
+          }
+        }
+      }
+    },
     "Largest Children" : {
       "localizations" : {
         "de" : {
@@ -10898,6 +11510,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "单次移到废纸篓的最大大小"
+          }
+        }
+      }
+    },
+    "Last scheduled scan" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letzter geplanter Scan"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Último análisis programado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dernière analyse planifiée"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ultima scansione pianificata"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上次定时扫描"
           }
         }
       }
@@ -11427,6 +12073,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "正在加载磁盘图…"
+          }
+        }
+      }
+    },
+    "Loading Growth History…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wachstumsverlauf wird geladen …"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cargando historial de crecimiento…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chargement de l’historique de croissance…"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caricamento della cronologia di crescita…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在加载增长历史…"
           }
         }
       }
@@ -12115,6 +12795,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "修改时间 %@"
+          }
+        }
+      }
+    },
+    "Monitored disk" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Überwachter Datenträger"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disco supervisado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disque surveillé"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disco monitorato"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "监控磁盘"
           }
         }
       }
@@ -13061,6 +13775,40 @@
         }
       }
     },
+    "No Decrease Here" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hier keine Abnahme"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aquí no hubo reducción"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune baisse ici"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessuna riduzione qui"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此处没有减少"
+          }
+        }
+      }
+    },
     "No Decreases" : {
       "localizations" : {
         "de" : {
@@ -13125,6 +13873,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已知缓存目录中未发现符合条件的项目。"
+          }
+        }
+      }
+    },
+    "No Growth Here" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hier kein Wachstum"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aquí no hubo crecimiento"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune croissance ici"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessuna crescita qui"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此处没有增长"
           }
         }
       }
@@ -13298,6 +14080,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "没有标记的项目"
+          }
+        }
+      }
+    },
+    "No known cache growth" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kein Wachstum bekannter Caches"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin crecimiento de cachés conocidas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune croissance de cache connue"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessuna crescita delle cache note"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未发现已知缓存增长"
           }
         }
       }
@@ -13674,6 +14490,74 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "尚无统计信息"
+          }
+        }
+      }
+    },
+    "No Tracked Decrease" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine erfasste Abnahme"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin reducción registrada"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune baisse suivie"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessuna riduzione monitorata"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未发现已跟踪的减少"
+          }
+        }
+      }
+    },
+    "No Tracked Growth" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kein erfasstes Wachstum"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin crecimiento registrado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune croissance suivie"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessuna crescita monitorata"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未发现已跟踪的增长"
           }
         }
       }
@@ -18450,6 +19334,40 @@
         }
       }
     },
+    "Review" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prüfen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérifier"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verifica"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "需确认"
+          }
+        }
+      }
+    },
     "Review Cleanup" : {
       "localizations" : {
         "de" : {
@@ -19030,6 +19948,40 @@
         }
       }
     },
+    "Scan a disk once now, then OneDisk can answer exactly which tracked paths changed after the next scan." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scanne jetzt einmal einen Datenträger. Nach dem nächsten Scan zeigt OneDisk genau, welche erfassten Pfade sich geändert haben."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analiza un disco ahora y, tras el siguiente análisis, OneDisk mostrará qué rutas cambiaron."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analysez un disque maintenant ; après l’analyse suivante, OneDisk indiquera précisément les chemins modifiés."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scansiona ora un disco: dopo la scansione successiva OneDisk mostrerà quali percorsi sono cambiati."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "现在先扫描一次磁盘；下次扫描后，OneDisk 就能明确指出哪些路径发生了变化。"
+          }
+        }
+      }
+    },
     "Scan Again" : {
       "localizations" : {
         "de" : {
@@ -19269,6 +20221,40 @@
         }
       }
     },
+    "Scan Now" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jetzt scannen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analizar ahora"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analyser maintenant"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scansiona ora"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "立即扫描"
+          }
+        }
+      }
+    },
     "scan options fingerprint mismatch" : {
       "localizations" : {
         "de" : {
@@ -19437,6 +20423,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "扫描于 %@"
+          }
+        }
+      }
+    },
+    "Scanned Paths" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gescannte Pfade"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rutas analizadas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chemins analysés"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Percorsi scansionati"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "扫描路径"
           }
         }
       }
@@ -19643,6 +20663,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "扫描次数"
+          }
+        }
+      }
+    },
+    "Scheduled scans always revisit the selected disk so daily comparisons cover the same scope. OneDisk never deletes files automatically." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geplante Scans prüfen immer denselben Datenträger, damit tägliche Vergleiche denselben Umfang haben. OneDisk löscht niemals automatisch Dateien."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los análisis programados revisan siempre el disco elegido para mantener el mismo alcance. OneDisk nunca elimina archivos automáticamente."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les analyses planifiées réexaminent toujours le disque choisi afin de conserver le même périmètre. OneDisk ne supprime jamais automatiquement de fichiers."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le scansioni pianificate controllano sempre il disco scelto per mantenere lo stesso ambito. OneDisk non elimina mai file automaticamente."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "定时扫描会始终复查同一块磁盘，确保每天对比范围一致。OneDisk 绝不会自动删除文件。"
           }
         }
       }
@@ -19887,6 +20941,40 @@
         }
       }
     },
+    "See where disk space changed between two completed scans." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sieh, wo sich der Speicher zwischen zwei abgeschlossenen Scans verändert hat."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descubre dónde cambió el espacio entre dos análisis completos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voyez où l’espace a changé entre deux analyses terminées."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scopri dove è cambiato lo spazio tra due scansioni completate."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "查看两次完整扫描之间，磁盘空间究竟变在了哪里。"
+          }
+        }
+      }
+    },
     "Select %@" : {
       "comment" : "Accessibility label for selecting a cleanup candidate.",
       "localizations" : {
@@ -20123,6 +21211,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "默认选中。这些缓存可以重新下载或重新生成。"
+          }
+        }
+      }
+    },
+    "Set Up Daily Scans" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tägliche Scans einrichten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Configurar análisis diarios"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Configurer les analyses quotidiennes"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Configura scansioni giornaliere"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "设置每日扫描"
           }
         }
       }
@@ -21093,6 +22215,40 @@
         }
       }
     },
+    "Some snapshots contain only the largest 10,000 paths. Missing smaller paths are marked as limited evidence." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einige Momentaufnahmen enthalten nur die 10.000 größten Pfade. Fehlende kleinere Pfade werden als eingeschränkte Evidenz markiert."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Algunas instantáneas contienen solo las 10.000 rutas mayores. Las rutas pequeñas ausentes se marcan como evidencia limitada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Certains instantanés ne contiennent que les 10 000 plus grands chemins. Les petits chemins absents sont signalés comme preuve limitée."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alcune istantanee contengono solo i 10.000 percorsi più grandi. I percorsi minori mancanti sono indicati come prova limitata."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "部分快照只记录最大的 10,000 个路径；缺失的小路径会标记为“证据有限”。"
+          }
+        }
+      }
+    },
     "Source Code" : {
       "localizations" : {
         "de" : {
@@ -21157,6 +22313,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已探索空间"
+          }
+        }
+      }
+    },
+    "Start a Disk Growth Baseline" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wachstums-Ausgangswert erstellen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crear una referencia de crecimiento"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Créer une référence de croissance"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crea un riferimento di crescita"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "建立磁盘增长基线"
           }
         }
       }
@@ -21849,6 +23039,40 @@
         }
       }
     },
+    "Switch Growth History" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wachstumsverlauf wechseln"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambiar historial de crecimiento"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Changer d’historique de croissance"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambia cronologia di crescita"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "切换增长历史"
+          }
+        }
+      }
+    },
     "Symbolic links are never cleanup candidates." : {
       "localizations" : {
         "de" : {
@@ -21948,6 +23172,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Codex 临时文件，不包含会话、记忆、配置和历史记录。"
+          }
+        }
+      }
+    },
+    "The first scan was saved on %@. Run the same disk scan again to reveal where space changed." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der erste Scan wurde am %@ gespeichert. Scanne denselben Datenträger erneut, um Änderungen zu sehen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El primer análisis se guardó el %@. Vuelve a analizar el mismo disco para ver dónde cambió el espacio."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La première analyse a été enregistrée le %@. Analysez de nouveau le même disque pour voir les changements."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La prima scansione è stata salvata il %@. Scansiona di nuovo lo stesso disco per vedere le variazioni."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "首次扫描已于 %@ 保存。再次扫描同一块磁盘，即可查看空间变化位置。"
           }
         }
       }
@@ -23095,6 +24353,74 @@
         }
       }
     },
+    "Top Decreases" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stärkste Abnahmen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mayores reducciones"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Principales baisses"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riduzioni principali"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "减少最多"
+          }
+        }
+      }
+    },
+    "Top Growth" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stärkstes Wachstum"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mayor crecimiento"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Principales hausses"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crescita principale"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "增长最多"
+          }
+        }
+      }
+    },
     "topology contains too many child references" : {
       "comment" : "Error message when a topology contains too many child references.",
       "isCommentAutoGenerated" : true,
@@ -23127,6 +24453,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "拓扑包含过多子项引用"
+          }
+        }
+      }
+    },
+    "Tracked paths" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erfasste Pfade"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rutas registradas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chemins suivis"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Percorsi monitorati"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已跟踪路径"
           }
         }
       }
@@ -23510,6 +24870,40 @@
         }
       }
     },
+    "Updating Growth Baseline" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wachstums-Ausgangswert wird aktualisiert"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actualizando referencia de crecimiento"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mise à jour de la référence de croissance"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiornamento del riferimento di crescita"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在更新增长基线"
+          }
+        }
+      }
+    },
     "Usage Stats" : {
       "localizations" : {
         "de" : {
@@ -23852,6 +25246,40 @@
         }
       }
     },
+    "What Changed?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Was hat sich geändert?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Qué cambió?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qu’est-ce qui a changé ?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cosa è cambiato?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "空间变在哪？"
+          }
+        }
+      }
+    },
     "When enabled, directories with thousands of tiny files (like node_modules or caches) are summarized without expanding every file, dramatically improving scan speed." : {
       "localizations" : {
         "de" : {
@@ -23882,6 +25310,74 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "启用后，包含数千个小文件（如 node_modules 或缓存）的目录会汇总显示，而不会展开每个文件，从而显著提高扫描速度。"
+          }
+        }
+      }
+    },
+    "Where Space Grew" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wo Speicher gewachsen ist"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dónde aumentó el espacio"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Où l’espace a augmenté"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dove è cresciuto lo spazio"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "空间增长在哪里"
+          }
+        }
+      }
+    },
+    "Where Space Shrunk" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wo Speicher kleiner wurde"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dónde se redujo el espacio"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Où l’espace a diminué"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dove si è ridotto lo spazio"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "空间减少在哪里"
           }
         }
       }
