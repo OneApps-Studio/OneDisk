@@ -4,6 +4,7 @@ struct InspectorDetailsSections: View {
     let node: FileNodeRecord
     let growthDelta: Int64?
     let activeTarget: ScanTarget?
+    @State private var showsMoreDetails = false
 
     var body: some View {
         Section("Details") {
@@ -26,16 +27,18 @@ struct InspectorDetailsSections: View {
                 Text(node.itemKind(activeTarget: activeTarget))
             }
 
-            LabeledContent("Logical Size") {
-                Text(OneDiskFormatters.size(node.logicalSize))
-            }
+            DisclosureGroup("More Details", isExpanded: $showsMoreDetails) {
+                LabeledContent("Logical Size") {
+                    Text(OneDiskFormatters.size(node.logicalSize))
+                }
 
-            LabeledContent("Modified") {
-                Text(OneDiskFormatters.date(node.lastModified))
-            }
+                LabeledContent("Modified") {
+                    Text(OneDiskFormatters.date(node.lastModified))
+                }
 
-            LabeledContent("Access") {
-                Text(node.accessDescription)
+                LabeledContent("Access") {
+                    Text(node.accessDescription)
+                }
             }
         }
     }

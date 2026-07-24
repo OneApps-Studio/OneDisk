@@ -82,4 +82,40 @@ final class CleanupAdvisorTests: XCTestCase {
         XCTAssertEqual(suggestion?.isOldEnough, false)
         XCTAssertEqual(suggestion?.canAddToCleanup, false)
     }
+
+    func testAdvisorDoesNotOfferSymbolicLinkAsCleanupCandidate() {
+        let home = URL(filePath: "/Users/test", directoryHint: .isDirectory)
+        let linkedCache = FileNodeRecord(
+            id: "/Users/test/Library/Caches/Homebrew",
+            url: URL(filePath: "/Users/test/Library/Caches/Homebrew"),
+            name: "Homebrew",
+            isDirectory: true,
+            isSymbolicLink: true,
+            allocatedSize: 2_000,
+            logicalSize: 2_000,
+            descendantFileCount: 10,
+            lastModified: .now,
+            isPackage: false,
+            isAccessible: true,
+            isSelfAccessible: true,
+            isSynthetic: false,
+            isAutoSummarized: true
+        )
+        let root = makeTestDirectoryNode(
+            id: "/Users/test",
+            name: "test",
+            children: [linkedCache]
+        )
+        let tree = FileTreeStore(
+            root: root,
+            childrenByID: [root.id: [linkedCache]]
+        )
+
+        let suggestions = CleanupAdvisor.suggestions(
+            for: makeTestSnapshot(root: root, store: tree),
+            homeDirectory: home
+        )
+
+        XCTAssertFalse(suggestions.contains { $0.path == linkedCache.id })
+    }
 }

@@ -6,6 +6,8 @@ struct WorkspaceHeaderView: View {
 
     let snapshot: ScanSnapshot
     let focusNode: FileNodeRecord
+    @Binding var storageLayoutMode: StorageLayoutMode
+    @Binding var visualizationMode: ScanVisualizationMode
     let actions: WorkspaceActions
 
     var body: some View {
@@ -37,6 +39,10 @@ struct WorkspaceHeaderView: View {
                 .pickerStyle(.segmented)
                 .labelsHidden()
                 .frame(width: 270)
+
+                if appModel.workspaceMode == .storage {
+                    layoutMenu
+                }
 
                 Button {
                     actions.rescan()
@@ -73,6 +79,61 @@ struct WorkspaceHeaderView: View {
 
     private var statusSubtitle: String {
         snapshot.target.url.path
+    }
+
+    private var layoutMenu: some View {
+        Menu {
+            Button {
+                storageLayoutMode = .focused
+            } label: {
+                Label(
+                    StorageLayoutMode.focused.title,
+                    systemImage: storageLayoutMode == .focused
+                        ? "checkmark"
+                        : StorageLayoutMode.focused.systemImageName
+                )
+            }
+
+            Button {
+                storageLayoutMode = .classic
+            } label: {
+                Label(
+                    StorageLayoutMode.classic.title,
+                    systemImage: storageLayoutMode == .classic
+                        ? "checkmark"
+                        : StorageLayoutMode.classic.systemImageName
+                )
+            }
+
+            if storageLayoutMode == .classic {
+                Divider()
+
+                Menu("Map", systemImage: "chart.pie") {
+                    Button {
+                        visualizationMode = .treemap
+                    } label: {
+                        Label(
+                            "Treemap",
+                            systemImage: visualizationMode == .treemap ? "checkmark" : "rectangle.3.group"
+                        )
+                    }
+
+                    Button {
+                        visualizationMode = .sunburst
+                    } label: {
+                        Label(
+                            "Sunburst",
+                            systemImage: visualizationMode == .sunburst ? "checkmark" : "circle.hexagongrid"
+                        )
+                    }
+                }
+            }
+        } label: {
+            Label(storageLayoutMode.title, systemImage: storageLayoutMode.systemImageName)
+        }
+        .menuStyle(.borderlessButton)
+        .fixedSize()
+        .help("Switch between OneDisk's focused navigation and the original full-depth Radix layout.")
     }
 
     private var reportMenu: some View {

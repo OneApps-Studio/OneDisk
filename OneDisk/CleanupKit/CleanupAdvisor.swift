@@ -4,7 +4,8 @@ nonisolated enum CleanupAdvisor {
     static func suggestions(
         for snapshot: ScanSnapshot,
         homeDirectory: URL = FileManager.default.homeDirectoryForCurrentUser,
-        now: Date = .now
+        now: Date = .now,
+        safetyGuard: CleanupSafetyGuard = CleanupSafetyGuard()
     ) -> [CleanupSuggestion] {
         var nodeByPath: [String: FileNodeRecord] = [:]
         nodeByPath.reserveCapacity(snapshot.treeStore.nodeCount)
@@ -26,6 +27,11 @@ nonisolated enum CleanupAdvisor {
             }
 
             for node in candidates where node.allocatedSize > 0 {
+                guard !node.isSymbolicLink,
+                      (try? safetyGuard.validatePath(node.url)) != nil else {
+                    continue
+                }
+
                 let isOldEnough = isOldEnough(
                     node.lastModified,
                     minimumAgeDays: rule.minimumAgeDays,

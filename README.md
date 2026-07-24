@@ -6,7 +6,7 @@
 
 <p align="center">A native macOS disk analyzer that shows what is large, what is growing, and what is safe to review.</p>
 
-OneDisk is a free, open-source SwiftUI app for macOS 14 and later. It is a substantial fork of [Radix](https://github.com/colinvkim/Radix), with a new navigation model, daily growth history, a conservative cleanup advisor, menu bar status, scheduled scans, and reports designed for Codex or another AI agent.
+OneDisk is a free, open-source SwiftUI app for macOS 14 and later. It is a substantial fork of [Radix](https://github.com/colinvkim/Radix), with a new navigation model, daily growth history, a conservative cleanup advisor, menu bar status, scheduled scans, and reports designed for Codex or another AI agent. The focused OneDisk layout is the default, while the original full-depth Radix treemap/sunburst and file table remain available as Classic Radix View.
 
 ## What OneDisk adds
 
@@ -19,7 +19,7 @@ OneDisk is a free, open-source SwiftUI app for macOS 14 and later. It is a subst
 - Menu bar free-space status, launch-at-login support, and opt-in scheduled scans.
 - Quick Look, Reveal in Finder, Copy Path, Open, Add to Cleanup, and Move to Trash actions from the list, Treemap, inspector, and context menus.
 
-OneDisk never performs background cleanup. Scheduled work scans and records history only. File removal always requires an explicit user action and uses the macOS Trash flow.
+OneDisk never performs background cleanup. Scheduled work scans and records history only. File removal always requires an explicit user action and uses the macOS Trash flow. Cleanup candidate validation includes an adapted, BSD-licensed safety guard from [Mac Sai](https://github.com/iliyami/MacSai); OneDisk keeps its own stricter protected-data catalog and does not embed Mac Sai's broader cleaning engine.
 
 ## Install
 
@@ -69,7 +69,7 @@ macOS may require Full Disk Access to scan protected locations. OneDisk keeps th
 
 ## Attribution
 
-OneDisk is based on [Radix](https://github.com/colinvkim/Radix) by Colin Kim. The original MIT copyright and license are preserved. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+OneDisk is based on [Radix](https://github.com/colinvkim/Radix) by Colin Kim and adapts Mac Sai's cleanup path safety guard. The original MIT and BSD notices are preserved. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## License
 

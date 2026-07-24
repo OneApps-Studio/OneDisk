@@ -102,7 +102,7 @@ struct WorkspaceView: View {
                     snapshot: snapshot,
                     focusNode: focusNode,
                     focusedWorkspaceTarget: $focusedWorkspaceTarget,
-                    visualizationMode: visualizationMode,
+                    visualizationMode: $visualizationMode,
                     maxRenderedDepth: maxRenderedDepth,
                     showFreeSpaceInDiskMaps: showFreeSpaceInDiskMaps,
                     discardPileHiddenNodeIDs: discardPileHiddenNodeIDs,
