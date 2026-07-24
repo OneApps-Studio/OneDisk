@@ -255,6 +255,8 @@ final class AppModel: ObservableObject {
     @Published private(set) var usageStats = AppUsageStats.empty
     @Published var workspaceMode: WorkspaceMode = .cleanup
     @Published private(set) var growthRecords: [GrowthSnapshotRecord] = []
+    @Published private(set) var growthOverviewRecords: [GrowthSnapshotRecord] = []
+    @Published private(set) var isGrowthHistoryLoading = false
     @Published private(set) var selectedGrowthBaselineID: UUID?
     @Published private(set) var growthAnalysis: GrowthAnalysis?
     @Published private(set) var cleanupSuggestions: [CleanupSuggestion] = []
@@ -305,6 +307,7 @@ final class AppModel: ObservableObject {
     private var diskFreeSpaceCapacityRefreshTask: Task<Void, Never>?
     private var diskFreeSpaceCapacityRefreshGeneration = 0
     private var growthHistoryTask: Task<Void, Never>?
+    private var growthOverviewTask: Task<Void, Never>?
     private var growthAnalysisTask: Task<Void, Never>?
 
     init(
@@ -369,6 +372,7 @@ final class AppModel: ObservableObject {
         observeMountedVolumes()
         observePreferences()
         quickLookController.installKeyMonitor()
+        refreshGrowthOverview()
     }
 
     deinit {
@@ -393,6 +397,8 @@ final class AppModel: ObservableObject {
         targetCapacityDescriptionsRefreshTask = nil
         growthHistoryTask?.cancel()
         growthHistoryTask = nil
+        growthOverviewTask?.cancel()
+        growthOverviewTask = nil
         growthAnalysisTask?.cancel()
         growthAnalysisTask = nil
         cancelDiskFreeSpaceCapacityRefresh(clearCache: true)
@@ -485,6 +491,26 @@ final class AppModel: ObservableObject {
         }
         selectedGrowthBaselineID = id
         refreshGrowthAnalysis()
+    }
+
+    func refreshGrowthOverview() {
+        growthOverviewTask?.cancel()
+        let history = dependencies.growthHistory
+        isGrowthHistoryLoading = growthOverviewRecords.isEmpty
+        growthOverviewTask = Task { [weak self] in
+            guard let self else { return }
+            do {
+                let records = try await history.allRecords()
+                guard !Task.isCancelled else { return }
+                self.growthOverviewRecords = records
+                self.historyStatusMessage = nil
+            } catch {
+                guard !Task.isCancelled else { return }
+                self.historyStatusMessage = error.localizedDescription
+            }
+            self.isGrowthHistoryLoading = false
+            self.growthOverviewTask = nil
+        }
     }
 
     func growthDelta(for node: FileNodeRecord) -> Int64? {
@@ -3227,6 +3253,7 @@ final class AppModel: ObservableObject {
             guard let self else { return }
             do {
                 let records = try await history.save(snapshot)
+                let overviewRecords = try await history.allRecords()
                 guard !Task.isCancelled else { return }
                 let baseline = records.dropLast().last
                 async let suggestions = cleanupAnalysisService.suggestions(for: snapshot)
@@ -3245,6 +3272,7 @@ final class AppModel: ObservableObject {
                     return
                 }
                 self.growthRecords = records
+                self.growthOverviewRecords = overviewRecords
                 self.selectedGrowthBaselineID = baseline?.id
                 self.growthAnalysis = resolvedAnalysis
                 self.cleanupSuggestions = resolvedSuggestions

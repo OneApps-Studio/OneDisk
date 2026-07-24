@@ -54,9 +54,18 @@ actor GrowthHistoryStore: GrowthHistoryStoring {
     }
 
     func records(for targetPath: String) throws -> [GrowthSnapshotRecord] {
+        let normalized = URL(filePath: targetPath).standardizedFileURL.path
+        return try loadRecords(filenamePrefix: targetKey(normalized) + "-")
+            .filter { $0.targetPath == normalized }
+    }
+
+    func allRecords() throws -> [GrowthSnapshotRecord] {
+        try loadRecords(filenamePrefix: nil)
+    }
+
+    private func loadRecords(filenamePrefix: String?) throws -> [GrowthSnapshotRecord] {
         let fileManager = FileManager.default
         guard fileManager.fileExists(atPath: rootDirectory.path) else { return [] }
-        let prefix = targetKey(targetPath) + "-"
         let urls = try fileManager.contentsOfDirectory(
             at: rootDirectory,
             includingPropertiesForKeys: nil,
@@ -65,11 +74,13 @@ actor GrowthHistoryStore: GrowthHistoryStoring {
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .iso8601
         return urls
-            .filter { $0.lastPathComponent.hasPrefix(prefix) && $0.pathExtension == "json" }
+            .filter { url in
+                guard url.pathExtension == "json" else { return false }
+                return filenamePrefix.map(url.lastPathComponent.hasPrefix) ?? true
+            }
             .compactMap { url in
                 guard let data = try? Data(contentsOf: url),
-                      let record = try? decoder.decode(GrowthSnapshotRecord.self, from: data),
-                      record.targetPath == URL(filePath: targetPath).standardizedFileURL.path else {
+                      let record = try? decoder.decode(GrowthSnapshotRecord.self, from: data) else {
                     return nil
                 }
                 return record

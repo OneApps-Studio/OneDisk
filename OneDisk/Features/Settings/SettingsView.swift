@@ -39,6 +39,8 @@ private struct GeneralSettingsPane: View {
     @EnvironmentObject private var appModel: AppModel
     @AppStorage(ScheduledScanController.enabledKey) private var scheduledScanEnabled = false
     @AppStorage(ScheduledScanController.intervalHoursKey) private var scheduledScanIntervalHours = 24
+    @AppStorage(ScheduledScanController.targetPathKey) private var scheduledScanTargetPath = "/"
+    @AppStorage(ScheduledScanController.lastStartedAtKey) private var scheduledScanLastStartedAt = 0.0
     @StateObject private var loginItemController = LoginItemController()
 
     var body: some View {
@@ -66,6 +68,13 @@ private struct GeneralSettingsPane: View {
 
                 Toggle("Run scheduled scans", isOn: $scheduledScanEnabled)
 
+                Picker("Monitored disk", selection: $scheduledScanTargetPath) {
+                    ForEach(appModel.availableTargets.filter { $0.kind == .volume }) { target in
+                        Text(target.sidebarTitle).tag(target.url.standardizedFileURL.path)
+                    }
+                }
+                .disabled(!scheduledScanEnabled)
+
                 Picker("Scan interval", selection: $scheduledScanIntervalHours) {
                     Text("Every 6 hours").tag(6)
                     Text("Every 12 hours").tag(12)
@@ -75,9 +84,19 @@ private struct GeneralSettingsPane: View {
                 }
                 .disabled(!scheduledScanEnabled)
 
-                Text("Scheduled scans update growth history only. OneDisk never deletes files automatically.")
+                Text("Scheduled scans always revisit the selected disk so daily comparisons cover the same scope. OneDisk never deletes files automatically.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
+
+                if scheduledScanLastStartedAt > 0 {
+                    LabeledContent("Last scheduled scan") {
+                        Text(
+                            Date(timeIntervalSince1970: scheduledScanLastStartedAt),
+                            format: .dateTime.month().day().hour().minute()
+                        )
+                    }
+                    .font(.caption)
+                }
 
                 if let message = loginItemController.message {
                     Text(message)

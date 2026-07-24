@@ -5,7 +5,7 @@
 发布脚本会执行 Release 构建、Developer ID 签名验证、App 与 DMG 两次 Apple 公证、票据装订、Gatekeeper 校验和 SHA-256 生成：
 
 ```bash
-scripts/package-release.sh 0.2.0
+scripts/package-release.sh 0.3.0
 ```
 
 运行前需要：
@@ -21,7 +21,7 @@ scripts/package-release.sh 0.2.0
 The release script performs a Release build, Developer ID verification, separate Apple notarization for the app and DMG, ticket stapling, Gatekeeper assessment, and SHA-256 generation:
 
 ```bash
-scripts/package-release.sh 0.2.0
+scripts/package-release.sh 0.3.0
 ```
 
 Before running it, make sure:

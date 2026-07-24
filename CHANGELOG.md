@@ -2,6 +2,30 @@
 
 All notable OneDisk changes are documented here.
 
+## 0.3.0 — 2026-07-25
+
+### 中文
+
+- 重做“增长”主页：无需当前扫描即可读取历史，直接回答磁盘空间从哪里增加或减少。
+- 将 APFS 整盘已用空间变化与文件夹快照可归因变化分开显示，避免把快照和可清除空间波动误归因到目录。
+- 新增按净增长排序的路径榜单、增长量 Treemap、完整面包屑下钻、增加/减少切换与自定义对比基线。
+- 新增开发者缓存信号：可再生成缓存提供清理入口，源码、Git 数据与个人内容显示受保护状态。
+- 定时扫描固定使用用户选择的已挂载磁盘，不再从最近扫描过的任意文件夹推断目标。
+- 增长报告支持复制、导出 Markdown，以及复制并打开 Codex。
+- 空间、增长和清理使用各自聚焦的工具栏，减少重复入口与无效操作。
+- 新增增长比较、历史聚合、定时扫描目标和报告的自动化测试。
+
+### English
+
+- Rebuilt Growth so saved history is useful immediately, even when no live scan is open.
+- Separated APFS volume-used change from folder-snapshot attribution to avoid blaming directories for snapshot or purgeable-space fluctuations.
+- Added ranked path deltas, growth-area Treemaps, breadcrumb drill-down, increase/decrease filtering, and selectable comparison baselines.
+- Added developer-cache signals with cleanup entry points for regenerable data and explicit protection for source, Git, and personal content.
+- Scheduled scans now stay on the user-selected mounted disk instead of inferring a target from an arbitrary recent folder scan.
+- Added copy, Markdown export, and Copy and Open Codex actions for growth reports.
+- Scoped toolbar actions to their relevant workspace to reduce duplicate and inactive controls.
+- Added automated coverage for historical comparison, aggregation, scheduled targets, and reports.
+
 ## 0.2.0 — 2026-07-25
 
 ### 中文

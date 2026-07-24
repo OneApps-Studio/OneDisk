@@ -38,6 +38,7 @@ struct ContentView: View {
             WorkspaceDetailView(
                 scanState: appModel.scanState,
                 navigation: appModel.navigation,
+                workspaceMode: appModel.workspaceMode,
                 scanComparison: appModel.scanComparison,
                 isInspectorPresented: $showsInspector,
                 focusedWorkspaceTarget: $focusedWorkspaceTarget,
@@ -60,6 +61,7 @@ struct ContentView: View {
                 comparisonRowActions: comparisonRowActions,
                 actions: workspaceActions
             )
+            .id(appModel.workspaceMode)
         }
         .focusedSceneValue(\.workspaceFocusAction) { target in
             focusedWorkspaceTarget = target
@@ -78,7 +80,7 @@ struct ContentView: View {
         }
         .focusedSceneValue(\.inspectorVisibility, $showsInspector)
         .onChange(of: appModel.workspaceMode) { _, mode in
-            if mode == .cleanup {
+            if mode != .storage {
                 setInspectorPresented(false)
             }
         }
@@ -666,6 +668,7 @@ private struct WorkspaceWindowObserver: NSViewRepresentable {
 private struct WorkspaceDetailView: View {
     @ObservedObject var scanState: ScanCoordinator
     @ObservedObject var navigation: WorkspaceNavigationModel
+    let workspaceMode: WorkspaceMode
     let scanComparison: ScanComparison?
     @Binding var isInspectorPresented: Bool
     @FocusState.Binding var focusedWorkspaceTarget: WorkspaceFocusTarget?
@@ -706,22 +709,24 @@ private struct WorkspaceDetailView: View {
             )
                 .onAppear(perform: workspaceDidAppear)
                 .toolbar {
-                    ToolbarItemGroup(placement: .navigation) {
-                        Button {
-                            actions.navigateBack()
-                        } label: {
-                            Label("Back", systemImage: "chevron.backward")
-                        }
-                        .disabled(!navigation.canNavigateBack)
-                        .help("Back")
+                    if workspaceMode == .storage {
+                        ToolbarItemGroup(placement: .navigation) {
+                            Button {
+                                actions.navigateBack()
+                            } label: {
+                                Label("Back", systemImage: "chevron.backward")
+                            }
+                            .disabled(!navigation.canNavigateBack)
+                            .help("Back")
 
-                        Button {
-                            actions.navigateForward()
-                        } label: {
-                            Label("Forward", systemImage: "chevron.forward")
+                            Button {
+                                actions.navigateForward()
+                            } label: {
+                                Label("Forward", systemImage: "chevron.forward")
+                            }
+                            .disabled(!navigation.canNavigateForward)
+                            .help("Forward")
                         }
-                        .disabled(!navigation.canNavigateForward)
-                        .help("Forward")
                     }
                 }
         }

@@ -1,0 +1,312 @@
+{
+  "translations": {
+    "%lld baselines": {
+      "de": "%lld Vergleichspunkte",
+      "es": "%lld referencias",
+      "fr": "%lld points de référence",
+      "it": "%lld riferimenti",
+      "zh-Hans": "%lld 个基线"
+    },
+    "APFS capacity reading": {
+      "de": "APFS-Kapazitätswert",
+      "es": "Lectura de capacidad APFS",
+      "fr": "Mesure de capacité APFS",
+      "it": "Lettura della capacità APFS",
+      "zh-Hans": "APFS 容量读数"
+    },
+    "APFS used space can differ from folder totals because snapshots and purgeable space fluctuate. Path changes below come only from completed folder snapshots.": {
+      "de": "Der von APFS belegte Speicher kann wegen Momentaufnahmen und löschbarem Speicher von Ordnersummen abweichen. Die Pfadänderungen unten stammen nur aus abgeschlossenen Ordner-Momentaufnahmen.",
+      "es": "El espacio usado por APFS puede diferir de las carpetas por las instantáneas y el espacio purgable. Los cambios de ruta proceden solo de instantáneas completas.",
+      "fr": "L’espace utilisé par APFS peut différer des totaux de dossiers à cause des instantanés et de l’espace purgeable. Les changements ci-dessous proviennent uniquement d’instantanés terminés.",
+      "it": "Lo spazio usato da APFS può differire dai totali delle cartelle per istantanee e spazio eliminabile. Le variazioni dei percorsi derivano solo da istantanee completate.",
+      "zh-Hans": "APFS 已用空间会受快照和可清除空间影响，可能与文件夹总量不同。下方路径变化只来自两次完整的文件夹快照。"
+    },
+    "Baseline": {
+      "de": "Ausgangswert",
+      "es": "Referencia",
+      "fr": "Référence",
+      "it": "Riferimento",
+      "zh-Hans": "基线"
+    },
+    "Baseline Saved": {
+      "de": "Ausgangswert gespeichert",
+      "es": "Referencia guardada",
+      "fr": "Référence enregistrée",
+      "it": "Riferimento salvato",
+      "zh-Hans": "基线已保存"
+    },
+    "Choose a path from the ranked list or go back in the breadcrumb.": {
+      "de": "Wähle einen Pfad aus der Rangliste oder gehe in der Pfadleiste zurück.",
+      "es": "Elige una ruta de la lista o vuelve atrás en la ruta de navegación.",
+      "fr": "Choisissez un chemin dans la liste ou revenez avec le fil d’Ariane.",
+      "it": "Scegli un percorso dall’elenco o torna indietro con il breadcrumb.",
+      "zh-Hans": "从排行列表选择路径，或通过面包屑返回上级。"
+    },
+    "Choose a path from the ranked list for keyboard navigation.": {
+      "de": "Wähle für die Tastaturnavigation einen Pfad aus der Rangliste.",
+      "es": "Elige una ruta de la lista para navegar con el teclado.",
+      "fr": "Choisissez un chemin dans la liste pour naviguer au clavier.",
+      "it": "Scegli un percorso dall’elenco per navigare con la tastiera.",
+      "zh-Hans": "如需键盘导航，请从排行列表选择路径。"
+    },
+    "Click to explore": {
+      "de": "Klicken zum Erkunden",
+      "es": "Haz clic para explorar",
+      "fr": "Cliquez pour explorer",
+      "it": "Fai clic per esplorare",
+      "zh-Hans": "点击继续查看"
+    },
+    "Compared with": {
+      "de": "Verglichen mit",
+      "es": "Comparado con",
+      "fr": "Comparé à",
+      "it": "Confrontato con",
+      "zh-Hans": "对比基线"
+    },
+    "Comparing Snapshots…": {
+      "de": "Momentaufnahmen werden verglichen …",
+      "es": "Comparando instantáneas…",
+      "fr": "Comparaison des instantanés…",
+      "it": "Confronto delle istantanee…",
+      "zh-Hans": "正在对比快照…"
+    },
+    "Copy Growth Report": {
+      "de": "Wachstumsbericht kopieren",
+      "es": "Copiar informe de crecimiento",
+      "fr": "Copier le rapport de croissance",
+      "it": "Copia il rapporto di crescita",
+      "zh-Hans": "复制增长报告"
+    },
+    "Daily Disk History": {
+      "de": "Täglicher Datenträgerverlauf",
+      "es": "Historial diario del disco",
+      "fr": "Historique quotidien du disque",
+      "it": "Cronologia giornaliera del disco",
+      "zh-Hans": "每日磁盘趋势"
+    },
+    "Developer Caches": {
+      "de": "Entwickler-Caches",
+      "es": "Cachés de desarrollo",
+      "fr": "Caches de développement",
+      "it": "Cache di sviluppo",
+      "zh-Hans": "开发者缓存"
+    },
+    "Disk Used": {
+      "de": "Belegter Speicher",
+      "es": "Disco usado",
+      "fr": "Espace utilisé",
+      "it": "Spazio usato",
+      "zh-Hans": "磁盘已用"
+    },
+    "Export Growth Report…": {
+      "de": "Wachstumsbericht exportieren …",
+      "es": "Exportar informe de crecimiento…",
+      "fr": "Exporter le rapport de croissance…",
+      "it": "Esporta il rapporto di crescita…",
+      "zh-Hans": "导出增长报告…"
+    },
+    "Folder snapshot attribution": {
+      "de": "Zuordnung aus Ordner-Momentaufnahmen",
+      "es": "Atribución por instantáneas de carpetas",
+      "fr": "Attribution par instantanés de dossiers",
+      "it": "Attribuzione dalle istantanee delle cartelle",
+      "zh-Hans": "文件夹快照归因"
+    },
+    "Growth Treemap": {
+      "de": "Wachstums-Treemap",
+      "es": "Mapa de crecimiento",
+      "fr": "Treemap de croissance",
+      "it": "Treemap della crescita",
+      "zh-Hans": "增长树状图"
+    },
+    "Known cache paths grew": {
+      "de": "Bekannte Cache-Pfade sind gewachsen",
+      "es": "Aumentaron rutas de caché conocidas",
+      "fr": "Des chemins de cache connus ont augmenté",
+      "it": "Sono cresciuti percorsi cache noti",
+      "zh-Hans": "已知缓存路径增长"
+    },
+    "Last scheduled scan": {
+      "de": "Letzter geplanter Scan",
+      "es": "Último análisis programado",
+      "fr": "Dernière analyse planifiée",
+      "it": "Ultima scansione pianificata",
+      "zh-Hans": "上次定时扫描"
+    },
+    "Loading Growth History…": {
+      "de": "Wachstumsverlauf wird geladen …",
+      "es": "Cargando historial de crecimiento…",
+      "fr": "Chargement de l’historique de croissance…",
+      "it": "Caricamento della cronologia di crescita…",
+      "zh-Hans": "正在加载增长历史…"
+    },
+    "Monitored disk": {
+      "de": "Überwachter Datenträger",
+      "es": "Disco supervisado",
+      "fr": "Disque surveillé",
+      "it": "Disco monitorato",
+      "zh-Hans": "监控磁盘"
+    },
+    "No known cache growth": {
+      "de": "Kein Wachstum bekannter Caches",
+      "es": "Sin crecimiento de cachés conocidas",
+      "fr": "Aucune croissance de cache connue",
+      "it": "Nessuna crescita delle cache note",
+      "zh-Hans": "未发现已知缓存增长"
+    },
+    "No Decrease Here": {
+      "de": "Hier keine Abnahme",
+      "es": "Aquí no hubo reducción",
+      "fr": "Aucune baisse ici",
+      "it": "Nessuna riduzione qui",
+      "zh-Hans": "此处没有减少"
+    },
+    "No Growth Here": {
+      "de": "Hier kein Wachstum",
+      "es": "Aquí no hubo crecimiento",
+      "fr": "Aucune croissance ici",
+      "it": "Nessuna crescita qui",
+      "zh-Hans": "此处没有增长"
+    },
+    "No Tracked Decrease": {
+      "de": "Keine erfasste Abnahme",
+      "es": "Sin reducción registrada",
+      "fr": "Aucune baisse suivie",
+      "it": "Nessuna riduzione monitorata",
+      "zh-Hans": "未发现已跟踪的减少"
+    },
+    "No Tracked Growth": {
+      "de": "Kein erfasstes Wachstum",
+      "es": "Sin crecimiento registrado",
+      "fr": "Aucune croissance suivie",
+      "it": "Nessuna crescita monitorata",
+      "zh-Hans": "未发现已跟踪的增长"
+    },
+    "Review": {
+      "de": "Prüfen",
+      "es": "Revisar",
+      "fr": "Vérifier",
+      "it": "Verifica",
+      "zh-Hans": "需确认"
+    },
+    "Scan a disk once now, then OneDisk can answer exactly which tracked paths changed after the next scan.": {
+      "de": "Scanne jetzt einmal einen Datenträger. Nach dem nächsten Scan zeigt OneDisk genau, welche erfassten Pfade sich geändert haben.",
+      "es": "Analiza un disco ahora y, tras el siguiente análisis, OneDisk mostrará qué rutas cambiaron.",
+      "fr": "Analysez un disque maintenant ; après l’analyse suivante, OneDisk indiquera précisément les chemins modifiés.",
+      "it": "Scansiona ora un disco: dopo la scansione successiva OneDisk mostrerà quali percorsi sono cambiati.",
+      "zh-Hans": "现在先扫描一次磁盘；下次扫描后，OneDisk 就能明确指出哪些路径发生了变化。"
+    },
+    "Scan Now": {
+      "de": "Jetzt scannen",
+      "es": "Analizar ahora",
+      "fr": "Analyser maintenant",
+      "it": "Scansiona ora",
+      "zh-Hans": "立即扫描"
+    },
+    "Scanned Paths": {
+      "de": "Gescannte Pfade",
+      "es": "Rutas analizadas",
+      "fr": "Chemins analysés",
+      "it": "Percorsi scansionati",
+      "zh-Hans": "扫描路径"
+    },
+    "Scheduled scans always revisit the selected disk so daily comparisons cover the same scope. OneDisk never deletes files automatically.": {
+      "de": "Geplante Scans prüfen immer denselben Datenträger, damit tägliche Vergleiche denselben Umfang haben. OneDisk löscht niemals automatisch Dateien.",
+      "es": "Los análisis programados revisan siempre el disco elegido para mantener el mismo alcance. OneDisk nunca elimina archivos automáticamente.",
+      "fr": "Les analyses planifiées réexaminent toujours le disque choisi afin de conserver le même périmètre. OneDisk ne supprime jamais automatiquement de fichiers.",
+      "it": "Le scansioni pianificate controllano sempre il disco scelto per mantenere lo stesso ambito. OneDisk non elimina mai file automaticamente.",
+      "zh-Hans": "定时扫描会始终复查同一块磁盘，确保每天对比范围一致。OneDisk 绝不会自动删除文件。"
+    },
+    "See where disk space changed between two completed scans.": {
+      "de": "Sieh, wo sich der Speicher zwischen zwei abgeschlossenen Scans verändert hat.",
+      "es": "Descubre dónde cambió el espacio entre dos análisis completos.",
+      "fr": "Voyez où l’espace a changé entre deux analyses terminées.",
+      "it": "Scopri dove è cambiato lo spazio tra due scansioni completate.",
+      "zh-Hans": "查看两次完整扫描之间，磁盘空间究竟变在了哪里。"
+    },
+    "Set Up Daily Scans": {
+      "de": "Tägliche Scans einrichten",
+      "es": "Configurar análisis diarios",
+      "fr": "Configurer les analyses quotidiennes",
+      "it": "Configura scansioni giornaliere",
+      "zh-Hans": "设置每日扫描"
+    },
+    "Start a Disk Growth Baseline": {
+      "de": "Wachstums-Ausgangswert erstellen",
+      "es": "Crear una referencia de crecimiento",
+      "fr": "Créer une référence de croissance",
+      "it": "Crea un riferimento di crescita",
+      "zh-Hans": "建立磁盘增长基线"
+    },
+    "Some snapshots contain only the largest 10,000 paths. Missing smaller paths are marked as limited evidence.": {
+      "de": "Einige Momentaufnahmen enthalten nur die 10.000 größten Pfade. Fehlende kleinere Pfade werden als eingeschränkte Evidenz markiert.",
+      "es": "Algunas instantáneas contienen solo las 10.000 rutas mayores. Las rutas pequeñas ausentes se marcan como evidencia limitada.",
+      "fr": "Certains instantanés ne contiennent que les 10 000 plus grands chemins. Les petits chemins absents sont signalés comme preuve limitée.",
+      "it": "Alcune istantanee contengono solo i 10.000 percorsi più grandi. I percorsi minori mancanti sono indicati come prova limitata.",
+      "zh-Hans": "部分快照只记录最大的 10,000 个路径；缺失的小路径会标记为“证据有限”。"
+    },
+    "Switch Growth History": {
+      "de": "Wachstumsverlauf wechseln",
+      "es": "Cambiar historial de crecimiento",
+      "fr": "Changer d’historique de croissance",
+      "it": "Cambia cronologia di crescita",
+      "zh-Hans": "切换增长历史"
+    },
+    "The first scan was saved on %@. Run the same disk scan again to reveal where space changed.": {
+      "de": "Der erste Scan wurde am %@ gespeichert. Scanne denselben Datenträger erneut, um Änderungen zu sehen.",
+      "es": "El primer análisis se guardó el %@. Vuelve a analizar el mismo disco para ver dónde cambió el espacio.",
+      "fr": "La première analyse a été enregistrée le %@. Analysez de nouveau le même disque pour voir les changements.",
+      "it": "La prima scansione è stata salvata il %@. Scansiona di nuovo lo stesso disco per vedere le variazioni.",
+      "zh-Hans": "首次扫描已于 %@ 保存。再次扫描同一块磁盘，即可查看空间变化位置。"
+    },
+    "Tracked paths": {
+      "de": "Erfasste Pfade",
+      "es": "Rutas registradas",
+      "fr": "Chemins suivis",
+      "it": "Percorsi monitorati",
+      "zh-Hans": "已跟踪路径"
+    },
+    "Top Decreases": {
+      "de": "Stärkste Abnahmen",
+      "es": "Mayores reducciones",
+      "fr": "Principales baisses",
+      "it": "Riduzioni principali",
+      "zh-Hans": "减少最多"
+    },
+    "Top Growth": {
+      "de": "Stärkstes Wachstum",
+      "es": "Mayor crecimiento",
+      "fr": "Principales hausses",
+      "it": "Crescita principale",
+      "zh-Hans": "增长最多"
+    },
+    "Updating Growth Baseline": {
+      "de": "Wachstums-Ausgangswert wird aktualisiert",
+      "es": "Actualizando referencia de crecimiento",
+      "fr": "Mise à jour de la référence de croissance",
+      "it": "Aggiornamento del riferimento di crescita",
+      "zh-Hans": "正在更新增长基线"
+    },
+    "What Changed?": {
+      "de": "Was hat sich geändert?",
+      "es": "¿Qué cambió?",
+      "fr": "Qu’est-ce qui a changé ?",
+      "it": "Cosa è cambiato?",
+      "zh-Hans": "空间变在哪？"
+    },
+    "Where Space Grew": {
+      "de": "Wo Speicher gewachsen ist",
+      "es": "Dónde aumentó el espacio",
+      "fr": "Où l’espace a augmenté",
+      "it": "Dove è cresciuto lo spazio",
+      "zh-Hans": "空间增长在哪里"
+    },
+    "Where Space Shrunk": {
+      "de": "Wo Speicher kleiner wurde",
+      "es": "Dónde se redujo el espacio",
+      "fr": "Où l’espace a diminué",
+      "it": "Dove si è ridotto lo spazio",
+      "zh-Hans": "空间减少在哪里"
+    }
+  }
+}
