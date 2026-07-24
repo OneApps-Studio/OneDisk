@@ -89,9 +89,12 @@ enum SystemIntegration {
 
         let process = Process()
         process.executableURL = URL(filePath: "/usr/bin/pgrep")
-        process.arguments = ["-ifl", patterns.joined(separator: "|")]
-        process.standardOutput = Pipe()
-        process.standardError = Pipe()
+        process.arguments = ["-if", patterns.joined(separator: "|")]
+        // We only need pgrep's exit status. Piping verbose command lines and
+        // waiting before draining the pipe can deadlock when many matching
+        // processes have long arguments.
+        process.standardOutput = FileHandle.nullDevice
+        process.standardError = FileHandle.nullDevice
         do {
             try process.run()
             process.waitUntilExit()

@@ -28,13 +28,17 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-## Mac Sai SafetyGuard
+## Mac Sai SafetyGuard and Developer Cache Taxonomy
 
 OneDisk's `CleanupSafetyGuard` is adapted from Mac Sai's `SafetyGuard.swift`
-at commit `8c66f547bb1ed6abaff15c592f5ab01b86d65d42`:
+and parts of `CleanupCatalog` adapt the cache-only target taxonomy from Mac
+Sai's `DeveloperCacheCategories.swift` and `Constants.swift`, all at commit
+`8c66f547bb1ed6abaff15c592f5ab01b86d65d42`:
 
 - Project: https://github.com/iliyami/MacSai
 - Source: https://github.com/iliyami/MacSai/blob/8c66f547bb1ed6abaff15c592f5ab01b86d65d42/Sources/MacCleanKit/SafetyGuard.swift
+- Cache taxonomy: https://github.com/iliyami/MacSai/blob/8c66f547bb1ed6abaff15c592f5ab01b86d65d42/Sources/MacCleanKit/Categories/DeveloperCacheCategories.swift
+- Cache paths: https://github.com/iliyami/MacSai/blob/8c66f547bb1ed6abaff15c592f5ab01b86d65d42/Sources/MacCleanKit/Constants.swift
 - License: BSD 3-Clause
 
 BSD 3-Clause License

@@ -9,6 +9,7 @@ struct SidebarActions {
 }
 
 struct SidebarView: View {
+    @EnvironmentObject private var appModel: AppModel
     @ObservedObject var model: SidebarModel
     @ObservedObject var scanState: ScanCoordinator
     @FocusState.Binding var focusedWorkspaceTarget: WorkspaceFocusTarget?
@@ -18,29 +19,29 @@ struct SidebarView: View {
 
     @State private var discardPileDropIsTargeted = false
 
-    private var selection: Binding<String?> {
-        Binding(
-            get: { model.activeTargetID },
-            set: { newValue in
-                guard let newValue,
-                      newValue != model.activeTargetID else { return }
-                actions.selectTargetAfterViewUpdate(newValue)
-            }
-        )
-    }
-
     var body: some View {
         VStack(spacing: 0) {
-            List(selection: selection) {
-                if !model.smartTargetRows.isEmpty {
-                    Section("Smart Locations") {
-                        ForEach(model.smartTargetRows) { row in
-                            SidebarTargetRow(
+            List(selection: $appModel.workspaceMode) {
+                Section("OneDisk") {
+                    ForEach(WorkspaceMode.allCases) { mode in
+                        Label(mode.title, systemImage: mode.systemImageName)
+                            .tag(mode)
+                    }
+                }
+
+                if !volumeRows.isEmpty {
+                    Section("Disks") {
+                        ForEach(volumeRows) { row in
+                            SidebarTargetButton(
                                 target: row.target,
                                 subtitle: row.subtitle,
+                                isActive: model.activeTargetID == row.id,
+                                select: {
+                                    appModel.workspaceMode = .storage
+                                    actions.selectTargetAfterViewUpdate(row.id)
+                                },
                                 revealInFinder: { actions.revealInFinder(row.target) }
                             )
-                                .tag(row.id)
                         }
                     }
                 }
@@ -48,13 +49,17 @@ struct SidebarView: View {
                 if !model.recentScanTargetRows.isEmpty {
                     Section("Recent Scans") {
                         ForEach(model.recentScanTargetRows) { row in
-                            SidebarTargetRow(
+                            SidebarTargetButton(
                                 target: row.target,
                                 subtitle: row.subtitle,
+                                isActive: model.activeTargetID == row.id,
+                                select: {
+                                    appModel.workspaceMode = .storage
+                                    actions.selectTargetAfterViewUpdate(row.id)
+                                },
                                 revealInFinder: { actions.revealInFinder(row.target) },
                                 removeFromRecentScans: { actions.removeRecentTarget(row.target) }
                             )
-                                .tag(row.id)
                         }
                     }
                 }
@@ -74,8 +79,12 @@ struct SidebarView: View {
                 }
             }
         }
-        .navigationTitle("Locations")
+        .navigationTitle("OneDisk")
         .focused($focusedWorkspaceTarget, equals: .sidebar)
+    }
+
+    private var volumeRows: [SidebarTargetDisplay] {
+        model.smartTargetRows.filter { $0.target.kind == .volume }
     }
 
     private func addDroppedPayloadsToDiscardPile(_ payloads: [DiscardPileDragPayload]) -> Bool {
@@ -265,37 +274,57 @@ private struct DiscardPileSidebarButton: View {
     }
 }
 
-private struct SidebarTargetRow: View {
+private struct SidebarTargetButton: View {
     let target: ScanTarget
     let subtitle: String
+    let isActive: Bool
+    let select: () -> Void
     let revealInFinder: () -> Void
     let removeFromRecentScans: (() -> Void)?
 
     init(
         target: ScanTarget,
         subtitle: String,
+        isActive: Bool,
+        select: @escaping () -> Void,
         revealInFinder: @escaping () -> Void,
         removeFromRecentScans: (() -> Void)? = nil
     ) {
         self.target = target
         self.subtitle = subtitle
+        self.isActive = isActive
+        self.select = select
         self.revealInFinder = revealInFinder
         self.removeFromRecentScans = removeFromRecentScans
     }
 
     var body: some View {
-        Label {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(target.sidebarTitle)
-                Text(subtitle)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(1)
+        Button(action: select) {
+            Label {
+                HStack(spacing: 8) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(target.sidebarTitle)
+                        Text(subtitle)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .lineLimit(1)
+                    }
+
+                    Spacer(minLength: 0)
+
+                    if isActive {
+                        Image(systemName: "checkmark.circle.fill")
+                            .foregroundStyle(Color.accentColor)
+                            .accessibilityLabel("Current scan")
+                    }
+                }
+            } icon: {
+                Image(systemName: target.sidebarSymbolName)
+                    .foregroundStyle(target.kind == .volume ? Color.accentColor : Color.secondary)
             }
-        } icon: {
-            Image(systemName: target.sidebarSymbolName)
-                .foregroundStyle(target.kind == .volume ? Color.accentColor : Color.secondary)
         }
+        .buttonStyle(.plain)
+        .contentShape(.rect)
         .contextMenu {
             Button("Reveal in Finder", systemImage: OneDiskSystemImages.revealInFinder) {
                 revealInFinder()

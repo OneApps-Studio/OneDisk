@@ -30,16 +30,6 @@ struct WorkspaceHeaderView: View {
 
                 Spacer(minLength: 10)
 
-                Picker("Workspace", selection: $appModel.workspaceMode) {
-                    ForEach(WorkspaceMode.allCases) { mode in
-                        Label(mode.title, systemImage: mode.systemImageName)
-                            .tag(mode)
-                    }
-                }
-                .pickerStyle(.segmented)
-                .labelsHidden()
-                .frame(width: 270)
-
                 if appModel.workspaceMode == .storage {
                     layoutMenu
                 }
@@ -63,8 +53,11 @@ struct WorkspaceHeaderView: View {
 
             HStack(spacing: 14) {
                 BreadcrumbBar(
-                    nodes: navigation.breadcrumbNodes,
-                    onSelect: actions.focusNode
+                    segments: WorkspaceBreadcrumbBuilder.segments(
+                        target: snapshot.target,
+                        nodes: navigation.breadcrumbNodes
+                    ),
+                    onSelect: selectBreadcrumbSegment
                 )
 
                 Spacer(minLength: 10)
@@ -79,6 +72,20 @@ struct WorkspaceHeaderView: View {
 
     private var statusSubtitle: String {
         snapshot.target.url.path
+    }
+
+    private func selectBreadcrumbSegment(_ segment: WorkspaceBreadcrumbSegment) {
+        if let nodeID = segment.nodeID {
+            actions.focusNode(nodeID)
+            return
+        }
+
+        actions.startScan(
+            ScanTarget(
+                url: segment.url,
+                kind: segment.isVolumeRoot ? .volume : .folder
+            )
+        )
     }
 
     private var layoutMenu: some View {

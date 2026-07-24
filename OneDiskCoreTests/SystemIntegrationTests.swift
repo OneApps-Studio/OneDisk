@@ -4,6 +4,17 @@ import XCTest
 
 @MainActor
 final class SystemIntegrationTests: XCTestCase {
+    func testProcessProbeUsesExitStatusWithoutCapturingVerboseOutput() {
+        XCTAssertTrue(
+            SystemIntegration.isAnyProcessRunning(matching: ["launchd"])
+        )
+        XCTAssertFalse(
+            SystemIntegration.isAnyProcessRunning(
+                matching: ["OneDisk-no-such-process-\(UUID().uuidString)"]
+            )
+        )
+    }
+
     func testOpenThrowsWhenWorkspaceDeclinesURL() {
         let url = URL(filePath: "/tmp/missing.txt")
         let workspace = WorkspaceSpy(openResult: false)

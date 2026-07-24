@@ -493,25 +493,46 @@ private struct StatsSettingsPane: View {
                 }
 
                 Section("Scanning") {
-                    StatValueRow("Scans run", value: countText(appModel.usageStats.totalScansRun))
-                    StatValueRow("Largest scan", value: sizeText(appModel.usageStats.largestScanBytes))
-                    StatValueRow("Average scan speed", value: rateText(appModel.usageStats.averageScanBytesPerSecond))
-                    StatValueRow("Fastest scan speed", value: rateText(appModel.usageStats.fastestScanBytesPerSecond))
+                    StatValueRow(
+                        String(localized: "Scans run"),
+                        value: countText(appModel.usageStats.totalScansRun)
+                    )
+                    StatValueRow(
+                        String(localized: "Largest scan"),
+                        value: sizeText(appModel.usageStats.largestScanBytes)
+                    )
+                    StatValueRow(
+                        String(localized: "Average scan speed"),
+                        value: rateText(appModel.usageStats.averageScanBytesPerSecond)
+                    )
+                    StatValueRow(
+                        String(localized: "Fastest scan speed"),
+                        value: rateText(appModel.usageStats.fastestScanBytesPerSecond)
+                    )
                 }
 
                 Section("Interaction") {
                     StatValueRow(
-                        "Sunburst segments clicked",
+                        String(localized: "Sunburst segments clicked"),
                         value: countText(appModel.usageStats.sunburstSegmentsClicked)
                     )
                 }
 
                 Section("Trash") {
-                    StatValueRow("Files deleted", value: countText(appModel.usageStats.filesDeleted))
-                    StatValueRow("Folders deleted", value: countText(appModel.usageStats.foldersDeleted))
-                    StatValueRow("Bytes moved to Trash", value: sizeText(appModel.usageStats.bytesMovedToTrash))
                     StatValueRow(
-                        "Largest trash move",
+                        String(localized: "Files moved to Trash"),
+                        value: countText(appModel.usageStats.filesDeleted)
+                    )
+                    StatValueRow(
+                        String(localized: "Folders moved to Trash"),
+                        value: countText(appModel.usageStats.foldersDeleted)
+                    )
+                    StatValueRow(
+                        String(localized: "Bytes moved to Trash"),
+                        value: sizeText(appModel.usageStats.bytesMovedToTrash)
+                    )
+                    StatValueRow(
+                        String(localized: "Largest trash move"),
                         value: sizeText(appModel.usageStats.largestTrashMoveBytes)
                     )
                 }

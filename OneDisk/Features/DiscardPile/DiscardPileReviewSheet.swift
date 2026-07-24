@@ -42,7 +42,7 @@ struct DiscardPileReviewSheet: View {
                             .lineLimit(1)
                             .truncationMode(.middle)
                     }
-                    .width(min: 160, ideal: 220)
+                    .width(min: 140, ideal: 180)
 
                     TableColumn("Path") { row in
                         Text(row.path)
@@ -50,18 +50,13 @@ struct DiscardPileReviewSheet: View {
                             .truncationMode(.middle)
                             .help(row.path)
                     }
-                    .width(min: 240, ideal: 360)
+                    .width(min: 200, ideal: 300)
 
                     TableColumn("Size") { row in
                         Text(row.sizeText)
                             .monospacedDigit()
                     }
-                    .width(min: 90, ideal: 110)
-
-                    TableColumn("Kind") { row in
-                        Text(row.itemKind)
-                    }
-                    .width(min: 90, ideal: 110)
+                    .width(min: 72, ideal: 86)
 
                     TableColumn("") { row in
                         Button {
@@ -73,7 +68,7 @@ struct DiscardPileReviewSheet: View {
                         .buttonStyle(.borderless)
                         .help("Remove")
                     }
-                    .width(36)
+                    .width(30)
                 }
             }
 
@@ -95,7 +90,6 @@ struct DiscardPileReviewSheet: View {
                 Button(moveButtonTitle, role: .destructive) {
                     actions.moveToTrash()
                 }
-                .keyboardShortcut(.defaultAction)
                 .disabled(rows.isEmpty)
             }
         }
@@ -161,7 +155,6 @@ private struct DiscardPileReviewRow: Identifiable {
     let systemImageName: String
     let path: String
     let sizeText: String
-    let itemKind: String
 
     init(node: FileNodeRecord) {
         self.id = node.id
@@ -169,6 +162,5 @@ private struct DiscardPileReviewRow: Identifiable {
         self.systemImageName = node.systemImageName
         self.path = node.url.path
         self.sizeText = OneDiskFormatters.size(node.allocatedSize)
-        self.itemKind = node.itemKind
     }
 }

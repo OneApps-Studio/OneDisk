@@ -1,18 +1,21 @@
 import SwiftUI
 
 struct BreadcrumbBar: View {
-    let nodes: [FileNodeRecord]
-    let onSelect: (String) -> Void
+    let segments: [WorkspaceBreadcrumbSegment]
+    let onSelect: (WorkspaceBreadcrumbSegment) -> Void
 
     var body: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
+        ScrollView(.horizontal) {
             HStack(spacing: 6) {
-                ForEach(Array(nodes.enumerated()), id: \.element.id) { element in
-                    breadcrumbButton(node: element.element, isCurrent: element.offset == nodes.count - 1)
+                ForEach(segments.indices, id: \.self) { index in
+                    breadcrumbButton(
+                        segment: segments[index],
+                        isCurrent: index == segments.count - 1
+                    )
 
-                    if element.offset < nodes.count - 1 {
+                    if index < segments.count - 1 {
                         Image(systemName: "chevron.right")
-                            .font(.caption2)
+                            .font(.caption)
                             .foregroundStyle(.tertiary)
                             .accessibilityHidden(true)
                     }
@@ -20,17 +23,22 @@ struct BreadcrumbBar: View {
             }
             .padding(.vertical, 2)
         }
+        .scrollIndicators(.hidden)
     }
 
-    private func breadcrumbButton(node: FileNodeRecord, isCurrent: Bool) -> some View {
-        Button(node.name) {
-            onSelect(node.id)
+    private func breadcrumbButton(
+        segment: WorkspaceBreadcrumbSegment,
+        isCurrent: Bool
+    ) -> some View {
+        Button(segment.title) {
+            onSelect(segment)
         }
         .buttonStyle(.plain)
         .font(.subheadline.weight(isCurrent ? .semibold : .regular))
         .foregroundStyle(isCurrent ? Color.primary : Color.secondary)
         .lineLimit(1)
-        .accessibilityLabel(isCurrent ? "Current location, \(node.name)" : "Show \(node.name)")
+        .accessibilityLabel(isCurrent ? "Current location, \(segment.title)" : "Show \(segment.title)")
         .accessibilityHint(isCurrent ? "Current focus in the filesystem hierarchy." : "Navigates to this location.")
+        .help(segment.url.path)
     }
 }

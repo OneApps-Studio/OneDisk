@@ -4,30 +4,136 @@
 
 <h1 align="center">OneDisk</h1>
 
-<p align="center">A native macOS disk analyzer that shows what is large, what is growing, and what is safe to review.</p>
+<p align="center">看清磁盘占用、增长来源，并安全地一键清理可再生成缓存。</p>
 
-OneDisk is a free, open-source SwiftUI app for macOS 14 and later. It is a substantial fork of [Radix](https://github.com/colinvkim/Radix), with a new navigation model, daily growth history, a conservative cleanup advisor, menu bar status, scheduled scans, and reports designed for Codex or another AI agent. The focused OneDisk layout is the default, while the original full-depth Radix treemap/sunburst and file table remain available as Classic Radix View.
+<p align="center">Understand disk usage, trace what is growing, and safely clean regenerable caches in one click.</p>
 
-## What OneDisk adds
+[English](#english) · [下载最新版本](https://github.com/OneApps-Studio/OneDisk/releases/latest) · [清理引擎研究](docs/research/macos-cleaner-candidate-evaluation.md)
 
-- A focused three-column workspace: folders by size, an interactive one-level Treemap, and a concise inspector.
-- Breadcrumb navigation. Enter a folder to redraw the list and Treemap for that folder instead of rendering the whole hierarchy at once.
-- Daily local growth snapshots with baseline selection, increase/decrease lists, and a Treemap whose area represents positive growth.
-- A conservative Cleanup workspace. Known regenerable caches can be added to a review list; personal data, source code, Xcode Archives, simulator devices, Codex sessions, Downloads, and Trash are protected.
-- Markdown or text reports with previous size, current size, delta, modification evidence, and cleanup risk.
-- Copy Report and Copy & Open Codex actions.
-- Menu bar free-space status, launch-at-login support, and opt-in scheduled scans.
-- Quick Look, Reveal in Finder, Copy Path, Open, Add to Cleanup, and Move to Trash actions from the list, Treemap, inspector, and context menus.
+## 中文
 
-OneDisk never performs background cleanup. Scheduled work scans and records history only. File removal always requires an explicit user action and uses the macOS Trash flow. Cleanup candidate validation includes an adapted, BSD-licensed safety guard from [Mac Sai](https://github.com/iliyami/MacSai); OneDisk keeps its own stricter protected-data catalog and does not embed Mac Sai's broader cleaning engine.
+OneDisk 是一款免费、开源、原生的 macOS 磁盘空间分析与安全清理工具，支持 macOS Sonoma 14 及以上版本。它基于 [Radix](https://github.com/colinvkim/Radix) 深度改造，默认提供更聚焦的逐层浏览方式，同时保留原始 Radix 的全深度 Treemap、Sunburst 和文件表格。
 
-## Install
+### 核心功能
+
+- **一键安全清理**：只扫描明确声明的可再生成缓存，默认选中安全项；共享下载、浏览器运行时等候选必须手动确认。
+- **完整安全链路**：清理前重新验证规则边界、symlink、文件系统 `device/inode`、时间条件和相关运行进程；执行只进入 macOS 废纸篓，不提供永久删除。
+- **清理后复核**：区分候选的名义大小与清理前后可用空间变化，避免把 APFS 克隆、硬链接或可清除空间误报为真实释放量。
+- **磁盘空间分析**：左侧按大小排序，右侧展示当前文件夹的一层 Treemap；点击文件夹继续深入，不一次铺满整棵目录树。
+- **完整面包屑**：从物理卷根目录一直显示到当前文件夹；点击任意层级即可返回或重新扫描该位置。
+- **多磁盘切换**：侧边栏列出当前挂载的磁盘卷，可直接切换扫描目标。
+- **增长归因**：保存本地历史快照，比较上次与当前大小，按路径显示增长、减少、修改时间和证据；增长 Treemap 的面积代表增长量。
+- **经典视图**：可切换到原 Radix 的全深度 Treemap 或 Sunburst。
+- **报告与 Codex**：清理、空间和增长结果都可复制或导出为 Markdown/TXT，也可复制后直接打开 Codex。
+- **日常入口**：菜单栏显示剩余空间，支持开机启动和用户主动开启的定时扫描。定时任务只扫描并记录历史，不会后台清理。
+- **多语言**：英语、简体中文、德语、西班牙语、法语和意大利语。
+
+### 清理安全模型
+
+OneDisk 没有引入第二套宽泛的“万能清理器”。清理功能采用单向、可审计的原生 Swift 管线：
+
+```text
+CleanupCatalog 明确路径与风险
+  → CleanupScanner 定向测量（不跟随 symlink、不跨卷、hard-link aware）
+  → CleanupPlan（安全 / 需确认 / 受保护）
+  → 用户确认
+  → CleanupExecutor 再校验 path + identity + mtime + process
+  → macOS Trash
+  → CleanupReceipt + 可用空间复核
+```
+
+安全策略与开发缓存分类选择性适配自 BSD-3-Clause 许可的 [MacSai](https://github.com/iliyami/MacSai/tree/8c66f547bb1ed6abaff15c592f5ab01b86d65d42)。执行回执、分阶段交互和清理后复核参考了 MIT 项目 MacSift 与 ClearDisk 的设计思路，但删除入口由 OneDisk 独立实现并测试。
+
+下列内容不会被一键清理：Downloads、照片、影片、Mail、Messages、应用容器文档、Chrome profile、项目源码、Git worktree、Xcode Archives、CoreSimulator 设备、Codex 会话、数据库、备份和废纸篓内容。
+
+### 安装
+
+1. 从 [GitHub Releases](https://github.com/OneApps-Studio/OneDisk/releases/latest) 下载最新 DMG。
+2. 打开 DMG，将 OneDisk 拖到 `Applications`。
+3. 第一次打开后，可按需授予“完全磁盘访问权限”，以扫描受 macOS 隐私保护的位置。
+
+扫描与增长历史只保存在本机。报告在本机生成。“复制并打开 Codex”只会把报告复制到剪贴板并启动 Codex，不会由 OneDisk 上传数据。
+
+### 构建与测试
+
+需要 Xcode 26 或更新版本及 Swift 6.2+：
+
+```bash
+git clone https://github.com/OneApps-Studio/OneDisk.git
+cd OneDisk
+swift test
+xcodebuild \
+  -project OneDisk.xcodeproj \
+  -scheme OneDisk \
+  -configuration Debug \
+  -destination 'platform=macOS' \
+  build
+```
+
+`OneDiskCore` 不依赖第三方 Swift Package。发布前请同时运行完整 Swift 测试、Debug/Release 构建、签名校验和真实应用交互检查。
+签名、公证与 Universal DMG 的完整流程见 [发布说明](docs/releasing.md)。
+
+### 项目结构
+
+```text
+OneDisk/
+├── OneDisk/
+│   ├── App/                 # App 场景、菜单栏、开机启动与定时扫描
+│   ├── CleanupKit/          # 清理目录、扫描、计划、安全门、执行与回执
+│   ├── Features/            # 空间、增长、清理、报告、设置与交互
+│   ├── Models/              # 扫描树、历史、增长与面包屑模型
+│   ├── Services/            # 扫描、比较、持久化、系统操作与报告
+│   └── ViewModels/          # 主状态与导航协调
+├── OneDiskCoreTests/
+├── scripts/
+├── Package.swift
+└── OneDisk.xcodeproj/
+```
+
+---
+
+## English
+
+OneDisk is a free, open-source, native macOS disk analyzer and safety-first cleaner for macOS Sonoma 14 and later. It is a substantial fork of [Radix](https://github.com/colinvkim/Radix). OneDisk makes focused, folder-by-folder navigation the default while keeping Radix’s original full-depth Treemap, Sunburst, and file table as the Classic view.
+
+### Highlights
+
+- **One-click safe cleanup:** scans only explicitly declared regenerable caches. Safe items are selected by default; shared downloads and browser runtimes require manual review.
+- **End-to-end validation:** rechecks the cleanup rule boundary, symlinks, filesystem `device/inode`, age requirements, and related running processes immediately before execution.
+- **Trash only:** cleanup uses the native macOS Trash. There is no permanent-delete mode and no fallback to `rm`.
+- **Post-clean verification:** reports nominal candidate size separately from the observed change in available disk capacity.
+- **Focused disk analysis:** folders are sorted by size beside a one-level interactive Treemap. Enter a folder to redraw both views for that folder.
+- **Complete breadcrumbs:** navigation starts at the physical volume root and continues to the current folder.
+- **Multiple disks:** mounted volumes appear in the sidebar and can be selected directly.
+- **Growth attribution:** local snapshots show which concrete paths grew or shrank, with previous size, current size, delta, modification evidence, and a growth-area Treemap.
+- **Classic Radix view:** the original full-depth Treemap and Sunburst remain available.
+- **AI-ready reports:** copy or export cleanup, storage, and growth reports as Markdown/TXT, or copy and open Codex.
+- **Everyday convenience:** menu bar free-space status, launch at login, and opt-in scheduled scans. Scheduled work records history only and never cleans in the background.
+- **Localized UI:** English, Simplified Chinese, German, Spanish, French, and Italian.
+
+### Safety architecture
+
+```text
+Explicit CleanupCatalog
+  → targeted CleanupScanner (no symlink following, no volume crossing, hard-link aware)
+  → CleanupPlan (Safe / Review / Protected)
+  → user confirmation
+  → CleanupExecutor revalidates path + identity + mtime + process
+  → native macOS Trash
+  → CleanupReceipt + available-capacity verification
+```
+
+OneDisk selectively adapts its safety guard and developer-cache taxonomy from BSD-3-Clause-licensed [MacSai](https://github.com/iliyami/MacSai/tree/8c66f547bb1ed6abaff15c592f5ab01b86d65d42). Receipt, staged interaction, and post-clean verification ideas were informed by the MIT projects MacSift and ClearDisk; OneDisk independently implements and tests its deletion boundary.
+
+Downloads, photos, movies, Mail, Messages, application-container documents, Chrome profiles, source code, Git worktrees, Xcode Archives, CoreSimulator devices, Codex sessions, databases, backups, and Trash contents are never part of one-click cleanup.
+
+### Install
 
 Download the latest DMG from [GitHub Releases](https://github.com/OneApps-Studio/OneDisk/releases/latest), open it, and drag OneDisk to Applications.
 
-OneDisk currently requires macOS Sonoma 14 or later.
+Scans and growth history stay on the Mac. Reports are generated locally. “Copy and Open Codex” copies the report to the pasteboard and activates Codex; OneDisk does not upload it.
 
-## Build and test
+### Build and test
 
 OneDisk requires Xcode 26 or later with Swift 6.2+.
 
@@ -43,34 +149,11 @@ xcodebuild \
   build
 ```
 
-`OneDiskCore` intentionally has no external package dependencies. The complete app is built by `OneDisk.xcodeproj`.
+`OneDiskCore` has no external package dependencies.
+See the [release process](docs/releasing.md) for the signed, notarized Universal DMG workflow.
 
-## Project structure
+## Attribution and license
 
-```text
-OneDisk/
-├── OneDisk/
-│   ├── App/                 # App scenes, menu bar, login and scheduling
-│   ├── CleanupKit/          # Conservative cleanup catalog and advisor
-│   ├── Features/            # Workspace, growth, cleanup, reports and settings
-│   ├── Models/              # Scan tree, history and growth models
-│   ├── Services/            # Scanner, comparison, persistence and reports
-│   └── ViewModels/          # Main-actor app and navigation state
-├── OneDiskCoreTests/
-├── Package.swift
-└── OneDisk.xcodeproj/
-```
+OneDisk is based on Radix by Colin Kim and adapts selected MacSai safety/catalog code. Original MIT and BSD notices are preserved in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-## Privacy
-
-Scans and growth history remain on the Mac. Reports are generated locally. “Copy & Open Codex” copies the report to the pasteboard and activates Codex; OneDisk does not upload the report itself.
-
-macOS may require Full Disk Access to scan protected locations. OneDisk keeps the original permission guidance and reports paths it could not read.
-
-## Attribution
-
-OneDisk is based on [Radix](https://github.com/colinvkim/Radix) by Colin Kim and adapts Mac Sai's cleanup path safety guard. The original MIT and BSD notices are preserved. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
-
-## License
-
-[MIT](LICENSE). Contributions are welcome.
+OneDisk is released under the [MIT License](LICENSE). Contributions are welcome.

@@ -76,6 +76,7 @@ struct BulkFileActions {
 }
 
 struct WorkspaceView: View {
+    @EnvironmentObject private var appModel: AppModel
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     @ObservedObject var scanState: ScanCoordinator
@@ -94,7 +95,9 @@ struct WorkspaceView: View {
 
     var body: some View {
         Group {
-            if let snapshot = scanState.snapshot,
+            if appModel.workspaceMode == .cleanup {
+                CleanupWorkspaceView()
+            } else if let snapshot = scanState.snapshot,
                let focusNode = navigation.currentFocusNode {
                 ActiveWorkspaceView(
                     scanState: scanState,
@@ -190,14 +193,16 @@ struct WorkspaceView: View {
                     .help("Compare Scans")
                 }
             }
-            ToolbarItem(placement: .automatic) {
-                Button {
-                    isInspectorPresented.toggle()
-                } label: {
-                    Label(inspectorToggleTitle, systemImage: "sidebar.trailing")
+            if appModel.workspaceMode != .cleanup {
+                ToolbarItem(placement: .automatic) {
+                    Button {
+                        isInspectorPresented.toggle()
+                    } label: {
+                        Label(inspectorToggleTitle, systemImage: "sidebar.trailing")
+                    }
+                    .labelStyle(.iconOnly)
+                    .help(inspectorToggleTitle)
                 }
-                .labelStyle(.iconOnly)
-                .help(inspectorToggleTitle)
             }
         }
         .dropDestination(for: URL.self) { urls, _ in

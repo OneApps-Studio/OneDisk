@@ -104,24 +104,34 @@ struct GrowthWorkspaceView: View {
         }
     }
 
+    @ViewBuilder
     private func decreaseContent(_ analysis: GrowthAnalysis) -> some View {
         let decreases = analysis.changes.filter { $0.delta < 0 }
-        return List(decreases) { change in
-            HStack {
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(change.name)
-                    Text(change.path)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                        .lineLimit(1)
+
+        if decreases.isEmpty {
+            ContentUnavailableView(
+                "No Decreases",
+                systemImage: "arrow.down.right.circle",
+                description: Text("No tracked items became smaller for this comparison.")
+            )
+        } else {
+            List(decreases) { change in
+                HStack {
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(change.name)
+                        Text(change.path)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .lineLimit(1)
+                    }
+                    Spacer()
+                    Text(signedSize(change.delta))
+                        .foregroundStyle(.orange)
+                        .monospacedDigit()
                 }
-                Spacer()
-                Text(signedSize(change.delta))
-                    .foregroundStyle(.orange)
-                    .monospacedDigit()
             }
+            .listStyle(.inset)
         }
-        .listStyle(.inset)
     }
 
     private func signedSize(_ bytes: Int64) -> String {

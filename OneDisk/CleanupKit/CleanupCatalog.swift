@@ -1,5 +1,15 @@
 import Foundation
 
+/*
+ The developer-cache rules below adapt the cache-only target taxonomy from:
+ https://github.com/iliyami/MacSai/blob/8c66f547bb1ed6abaff15c592f5ab01b86d65d42/Sources/MacCleanKit/Categories/DeveloperCacheCategories.swift
+
+ Copyright (c) 2026, Mac Sai Contributors
+ Licensed under the BSD 3-Clause License. See THIRD_PARTY_NOTICES.md.
+
+ OneDisk deliberately excludes MacSai targets that can contain archives,
+ simulator devices, application data, or broad user caches.
+ */
 nonisolated enum CleanupCatalog {
     static let rules: [CleanupRule] = [
         CleanupRule(
@@ -61,6 +71,106 @@ nonisolated enum CleanupCatalog {
             minimumAgeDays: nil,
             explanation: "Downloaded package data that Yarn can fetch again.",
             blockedProcessNames: []
+        ),
+        CleanupRule(
+            id: "cargo-download-cache",
+            title: "Cargo Download Cache",
+            pathTemplate: "~/.cargo/registry/cache",
+            risk: .regenerable,
+            scope: .exact,
+            minimumAgeDays: nil,
+            explanation: "Downloaded Rust crates that Cargo can fetch again.",
+            blockedProcessNames: ["cargo"]
+        ),
+        CleanupRule(
+            id: "pip-download-cache",
+            title: "pip Download Cache",
+            pathTemplate: "~/Library/Caches/pip",
+            risk: .regenerable,
+            scope: .exact,
+            minimumAgeDays: nil,
+            explanation: "Downloaded Python packages that pip can fetch again.",
+            blockedProcessNames: ["pip"]
+        ),
+        CleanupRule(
+            id: "gradle-cache",
+            title: "Gradle Build Cache",
+            pathTemplate: "~/.gradle/caches",
+            risk: .regenerable,
+            scope: .exact,
+            minimumAgeDays: nil,
+            explanation: "Gradle dependency and build caches that can be regenerated.",
+            blockedProcessNames: ["gradle", "GradleDaemon"]
+        ),
+        CleanupRule(
+            id: "gradle-wrapper-downloads",
+            title: "Gradle Wrapper Downloads",
+            pathTemplate: "~/.gradle/wrapper/dists",
+            risk: .regenerable,
+            scope: .exact,
+            minimumAgeDays: nil,
+            explanation: "Downloaded Gradle distributions that the wrapper can fetch again.",
+            blockedProcessNames: ["gradle", "GradleDaemon"]
+        ),
+        CleanupRule(
+            id: "swiftpm-cache",
+            title: "Swift Package Manager Cache",
+            pathTemplate: "~/Library/Caches/org.swift.swiftpm",
+            risk: .regenerable,
+            scope: .exact,
+            minimumAgeDays: nil,
+            explanation: "Downloaded Swift package data that SwiftPM can fetch again.",
+            blockedProcessNames: ["swift", "swift-build", "xcodebuild", "Xcode"]
+        ),
+        CleanupRule(
+            id: "cocoapods-cache",
+            title: "CocoaPods Cache",
+            pathTemplate: "~/Library/Caches/CocoaPods",
+            risk: .regenerable,
+            scope: .exact,
+            minimumAgeDays: nil,
+            explanation: "Downloaded pod archives that CocoaPods can fetch again.",
+            blockedProcessNames: ["pod"]
+        ),
+        CleanupRule(
+            id: "codex-temp-cache",
+            title: "Codex Temporary Cache",
+            pathTemplate: "~/.codex/.tmp",
+            risk: .regenerable,
+            scope: .exact,
+            minimumAgeDays: nil,
+            explanation: "Temporary Codex files. Sessions, memory, configuration, and history are excluded.",
+            blockedProcessNames: ["Codex"]
+        ),
+        CleanupRule(
+            id: "codex-download-cache",
+            title: "Codex Download Cache",
+            pathTemplate: "~/.codex/cache",
+            risk: .regenerable,
+            scope: .exact,
+            minimumAgeDays: nil,
+            explanation: "Regenerable Codex cache data. Sessions, memory, configuration, and history are excluded.",
+            blockedProcessNames: ["Codex"]
+        ),
+        CleanupRule(
+            id: "cursor-cache",
+            title: "Cursor App Cache",
+            pathTemplate: "~/Library/Application Support/Cursor/Cache",
+            risk: .regenerable,
+            scope: .exact,
+            minimumAgeDays: nil,
+            explanation: "Cursor application cache. User settings, projects, history, and extensions are excluded.",
+            blockedProcessNames: ["Cursor"]
+        ),
+        CleanupRule(
+            id: "cursor-code-cache",
+            title: "Cursor Code Cache",
+            pathTemplate: "~/Library/Application Support/Cursor/Code Cache",
+            risk: .regenerable,
+            scope: .exact,
+            minimumAgeDays: nil,
+            explanation: "Cursor compiled code cache. User settings, projects, history, and extensions are excluded.",
+            blockedProcessNames: ["Cursor"]
         ),
         CleanupRule(
             id: "chrome-cache",

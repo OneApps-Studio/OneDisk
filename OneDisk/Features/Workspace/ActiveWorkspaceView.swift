@@ -61,7 +61,7 @@ struct ActiveWorkspaceView: View {
                 actions: actions
             )
         case .cleanup:
-            CleanupWorkspaceView(scanState: scanState, actions: actions)
+            CleanupWorkspaceView()
         }
     }
 
