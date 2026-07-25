@@ -85,7 +85,7 @@ struct ContentView: View {
             }
         }
         .onChange(of: appModel.navigation.selectedNodeID) { _, nodeID in
-            setInspectorPresented(nodeID != nil && appModel.workspaceMode != .cleanup)
+            setInspectorPresented(nodeID != nil && appModel.workspaceMode == .storage)
         }
         .onChange(of: appModel.archiveOperation) { previousOperation, currentOperation in
             guard previousOperation?.kind == .compare,

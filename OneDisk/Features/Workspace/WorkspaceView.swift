@@ -97,6 +97,13 @@ struct WorkspaceView: View {
         Group {
             if appModel.workspaceMode == .cleanup {
                 CleanupWorkspaceView()
+            } else if appModel.workspaceMode == .largeFiles {
+                LargeFilesWorkspaceView(
+                    snapshot: scanState.snapshot,
+                    isScanning: scanState.isScanning,
+                    startupDiskTarget: startupDiskTarget,
+                    actions: actions
+                )
             } else if appModel.workspaceMode == .growth {
                 GrowthOverviewWorkspaceView(
                     scanState: scanState,

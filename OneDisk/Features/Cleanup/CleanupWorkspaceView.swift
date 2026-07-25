@@ -5,16 +5,21 @@ struct CleanupWorkspaceView: View {
 
     var body: some View {
         CleanupDashboardView(
-            coordinator: appModel.cleanupCoordinator
+            coordinator: appModel.cleanupCoordinator,
+            showLargeFiles: {
+                appModel.workspaceMode = .largeFiles
+            }
         )
     }
 }
 
 private struct CleanupDashboardView: View {
     @ObservedObject var coordinator: CleanupCoordinator
+    let showLargeFiles: () -> Void
 
     @State private var isConfirmingCleanup = false
-    @State private var showsReviewCandidates = false
+    @State private var selectedCategory: CleanupCategory?
+    @State private var expandedCategories = Set<CleanupCategory>()
     @State private var showsProtectedRules = false
     @State private var showsScanIssues = false
 
@@ -90,9 +95,9 @@ private struct CleanupDashboardView: View {
             .accessibilityHidden(true)
 
             VStack(alignment: .leading, spacing: 4) {
-                Text("Safe Cleanup")
+                Text("Smart Cleanup")
                     .font(.title2.weight(.semibold))
-                Text("One click for known, regenerable caches. Personal data and broad application folders stay protected.")
+                Text("Clean common Mac junk and developer caches. Uncertain items always wait for your review.")
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -144,61 +149,26 @@ private struct CleanupDashboardView: View {
     @ViewBuilder
     private var reportContent: some View {
         if let report = coordinator.report {
-            cleanupSummary(report)
+            cleanupSummary
+            categoryOverview(report)
 
             if report.candidates.isEmpty {
                 noCandidatesCard
             } else {
-                candidateSection(
-                    title: String(localized: "Safe to Regenerate"),
-                    subtitle: String(localized: "Selected by default. These caches can be downloaded or rebuilt."),
-                    systemImage: "checkmark.shield.fill",
-                    tint: .green,
-                    candidates: report.regenerableCandidates
-                )
-
-                if !report.reviewCandidates.isEmpty {
-                    DisclosureGroup(isExpanded: $showsReviewCandidates) {
-                        VStack(spacing: 0) {
-                            ForEach(report.reviewCandidates) { candidate in
-                                CleanupCandidateRow(
-                                    candidate: candidate,
-                                    isBlocked: coordinator.blockedCandidateIDs.contains(candidate.id),
-                                    isSelected: Binding(
-                                        get: { coordinator.selectedCandidateIDs.contains(candidate.id) },
-                                        set: { coordinator.setSelected($0, candidateID: candidate.id) }
-                                    ),
-                                    reveal: { coordinator.reveal(candidate) },
-                                    copyPath: { coordinator.copyPath(candidate) }
-                                )
-                                if candidate.id != report.reviewCandidates.last?.id {
-                                    Divider()
-                                }
-                            }
-                        }
-                        .padding(.top, 10)
-                    } label: {
-                        sectionLabel(
-                            title: String(localized: "Needs Your Review"),
-                            subtitle: String(localized: "Shared downloads and browser runtimes are never selected automatically."),
-                            systemImage: "exclamationmark.triangle.fill",
-                            tint: .orange,
-                            count: report.reviewCandidates.count
-                        )
-                    }
-                    .cleanupSectionStyle()
-                }
+                categoryCandidates(report)
 
                 protectedRulesSection(report.protectedRules)
                 scanIssuesSection(report.issues)
             }
+
+            largeFilesCard
         }
     }
 
-    private func cleanupSummary(_ report: CleanupScanReport) -> some View {
+    private var cleanupSummary: some View {
         HStack(spacing: 18) {
             VStack(alignment: .leading, spacing: 3) {
-                Text("Estimated Safe Cleanup")
+                Text("Ready to Clean")
                     .font(.caption)
                     .foregroundStyle(.secondary)
                 Text(OneDiskFormatters.size(coordinator.selectedEstimatedSize))
@@ -216,12 +186,9 @@ private struct CleanupDashboardView: View {
                     )
                 )
                 .font(.subheadline.weight(.medium))
-                Text("Moved to Trash, never permanently deleted")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
             }
 
-            Button(cleanButtonTitle, systemImage: "trash", role: .destructive) {
+            Button("Clean Now", systemImage: "sparkles") {
                 isConfirmingCleanup = true
             }
             .buttonStyle(.borderedProminent)
@@ -239,12 +206,111 @@ private struct CleanupDashboardView: View {
         .accessibilityElement(children: .contain)
     }
 
+    private func categoryOverview(_ report: CleanupScanReport) -> some View {
+        LazyVGrid(
+            columns: [GridItem(.adaptive(minimum: 185), spacing: 12)],
+            spacing: 12
+        ) {
+            ForEach(availableCategories(in: report)) { category in
+                let candidates = report.candidates.filter { $0.category == category }
+                CleanupCategoryCard(
+                    category: category,
+                    totalSize: candidates.reduce(into: Int64(0)) { $0 += $1.allocatedSize },
+                    candidateCount: candidates.count,
+                    isSelected: activeCategory(for: report) == category
+                ) {
+                    selectedCategory = category
+                }
+            }
+        }
+    }
+
+    private func categoryCandidates(_ report: CleanupScanReport) -> some View {
+        let category = activeCategory(for: report)
+        let candidates = report.candidates.filter { $0.category == category }
+        let isExpanded = expandedCategories.contains(category)
+        let visibleCandidates = isExpanded ? candidates : Array(candidates.prefix(8))
+        return candidateSection(
+            title: category.title,
+            subtitle: category.subtitle,
+            systemImage: category.systemImageName,
+            tint: .accentColor,
+            candidates: visibleCandidates,
+            totalCandidateCount: candidates.count,
+            isExpanded: isExpanded,
+            toggleExpansion: {
+                if isExpanded {
+                    expandedCategories.remove(category)
+                } else {
+                    expandedCategories.insert(category)
+                }
+            }
+        )
+    }
+
+    private func availableCategories(in report: CleanupScanReport) -> [CleanupCategory] {
+        CleanupCategory.allCases.filter { category in
+            report.candidates.contains { $0.category == category }
+        }
+    }
+
+    private func activeCategory(for report: CleanupScanReport) -> CleanupCategory {
+        if let selectedCategory,
+           report.candidates.contains(where: { $0.category == selectedCategory }) {
+            return selectedCategory
+        }
+        return availableCategories(in: report).max { lhs, rhs in
+            let lhsSize = report.candidates
+                .filter { $0.category == lhs }
+                .reduce(into: Int64(0)) { $0 += $1.allocatedSize }
+            let rhsSize = report.candidates
+                .filter { $0.category == rhs }
+                .reduce(into: Int64(0)) { $0 += $1.allocatedSize }
+            return lhsSize < rhsSize
+        } ?? .systemJunk
+    }
+
+    private var largeFilesCard: some View {
+        Button(action: showLargeFiles) {
+            HStack(spacing: 12) {
+                Image(systemName: "doc.text.magnifyingglass")
+                    .font(.title2)
+                    .foregroundStyle(Color.accentColor)
+                    .frame(width: 38, height: 38)
+                    .background(Color.accentColor.opacity(0.1), in: RoundedRectangle(cornerRadius: 10))
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Find Large Files")
+                        .font(.headline)
+                    Text("Rank videos, installers, apps, and other space hogs from a completed scan.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+
+                Spacer()
+                Image(systemName: "chevron.right")
+                    .foregroundStyle(.tertiary)
+            }
+            .padding(16)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .overlay {
+            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                .stroke(.separator.opacity(0.45))
+        }
+    }
+
     private func candidateSection(
         title: String,
         subtitle: String,
         systemImage: String,
         tint: Color,
-        candidates: [CleanupCandidate]
+        candidates: [CleanupCandidate],
+        totalCandidateCount: Int,
+        isExpanded: Bool,
+        toggleExpansion: @escaping () -> Void
     ) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             sectionLabel(
@@ -252,7 +318,7 @@ private struct CleanupDashboardView: View {
                 subtitle: subtitle,
                 systemImage: systemImage,
                 tint: tint,
-                count: candidates.count
+                count: totalCandidateCount
             )
             .padding(.bottom, 8)
 
@@ -276,6 +342,24 @@ private struct CleanupDashboardView: View {
                     if candidate.id != candidates.last?.id {
                         Divider()
                     }
+                }
+
+                if totalCandidateCount > 8 {
+                    Divider()
+                    Button(
+                        isExpanded
+                            ? String(localized: "Show Fewer")
+                            : String(
+                                localized: "Show all \(totalCandidateCount) items",
+                                comment: "Expands a cleanup category to reveal every candidate."
+                            ),
+                        systemImage: isExpanded ? "chevron.up" : "chevron.down"
+                    ) {
+                        toggleExpansion()
+                    }
+                    .buttonStyle(.plain)
+                    .foregroundStyle(Color.accentColor)
+                    .padding(.top, 10)
                 }
             }
         }
@@ -493,25 +577,26 @@ private struct CleanupCandidateRow: View {
                 .accessibilityHidden(true)
 
             VStack(alignment: .leading, spacing: 3) {
-                Text(candidate.title)
-                    .font(.subheadline.weight(.medium))
-                    .lineLimit(1)
-                Text(candidate.url.path)
-                    .font(.caption.monospaced())
-                    .foregroundStyle(.secondary)
-                    .lineLimit(1)
-                    .truncationMode(.middle)
-                    .help(candidate.url.path)
-                Text(candidate.explanation)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(2)
-                if isBlocked {
+                HStack(spacing: 7) {
+                    Text(candidate.title)
+                        .font(.subheadline.weight(.medium))
+                        .lineLimit(1)
                     Text(
-                        String(
-                            localized: "Close \(blockedProcessNames) and scan again before cleaning."
-                        )
+                        candidate.risk == .regenerable
+                            ? String(localized: "Safe")
+                            : String(localized: "Review")
                     )
+                        .font(.caption2.weight(.semibold))
+                        .foregroundStyle(candidate.risk == .regenerable ? .green : .orange)
+                        .padding(.horizontal, 6)
+                        .padding(.vertical, 2)
+                        .background(
+                            (candidate.risk == .regenerable ? Color.green : Color.orange).opacity(0.1),
+                            in: Capsule()
+                        )
+                }
+                if isBlocked {
+                    Text(String(localized: "Close \(blockedProcessNames) to clean this item."))
                     .font(.caption)
                     .foregroundStyle(.orange)
                 }
@@ -545,12 +630,71 @@ private struct CleanupCandidateRow: View {
                 copyPath()
             }
         }
+        .help(Text(verbatim: "\(candidate.url.path)\n\(candidate.explanation)"))
         .opacity(isBlocked ? 0.68 : 1)
         .accessibilityElement(children: .contain)
     }
 
     private var blockedProcessNames: String {
         candidate.blockedProcessNames.joined(separator: ", ")
+    }
+}
+
+private struct CleanupCategoryCard: View {
+    let category: CleanupCategory
+    let totalSize: Int64
+    let candidateCount: Int
+    let isSelected: Bool
+    let select: () -> Void
+
+    var body: some View {
+        Button(action: select) {
+            VStack(alignment: .leading, spacing: 10) {
+                HStack {
+                    Image(systemName: category.systemImageName)
+                        .font(.title3)
+                        .foregroundStyle(isSelected ? Color.accentColor : .secondary)
+                    Spacer()
+                    Text(OneDiskFormatters.size(totalSize))
+                        .font(.headline)
+                        .monospacedDigit()
+                }
+
+                Text(category.title)
+                    .font(.subheadline.weight(.semibold))
+
+                Text(
+                    String(
+                        localized: "\(candidateCount) items",
+                        comment: "Cleanup category card candidate count."
+                    )
+                )
+                .font(.caption)
+                .foregroundStyle(.secondary)
+            }
+            .padding(14)
+            .frame(maxWidth: .infinity, minHeight: 104, alignment: .leading)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .background(
+            isSelected ? Color.accentColor.opacity(0.09) : Color(nsColor: .controlBackgroundColor),
+            in: RoundedRectangle(cornerRadius: 13, style: .continuous)
+        )
+        .overlay {
+            RoundedRectangle(cornerRadius: 13, style: .continuous)
+                .stroke(
+                    isSelected ? Color.accentColor.opacity(0.55) : Color(nsColor: .separatorColor).opacity(0.5),
+                    lineWidth: isSelected ? 1.5 : 1
+                )
+        }
+        .accessibilityLabel(category.title)
+        .accessibilityValue(
+            String(
+                localized: "\(candidateCount) items, \(OneDiskFormatters.size(totalSize))",
+                comment: "Cleanup category card accessibility value."
+            )
+        )
     }
 }
 

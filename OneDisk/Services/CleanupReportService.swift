@@ -74,7 +74,7 @@ nonisolated enum CleanupReportService {
             "",
             "## 安全边界",
             "",
-            "- 候选只来自 OneDisk 明确声明的缓存规则，不把整个用户缓存目录视为可删除。",
+            "- 默认选择只来自 OneDisk 明确声明的可再生成规则；通用应用缓存只作为需要确认的逐项候选。",
             "- 执行前重新校验路径边界、文件系统 identity、时间条件和相关运行进程。",
             "- 所有自动清理仅移入 macOS 废纸篓，不做永久删除。",
             "- APFS 克隆、硬链接和可清除空间会使名义大小与实际释放空间不同；以清理后可用空间复核为准。",
@@ -94,15 +94,15 @@ nonisolated enum CleanupReportService {
             lines.append("无。")
             return
         }
-        lines.append("| 选择 | 状态 | 路径 | 名义大小 | 说明 |")
-        lines.append("|---|---|---|---:|---|")
+        lines.append("| 选择 | 分类 | 状态 | 路径 | 名义大小 | 说明 |")
+        lines.append("|---|---|---|---|---:|---|")
         for candidate in candidates {
             let selection = selectedCandidateIDs.contains(candidate.id) ? "是" : "否"
             let state = blockedCandidateIDs.contains(candidate.id)
                 ? "相关进程运行中"
                 : candidate.risk.title
             lines.append(
-                "| \(selection) | \(state) | `\(escapedTable(displayPath(candidate.url.path)))` | \(OneDiskFormatters.size(candidate.allocatedSize)) | \(escapedTable(candidate.explanation)) |"
+                "| \(selection) | \(candidate.category.title) | \(state) | `\(escapedTable(displayPath(candidate.url.path)))` | \(OneDiskFormatters.size(candidate.allocatedSize)) | \(escapedTable(candidate.explanation)) |"
             )
         }
     }

@@ -31,6 +31,7 @@ let package = Package(
                 "Shared"
             ],
             sources: [
+                "Models/CleanupCategory.swift",
                 "Models/FileNodeActions.swift",
                 "Models/FileNodeRecord.swift",
                 "Models/FileTreeStore.swift",
@@ -39,6 +40,7 @@ let package = Package(
                 "Models/GrowthNodeRecord.swift",
                 "Models/GrowthRecordComparison.swift",
                 "Models/GrowthSnapshotRecord.swift",
+                "Models/LargeFileRecord.swift",
                 "Models/MenuBarDisplayStyle.swift",
                 "Models/ScanProgress.swift",
                 "Models/ScanSnapshot.swift",
@@ -90,6 +92,8 @@ let package = Package(
                 "Services/IncrementalRescanPlanner.swift",
                 "Services/IncrementalScanService.swift",
                 "Services/InMemoryGrowthHistoryStore.swift",
+                "Services/LargeFileFinder.swift",
+                "Services/LargeFileReportService.swift",
                 "Services/OneDiskReportService.swift",
                 "Services/PackageClassifier.swift",
                 "Services/QuickLookIntegration.swift",

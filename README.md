@@ -16,7 +16,9 @@ OneDisk 是一款免费、开源、原生的 macOS 磁盘空间分析与安全�
 
 ### 核心功能
 
-- **一键安全清理**：只扫描明确声明的可再生成缓存，默认选中安全项；共享下载、浏览器运行时等候选必须手动确认。
+- **一键安全清理**：按系统垃圾、应用缓存、浏览器缓存、开发者缓存聚合结果；只默认选中明确可再生成的安全项，未知应用缓存和浏览器缓存必须手动确认。
+- **通用 Mac 清理**：发现用户级应用缓存、旧日志、诊断报告和主流浏览器缓存，同时继续保留开发者缓存优势。
+- **大文件排行**：直接复用已完成的空间扫描，按 100 MB / 500 MB / 1 GB / 5 GB 门槛与文件类型筛选视频、安装包、App、开发产物和其他大文件。
 - **完整安全链路**：清理前重新验证规则边界、symlink、文件系统 `device/inode`、时间条件和相关运行进程；执行只进入 macOS 废纸篓，不提供永久删除。
 - **清理后复核**：区分候选的名义大小与清理前后可用空间变化，避免把 APFS 克隆、硬链接或可清除空间误报为真实释放量。
 - **磁盘空间分析**：左侧按大小排序，右侧展示当前文件夹的一层 Treemap；点击文件夹继续深入，不一次铺满整棵目录树。
@@ -26,7 +28,7 @@ OneDisk 是一款免费、开源、原生的 macOS 磁盘空间分析与安全�
 - **逐层增长归因**：按净增长排序具体路径，并显示上次大小、当前大小与变化量；点击路径后用完整面包屑继续下钻，增长 Treemap 的面积代表增长量。
 - **开发者缓存识别**：识别 Xcode、包管理器、浏览器运行时等可再生成缓存，同时把源码、Git 数据和个人内容明确标为受保护。
 - **经典视图**：可切换到原 Radix 的全深度 Treemap 或 Sunburst。
-- **报告与 Codex**：清理、空间和增长结果都可复制或导出为 Markdown/TXT，也可复制后直接打开 Codex。
+- **报告与 Codex**：清理、空间、增长和大文件结果都可复制或导出为 Markdown/TXT，也可复制后直接打开 Codex。
 - **日常入口**：菜单栏显示剩余空间，支持开机启动和用户主动开启的定时扫描。定时任务始终扫描用户选定的同一磁盘、只记录历史，不会后台清理。
 - **多语言**：英语、简体中文、德语、西班牙语、法语和意大利语。
 
@@ -100,7 +102,9 @@ OneDisk is a free, open-source, native macOS disk analyzer and safety-first clea
 
 ### Highlights
 
-- **One-click safe cleanup:** scans only explicitly declared regenerable caches. Safe items are selected by default; shared downloads and browser runtimes require manual review.
+- **One-click safe cleanup:** groups System Junk, Application Caches, Browser Caches, and Developer Caches. Only explicitly regenerable safe items are selected by default.
+- **General Mac cleanup:** discovers user application caches, old logs, diagnostics, and major browser caches without losing developer-specific coverage.
+- **Large-file ranking:** reuses completed storage scans and filters videos, installers, apps, developer artifacts, and other files at 100 MB / 500 MB / 1 GB / 5 GB thresholds.
 - **End-to-end validation:** rechecks the cleanup rule boundary, symlinks, filesystem `device/inode`, age requirements, and related running processes immediately before execution.
 - **Trash only:** cleanup uses the native macOS Trash. There is no permanent-delete mode and no fallback to `rm`.
 - **Post-clean verification:** reports nominal candidate size separately from the observed change in available disk capacity.
@@ -111,7 +115,7 @@ OneDisk is a free, open-source, native macOS disk analyzer and safety-first clea
 - **Drill-down growth attribution:** ranks concrete paths by net change, shows before/current/delta, and lets users follow full breadcrumbs into a Treemap whose area represents growth.
 - **Developer-cache awareness:** identifies regenerable Xcode, package-manager, and browser-runtime caches while marking source code, Git data, and personal content as protected.
 - **Classic Radix view:** the original full-depth Treemap and Sunburst remain available.
-- **AI-ready reports:** copy or export cleanup, storage, and growth reports as Markdown/TXT, or copy and open Codex.
+- **AI-ready reports:** copy or export cleanup, storage, growth, and large-file reports as Markdown/TXT, or copy and open Codex.
 - **Everyday convenience:** menu bar free-space status, launch at login, and opt-in scheduled scans. Scheduled work always scans the same user-selected disk, records history only, and never cleans in the background.
 - **Localized UI:** English, Simplified Chinese, German, Spanish, French, and Italian.
 

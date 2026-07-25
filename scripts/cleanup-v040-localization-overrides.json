@@ -1,0 +1,403 @@
+{
+  "translations": {
+    "Smart Cleanup": {
+      "de": "Intelligente Bereinigung",
+      "es": "Limpieza inteligente",
+      "fr": "Nettoyage intelligent",
+      "it": "Pulizia intelligente",
+      "zh-Hans": "智能清理"
+    },
+    "Clean common Mac junk and developer caches. Uncertain items always wait for your review.": {
+      "de": "Bereinigt gängigen Mac-Datenmüll und Entwickler-Caches. Unklare Elemente warten immer auf deine Prüfung.",
+      "es": "Limpia residuos comunes del Mac y cachés de desarrollo. Los elementos dudosos siempre esperan tu revisión.",
+      "fr": "Nettoyez les fichiers inutiles du Mac et les caches de développement. Les éléments incertains attendent toujours votre validation.",
+      "it": "Pulisci i file inutili comuni del Mac e le cache di sviluppo. Gli elementi incerti attendono sempre la tua verifica.",
+      "zh-Hans": "清理常见 Mac 垃圾和开发缓存；不确定的项目始终等待你确认。"
+    },
+    "Ready to Clean": {
+      "de": "Bereit zum Bereinigen",
+      "es": "Listo para limpiar",
+      "fr": "Prêt à nettoyer",
+      "it": "Pronto per la pulizia",
+      "zh-Hans": "可安全清理"
+    },
+    "Clean Now": {
+      "de": "Jetzt bereinigen",
+      "es": "Limpiar ahora",
+      "fr": "Nettoyer",
+      "it": "Pulisci ora",
+      "zh-Hans": "一键清理"
+    },
+    "Show Fewer": {
+      "de": "Weniger anzeigen",
+      "es": "Mostrar menos",
+      "fr": "Afficher moins",
+      "it": "Mostra meno",
+      "zh-Hans": "收起"
+    },
+    "Show all %lld items": {
+      "de": "Alle %lld Elemente anzeigen",
+      "es": "Mostrar los %lld elementos",
+      "fr": "Afficher les %lld éléments",
+      "it": "Mostra tutti i %lld elementi",
+      "zh-Hans": "显示全部 %lld 项"
+    },
+    "Find Large Files": {
+      "de": "Große Dateien finden",
+      "es": "Buscar archivos grandes",
+      "fr": "Rechercher les fichiers volumineux",
+      "it": "Trova file di grandi dimensioni",
+      "zh-Hans": "查找大文件"
+    },
+    "Rank videos, installers, apps, and other space hogs from a completed scan.": {
+      "de": "Ordnet Videos, Installer, Apps und andere Speicherfresser aus einem abgeschlossenen Scan.",
+      "es": "Ordena vídeos, instaladores, apps y otros archivos que ocupan espacio a partir de un análisis terminado.",
+      "fr": "Classez les vidéos, programmes d’installation, apps et autres éléments volumineux d’une analyse terminée.",
+      "it": "Classifica video, installer, app e altri elementi ingombranti da una scansione completata.",
+      "zh-Hans": "根据已完成的扫描，对视频、安装包、App 和其他大文件进行排行。"
+    },
+    "Safe": {
+      "de": "Sicher",
+      "es": "Seguro",
+      "fr": "Sûr",
+      "it": "Sicuro",
+      "zh-Hans": "安全"
+    },
+    "Close %@ to clean this item.": {
+      "de": "Schließe %@, um dieses Element zu bereinigen.",
+      "es": "Cierra %@ para limpiar este elemento.",
+      "fr": "Fermez %@ pour nettoyer cet élément.",
+      "it": "Chiudi %@ per pulire questo elemento.",
+      "zh-Hans": "请先退出 %@，再清理此项目。"
+    },
+    "%lld items": {
+      "de": "%lld Elemente",
+      "es": "%lld elementos",
+      "fr": "%lld éléments",
+      "it": "%lld elementi",
+      "zh-Hans": "%lld 项"
+    },
+    "%lld items, %@": {
+      "de": "%lld Elemente, %@",
+      "es": "%lld elementos, %@",
+      "fr": "%lld éléments, %@",
+      "it": "%lld elementi, %@",
+      "zh-Hans": "%lld 项，%@"
+    },
+    "Large Files": {
+      "de": "Große Dateien",
+      "es": "Archivos grandes",
+      "fr": "Fichiers volumineux",
+      "it": "File di grandi dimensioni",
+      "zh-Hans": "大文件"
+    },
+    "Largest items in %@": {
+      "de": "Größte Elemente in %@",
+      "es": "Elementos más grandes en %@",
+      "fr": "Éléments les plus volumineux dans %@",
+      "it": "Elementi più grandi in %@",
+      "zh-Hans": "%@ 中最大的项目"
+    },
+    "Scan a disk or folder to rank its largest files and packages.": {
+      "de": "Scanne ein Laufwerk oder einen Ordner, um die größten Dateien und Pakete zu ordnen.",
+      "es": "Analiza un disco o una carpeta para ordenar sus archivos y paquetes más grandes.",
+      "fr": "Analysez un disque ou un dossier pour classer ses fichiers et paquets les plus volumineux.",
+      "it": "Scansiona un disco o una cartella per classificare i file e i pacchetti più grandi.",
+      "zh-Hans": "扫描磁盘或文件夹，对其中最大文件和软件包进行排行。"
+    },
+    "Minimum Size": {
+      "de": "Mindestgröße",
+      "es": "Tamaño mínimo",
+      "fr": "Taille minimale",
+      "it": "Dimensione minima",
+      "zh-Hans": "最小大小"
+    },
+    "Scanning files… Large-file results will appear when the scan finishes.": {
+      "de": "Dateien werden gescannt … Große Dateien erscheinen nach Abschluss des Scans.",
+      "es": "Analizando archivos… Los resultados aparecerán cuando termine el análisis.",
+      "fr": "Analyse des fichiers… Les résultats apparaîtront à la fin de l’analyse.",
+      "it": "Scansione dei file… I risultati appariranno al termine.",
+      "zh-Hans": "正在扫描文件…扫描完成后将显示大文件结果。"
+    },
+    "Ranking large files…": {
+      "de": "Große Dateien werden geordnet …",
+      "es": "Ordenando archivos grandes…",
+      "fr": "Classement des fichiers volumineux…",
+      "it": "Classificazione dei file di grandi dimensioni…",
+      "zh-Hans": "正在生成大文件排行…"
+    },
+    "No Files Above This Size": {
+      "de": "Keine Dateien über dieser Größe",
+      "es": "No hay archivos de este tamaño",
+      "fr": "Aucun fichier au-dessus de cette taille",
+      "it": "Nessun file oltre questa dimensione",
+      "zh-Hans": "没有达到此大小的文件"
+    },
+    "Choose a smaller size threshold or scan a broader location.": {
+      "de": "Wähle eine kleinere Mindestgröße oder scanne einen größeren Bereich.",
+      "es": "Elige un tamaño menor o analiza una ubicación más amplia.",
+      "fr": "Choisissez un seuil plus faible ou analysez un emplacement plus large.",
+      "it": "Scegli una soglia inferiore o scansiona una posizione più ampia.",
+      "zh-Hans": "请选择更小的大小门槛，或扫描更大的范围。"
+    },
+    "Find Space Hogs": {
+      "de": "Speicherfresser finden",
+      "es": "Encontrar archivos que ocupan espacio",
+      "fr": "Trouver les éléments volumineux",
+      "it": "Trova gli elementi ingombranti",
+      "zh-Hans": "发现空间占用大户"
+    },
+    "OneDisk only ranks files after a completed scan. Nothing is deleted automatically.": {
+      "de": "OneDisk ordnet Dateien erst nach einem abgeschlossenen Scan. Nichts wird automatisch gelöscht.",
+      "es": "OneDisk solo ordena archivos tras un análisis completo. No se elimina nada automáticamente.",
+      "fr": "OneDisk classe les fichiers après une analyse terminée. Rien n’est supprimé automatiquement.",
+      "it": "OneDisk classifica i file dopo una scansione completata. Nulla viene eliminato automaticamente.",
+      "zh-Hans": "OneDisk 仅在完成扫描后生成排行，不会自动删除任何文件。"
+    },
+    "%lld large items": {
+      "de": "%lld große Elemente",
+      "es": "%lld elementos grandes",
+      "fr": "%lld éléments volumineux",
+      "it": "%lld elementi grandi",
+      "zh-Hans": "%lld 个大文件"
+    },
+    "File Type": {
+      "de": "Dateityp",
+      "es": "Tipo de archivo",
+      "fr": "Type de fichier",
+      "it": "Tipo di file",
+      "zh-Hans": "文件类型"
+    },
+    "System Junk": {
+      "de": "Systemreste",
+      "es": "Residuos del sistema",
+      "fr": "Fichiers système inutiles",
+      "it": "Residui di sistema",
+      "zh-Hans": "系统垃圾"
+    },
+    "Application Caches": {
+      "de": "App-Caches",
+      "es": "Cachés de aplicaciones",
+      "fr": "Caches d’applications",
+      "it": "Cache delle app",
+      "zh-Hans": "应用缓存"
+    },
+    "Browser Caches": {
+      "de": "Browser-Caches",
+      "es": "Cachés de navegadores",
+      "fr": "Caches de navigateurs",
+      "it": "Cache dei browser",
+      "zh-Hans": "浏览器缓存"
+    },
+    "Developer Caches": {
+      "de": "Entwickler-Caches",
+      "es": "Cachés de desarrollo",
+      "fr": "Caches de développement",
+      "it": "Cache di sviluppo",
+      "zh-Hans": "开发者缓存"
+    },
+    "Old diagnostics, reports, and logs.": {
+      "de": "Alte Diagnosen, Berichte und Protokolle.",
+      "es": "Diagnósticos, informes y registros antiguos.",
+      "fr": "Anciens diagnostics, rapports et journaux.",
+      "it": "Diagnostica, rapporti e log meno recenti.",
+      "zh-Hans": "旧诊断、报告和日志。"
+    },
+    "Cache folders created by installed apps.": {
+      "de": "Cache-Ordner installierter Apps.",
+      "es": "Carpetas de caché creadas por apps instaladas.",
+      "fr": "Dossiers de cache créés par les apps installées.",
+      "it": "Cartelle cache create dalle app installate.",
+      "zh-Hans": "已安装应用创建的缓存文件夹。"
+    },
+    "Regenerable browser cache data only.": {
+      "de": "Nur neu erzeugbare Browser-Cache-Daten.",
+      "es": "Solo datos regenerables de caché del navegador.",
+      "fr": "Uniquement les données de cache de navigateur régénérables.",
+      "it": "Solo dati rigenerabili della cache del browser.",
+      "zh-Hans": "仅包含可重新生成的浏览器缓存。"
+    },
+    "Build products, indexes, and package downloads.": {
+      "de": "Build-Produkte, Indizes und Paket-Downloads.",
+      "es": "Productos de compilación, índices y descargas de paquetes.",
+      "fr": "Produits de compilation, index et téléchargements de paquets.",
+      "it": "Prodotti di build, indici e download di pacchetti.",
+      "zh-Hans": "构建产物、索引和包下载缓存。"
+    },
+    "Videos": {
+      "de": "Videos",
+      "es": "Vídeos",
+      "fr": "Vidéos",
+      "it": "Video",
+      "zh-Hans": "视频"
+    },
+    "Archives & Installers": {
+      "de": "Archive & Installer",
+      "es": "Archivos e instaladores",
+      "fr": "Archives et programmes d’installation",
+      "it": "Archivi e installer",
+      "zh-Hans": "压缩包与安装包"
+    },
+    "Apps & Packages": {
+      "de": "Apps & Pakete",
+      "es": "Apps y paquetes",
+      "fr": "Apps et paquets",
+      "it": "App e pacchetti",
+      "zh-Hans": "App 与软件包"
+    },
+    "Developer Artifacts": {
+      "de": "Entwicklerartefakte",
+      "es": "Artefactos de desarrollo",
+      "fr": "Artefacts de développement",
+      "it": "Artefatti di sviluppo",
+      "zh-Hans": "开发产物"
+    },
+    "Other Files": {
+      "de": "Andere Dateien",
+      "es": "Otros archivos",
+      "fr": "Autres fichiers",
+      "it": "Altri file",
+      "zh-Hans": "其他文件"
+    },
+    "100 MB and larger": {
+      "de": "100 MB und größer",
+      "es": "100 MB o más",
+      "fr": "100 Mo et plus",
+      "it": "100 MB e oltre",
+      "zh-Hans": "100 MB 及以上"
+    },
+    "500 MB and larger": {
+      "de": "500 MB und größer",
+      "es": "500 MB o más",
+      "fr": "500 Mo et plus",
+      "it": "500 MB e oltre",
+      "zh-Hans": "500 MB 及以上"
+    },
+    "1 GB and larger": {
+      "de": "1 GB und größer",
+      "es": "1 GB o más",
+      "fr": "1 Go et plus",
+      "it": "1 GB e oltre",
+      "zh-Hans": "1 GB 及以上"
+    },
+    "5 GB and larger": {
+      "de": "5 GB und größer",
+      "es": "5 GB o más",
+      "fr": "5 Go et plus",
+      "it": "5 GB e oltre",
+      "zh-Hans": "5 GB 及以上"
+    },
+    "Application Cache": {
+      "de": "App-Cache",
+      "es": "Caché de aplicación",
+      "fr": "Cache d’application",
+      "it": "Cache dell’app",
+      "zh-Hans": "应用缓存"
+    },
+    "Cache data created by an installed app. Quit the related app and review before cleaning.": {
+      "de": "Cache-Daten einer installierten App. Beende die zugehörige App und prüfe sie vor der Bereinigung.",
+      "es": "Datos de caché creados por una app instalada. Cierra la app relacionada y revísalos antes de limpiar.",
+      "fr": "Données de cache créées par une app installée. Fermez l’app concernée et vérifiez-les avant le nettoyage.",
+      "it": "Dati cache creati da un’app installata. Chiudi l’app correlata e verifica prima della pulizia.",
+      "zh-Hans": "已安装应用创建的缓存；请先退出相关应用并确认后再清理。"
+    },
+    "Application Log": {
+      "de": "App-Protokoll",
+      "es": "Registro de aplicación",
+      "fr": "Journal d’application",
+      "it": "Log dell’app",
+      "zh-Hans": "应用日志"
+    },
+    "A user-level log folder that has not changed for at least fourteen days.": {
+      "de": "Ein Benutzerprotokollordner, der seit mindestens vierzehn Tagen unverändert ist.",
+      "es": "Una carpeta de registros del usuario que no ha cambiado durante al menos catorce días.",
+      "fr": "Un dossier de journaux utilisateur inchangé depuis au moins quatorze jours.",
+      "it": "Una cartella di log utente non modificata da almeno quattordici giorni.",
+      "zh-Hans": "至少 14 天未更改的用户级日志文件夹。"
+    },
+    "Diagnostic Report": {
+      "de": "Diagnosebericht",
+      "es": "Informe de diagnóstico",
+      "fr": "Rapport de diagnostic",
+      "it": "Rapporto diagnostico",
+      "zh-Hans": "诊断报告"
+    },
+    "Crash and diagnostic reports older than seven days.": {
+      "de": "Absturz- und Diagnoseberichte, die älter als sieben Tage sind.",
+      "es": "Informes de fallos y diagnóstico con más de siete días.",
+      "fr": "Rapports de plantage et de diagnostic datant de plus de sept jours.",
+      "it": "Rapporti di arresto anomalo e diagnostica più vecchi di sette giorni.",
+      "zh-Hans": "超过 7 天的崩溃与诊断报告。"
+    },
+    "Safari Cache": {
+      "de": "Safari-Cache",
+      "es": "Caché de Safari",
+      "fr": "Cache de Safari",
+      "it": "Cache di Safari",
+      "zh-Hans": "Safari 缓存"
+    },
+    "Safari cache only. History, cookies, passwords, and website data are excluded.": {
+      "de": "Nur Safari-Cache. Verlauf, Cookies, Passwörter und Websitedaten sind ausgeschlossen.",
+      "es": "Solo la caché de Safari. Se excluyen el historial, las cookies, las contraseñas y los datos de sitios web.",
+      "fr": "Cache Safari uniquement. L’historique, les cookies, les mots de passe et les données de sites sont exclus.",
+      "it": "Solo cache di Safari. Cronologia, cookie, password e dati dei siti sono esclusi.",
+      "zh-Hans": "仅 Safari 缓存，不包含历史记录、Cookie、密码和网站数据。"
+    },
+    "Firefox Cache": {
+      "de": "Firefox-Cache",
+      "es": "Caché de Firefox",
+      "fr": "Cache de Firefox",
+      "it": "Cache di Firefox",
+      "zh-Hans": "Firefox 缓存"
+    },
+    "Firefox cache only. Profiles, history, cookies, and settings are excluded.": {
+      "de": "Nur Firefox-Cache. Profile, Verlauf, Cookies und Einstellungen sind ausgeschlossen.",
+      "es": "Solo la caché de Firefox. Se excluyen perfiles, historial, cookies y ajustes.",
+      "fr": "Cache Firefox uniquement. Les profils, l’historique, les cookies et les réglages sont exclus.",
+      "it": "Solo cache di Firefox. Profili, cronologia, cookie e impostazioni sono esclusi.",
+      "zh-Hans": "仅 Firefox 缓存，不包含配置文件、历史记录、Cookie 和设置。"
+    },
+    "Microsoft Edge Cache": {
+      "de": "Microsoft-Edge-Cache",
+      "es": "Caché de Microsoft Edge",
+      "fr": "Cache de Microsoft Edge",
+      "it": "Cache di Microsoft Edge",
+      "zh-Hans": "Microsoft Edge 缓存"
+    },
+    "Microsoft Edge cache only. Profiles and browsing data are excluded.": {
+      "de": "Nur Microsoft-Edge-Cache. Profile und Browserdaten sind ausgeschlossen.",
+      "es": "Solo la caché de Microsoft Edge. Se excluyen perfiles y datos de navegación.",
+      "fr": "Cache Microsoft Edge uniquement. Les profils et les données de navigation sont exclus.",
+      "it": "Solo cache di Microsoft Edge. Profili e dati di navigazione sono esclusi.",
+      "zh-Hans": "仅 Microsoft Edge 缓存，不包含配置文件和浏览数据。"
+    },
+    "Brave Browser Cache": {
+      "de": "Brave-Browser-Cache",
+      "es": "Caché de Brave",
+      "fr": "Cache de Brave",
+      "it": "Cache di Brave",
+      "zh-Hans": "Brave 浏览器缓存"
+    },
+    "Brave cache only. Profiles and browsing data are excluded.": {
+      "de": "Nur Brave-Cache. Profile und Browserdaten sind ausgeschlossen.",
+      "es": "Solo la caché de Brave. Se excluyen perfiles y datos de navegación.",
+      "fr": "Cache Brave uniquement. Les profils et les données de navigation sont exclus.",
+      "it": "Solo cache di Brave. Profili e dati di navigazione sono esclusi.",
+      "zh-Hans": "仅 Brave 缓存，不包含配置文件和浏览数据。"
+    },
+    "Arc Cache": {
+      "de": "Arc-Cache",
+      "es": "Caché de Arc",
+      "fr": "Cache d’Arc",
+      "it": "Cache di Arc",
+      "zh-Hans": "Arc 缓存"
+    },
+    "Arc cache only. Spaces, profiles, history, and settings are excluded.": {
+      "de": "Nur Arc-Cache. Spaces, Profile, Verlauf und Einstellungen sind ausgeschlossen.",
+      "es": "Solo la caché de Arc. Se excluyen espacios, perfiles, historial y ajustes.",
+      "fr": "Cache Arc uniquement. Les espaces, profils, historique et réglages sont exclus.",
+      "it": "Solo cache di Arc. Spazi, profili, cronologia e impostazioni sono esclusi.",
+      "zh-Hans": "仅 Arc 缓存，不包含空间、配置文件、历史记录和设置。"
+    }
+  }
+}

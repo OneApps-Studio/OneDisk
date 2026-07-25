@@ -2,6 +2,26 @@
 
 All notable OneDisk changes are documented here.
 
+## 0.4.0 — 2026-07-25
+
+### 中文
+
+- 将清理首页改为“系统垃圾、应用缓存、浏览器缓存、开发者缓存”四类摘要，默认只展示每类前八项，复杂路径和解释按需查看。
+- 新增通用应用缓存、旧日志、诊断报告，以及 Safari、Firefox、Edge、Brave、Arc 等浏览器缓存的保守发现规则；未知缓存和浏览器缓存不默认选择。
+- 新增独立“大文件”工作区，直接复用已完成的空间扫描，支持 100 MB、500 MB、1 GB、5 GB 门槛、文件类型筛选、Finder 定位和加入待处理列表。
+- 新增大文件 Markdown/TXT 报告和“复制并打开 Codex”，报告包含已分配空间、逻辑大小、mtime 与安全说明。
+- 清理报告新增分类字段；保护项目与测量错误继续折叠显示。
+- 补充通用缓存去重、大文件分类/排行/报告和多语言目录完整性测试。
+
+### English
+
+- Reworked Cleanup around four concise category summaries: System Junk, Application Caches, Browser Caches, and Developer Caches. Each category shows only its first eight items until expanded.
+- Added conservative discovery for application caches, old logs, diagnostics, and Safari, Firefox, Edge, Brave, and Arc caches. Unknown application and browser caches are never selected by default.
+- Added a standalone Large Files workspace that reuses a completed storage scan, with 100 MB, 500 MB, 1 GB, and 5 GB thresholds, type filters, Finder reveal, and Discard Pile review.
+- Added Markdown/TXT large-file reports and Copy and Open Codex, including allocated size, logical size, modification time, and safety notes.
+- Added cleanup categories to reports while keeping protected paths and measurement issues collapsed by default.
+- Added tests for general-cache deduplication, large-file ranking/classification/reporting, and complete localization coverage.
+
 ## 0.3.1 — 2026-07-25
 
 ### 中文

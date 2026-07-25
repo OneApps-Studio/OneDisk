@@ -4,6 +4,7 @@ nonisolated struct CleanupCandidate: Identifiable, Hashable, Sendable {
     let id: String
     let ruleID: String
     let ruleTitle: String
+    let category: CleanupCategory
     let url: URL
     let title: String
     let allocatedSize: Int64
@@ -15,6 +16,40 @@ nonisolated struct CleanupCandidate: Identifiable, Hashable, Sendable {
     let ruleRootURL: URL
     let ruleScope: CleanupRuleScope
     let minimumAgeDays: Int?
+
+    init(
+        id: String,
+        ruleID: String,
+        ruleTitle: String,
+        category: CleanupCategory = .developerTools,
+        url: URL,
+        title: String,
+        allocatedSize: Int64,
+        lastModified: Date?,
+        fileIdentity: FileIdentity,
+        risk: CleanupRisk,
+        explanation: String,
+        blockedProcessNames: [String],
+        ruleRootURL: URL,
+        ruleScope: CleanupRuleScope,
+        minimumAgeDays: Int?
+    ) {
+        self.id = id
+        self.ruleID = ruleID
+        self.ruleTitle = ruleTitle
+        self.category = category
+        self.url = url
+        self.title = title
+        self.allocatedSize = allocatedSize
+        self.lastModified = lastModified
+        self.fileIdentity = fileIdentity
+        self.risk = risk
+        self.explanation = explanation
+        self.blockedProcessNames = blockedProcessNames
+        self.ruleRootURL = ruleRootURL
+        self.ruleScope = ruleScope
+        self.minimumAgeDays = minimumAgeDays
+    }
 
     var isSelectedByDefault: Bool {
         risk == .regenerable

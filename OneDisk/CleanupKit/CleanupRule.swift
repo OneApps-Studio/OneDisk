@@ -9,6 +9,7 @@ nonisolated struct CleanupRule: Identifiable, Codable, Sendable {
     let id: String
     let title: String
     let pathTemplate: String
+    let category: CleanupCategory
     let risk: CleanupRisk
     let scope: CleanupRuleScope
     let minimumAgeDays: Int?
@@ -19,6 +20,7 @@ nonisolated struct CleanupRule: Identifiable, Codable, Sendable {
         id: String,
         title: String,
         pathTemplate: String,
+        category: CleanupCategory = .developerTools,
         risk: CleanupRisk,
         scope: CleanupRuleScope,
         minimumAgeDays: Int?,
@@ -28,6 +30,7 @@ nonisolated struct CleanupRule: Identifiable, Codable, Sendable {
         self.id = id
         self.title = String(localized: String.LocalizationValue(title))
         self.pathTemplate = pathTemplate
+        self.category = category
         self.risk = risk
         self.scope = scope
         self.minimumAgeDays = minimumAgeDays

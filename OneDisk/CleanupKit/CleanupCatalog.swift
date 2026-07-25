@@ -11,11 +11,105 @@ import Foundation
  simulator devices, application data, or broad user caches.
  */
 nonisolated enum CleanupCatalog {
+    static let discoveryRuleIDs: Set<String> = [
+        "user-application-caches",
+        "user-logs",
+    ]
+
     static let rules: [CleanupRule] = [
+        CleanupRule(
+            id: "user-application-caches",
+            title: "Application Cache",
+            pathTemplate: "~/Library/Caches",
+            category: .applicationCaches,
+            risk: .reviewRequired,
+            scope: .children,
+            minimumAgeDays: nil,
+            explanation: "Cache data created by an installed app. Quit the related app and review before cleaning.",
+            blockedProcessNames: []
+        ),
+        CleanupRule(
+            id: "user-logs",
+            title: "Application Log",
+            pathTemplate: "~/Library/Logs",
+            category: .systemJunk,
+            risk: .reviewRequired,
+            scope: .children,
+            minimumAgeDays: 14,
+            explanation: "A user-level log folder that has not changed for at least fourteen days.",
+            blockedProcessNames: []
+        ),
+        CleanupRule(
+            id: "diagnostic-reports",
+            title: "Diagnostic Report",
+            pathTemplate: "~/Library/Logs/DiagnosticReports",
+            category: .systemJunk,
+            risk: .regenerable,
+            scope: .children,
+            minimumAgeDays: 7,
+            explanation: "Crash and diagnostic reports older than seven days.",
+            blockedProcessNames: []
+        ),
+        CleanupRule(
+            id: "safari-cache",
+            title: "Safari Cache",
+            pathTemplate: "~/Library/Caches/com.apple.Safari",
+            category: .browserData,
+            risk: .reviewRequired,
+            scope: .exact,
+            minimumAgeDays: nil,
+            explanation: "Safari cache only. History, cookies, passwords, and website data are excluded.",
+            blockedProcessNames: ["Safari"]
+        ),
+        CleanupRule(
+            id: "firefox-cache",
+            title: "Firefox Cache",
+            pathTemplate: "~/Library/Caches/Firefox",
+            category: .browserData,
+            risk: .reviewRequired,
+            scope: .exact,
+            minimumAgeDays: nil,
+            explanation: "Firefox cache only. Profiles, history, cookies, and settings are excluded.",
+            blockedProcessNames: ["Firefox"]
+        ),
+        CleanupRule(
+            id: "edge-cache",
+            title: "Microsoft Edge Cache",
+            pathTemplate: "~/Library/Caches/Microsoft Edge",
+            category: .browserData,
+            risk: .reviewRequired,
+            scope: .exact,
+            minimumAgeDays: nil,
+            explanation: "Microsoft Edge cache only. Profiles and browsing data are excluded.",
+            blockedProcessNames: ["Microsoft Edge"]
+        ),
+        CleanupRule(
+            id: "brave-cache",
+            title: "Brave Browser Cache",
+            pathTemplate: "~/Library/Caches/BraveSoftware/Brave-Browser",
+            category: .browserData,
+            risk: .reviewRequired,
+            scope: .exact,
+            minimumAgeDays: nil,
+            explanation: "Brave cache only. Profiles and browsing data are excluded.",
+            blockedProcessNames: ["Brave Browser"]
+        ),
+        CleanupRule(
+            id: "arc-cache",
+            title: "Arc Cache",
+            pathTemplate: "~/Library/Caches/company.thebrowser.Browser",
+            category: .browserData,
+            risk: .reviewRequired,
+            scope: .exact,
+            minimumAgeDays: nil,
+            explanation: "Arc cache only. Spaces, profiles, history, and settings are excluded.",
+            blockedProcessNames: ["Arc"]
+        ),
         CleanupRule(
             id: "xcode-derived-data",
             title: "Xcode DerivedData",
             pathTemplate: "~/Library/Developer/Xcode/DerivedData",
+            category: .developerTools,
             risk: .regenerable,
             scope: .children,
             minimumAgeDays: 7,
@@ -26,6 +120,7 @@ nonisolated enum CleanupCatalog {
             id: "core-simulator-logs",
             title: "CoreSimulator Logs",
             pathTemplate: "~/Library/Logs/CoreSimulator",
+            category: .systemJunk,
             risk: .regenerable,
             scope: .children,
             minimumAgeDays: 7,
@@ -176,6 +271,7 @@ nonisolated enum CleanupCatalog {
             id: "chrome-cache",
             title: "Google Chrome Cache",
             pathTemplate: "~/Library/Caches/Google/Chrome",
+            category: .browserData,
             risk: .reviewRequired,
             scope: .exact,
             minimumAgeDays: nil,

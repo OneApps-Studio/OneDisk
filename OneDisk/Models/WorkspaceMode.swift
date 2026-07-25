@@ -4,6 +4,7 @@ enum WorkspaceMode: String, CaseIterable, Identifiable, Sendable {
     case storage
     case growth
     case cleanup
+    case largeFiles
 
     var id: Self { self }
 
@@ -15,6 +16,8 @@ enum WorkspaceMode: String, CaseIterable, Identifiable, Sendable {
             return String(localized: "Growth", comment: "Workspace mode for storage changes over time.")
         case .cleanup:
             return String(localized: "Cleanup", comment: "Workspace mode for reviewed cleanup candidates.")
+        case .largeFiles:
+            return String(localized: "Large Files", comment: "Workspace mode for ranking large files.")
         }
     }
 
@@ -26,6 +29,8 @@ enum WorkspaceMode: String, CaseIterable, Identifiable, Sendable {
             return "chart.line.uptrend.xyaxis"
         case .cleanup:
             return "sparkles"
+        case .largeFiles:
+            return "doc.text.magnifyingglass"
         }
     }
 }

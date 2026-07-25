@@ -62,6 +62,13 @@ struct ActiveWorkspaceView: View {
             )
         case .cleanup:
             CleanupWorkspaceView()
+        case .largeFiles:
+            LargeFilesWorkspaceView(
+                snapshot: snapshot,
+                isScanning: scanState.isScanning,
+                startupDiskTarget: nil,
+                actions: actions
+            )
         }
     }
 

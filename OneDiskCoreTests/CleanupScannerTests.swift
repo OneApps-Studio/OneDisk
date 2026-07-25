@@ -33,6 +33,72 @@ final class CleanupScannerTests: XCTestCase {
         XCTAssertTrue(report.issues.isEmpty)
     }
 
+    func testCandidatePreservesRuleCategory() async throws {
+        let fixture = try TemporaryCleanupFixture()
+        defer { fixture.remove() }
+        let cache = fixture.root.appending(path: "browser-cache", directoryHint: .isDirectory)
+        try FileManager.default.createDirectory(at: cache, withIntermediateDirectories: true)
+        try Data(repeating: 0xA5, count: 8 * 1_024).write(to: cache.appending(path: "payload.bin"))
+
+        let report = try await CleanupScanner().scan(
+            rules: [
+                CleanupRule(
+                    id: "browser-cache",
+                    title: "Browser Cache",
+                    pathTemplate: "~/browser-cache",
+                    category: .browserData,
+                    risk: .reviewRequired,
+                    scope: .exact,
+                    minimumAgeDays: nil,
+                    explanation: "Test data",
+                    blockedProcessNames: []
+                ),
+            ],
+            homeDirectory: fixture.root
+        )
+
+        XCTAssertEqual(try XCTUnwrap(report.candidates.first).category, .browserData)
+    }
+
+    func testGeneralCacheDiscoveryDoesNotDuplicateTargetedCandidate() async throws {
+        let fixture = try TemporaryCleanupFixture()
+        defer { fixture.remove() }
+        let caches = fixture.root.appending(path: "Library/Caches", directoryHint: .isDirectory)
+        let homebrew = caches.appending(path: "Homebrew", directoryHint: .isDirectory)
+        try FileManager.default.createDirectory(at: homebrew, withIntermediateDirectories: true)
+        try Data(repeating: 0xA5, count: 8 * 1_024).write(to: homebrew.appending(path: "payload.bin"))
+
+        let report = try await CleanupScanner().scan(
+            rules: [
+                CleanupRule(
+                    id: "user-application-caches",
+                    title: "Application Cache",
+                    pathTemplate: "~/Library/Caches",
+                    category: .applicationCaches,
+                    risk: .reviewRequired,
+                    scope: .children,
+                    minimumAgeDays: nil,
+                    explanation: "General cache",
+                    blockedProcessNames: []
+                ),
+                CleanupRule(
+                    id: "homebrew-cache",
+                    title: "Homebrew Cache",
+                    pathTemplate: "~/Library/Caches/Homebrew",
+                    category: .developerTools,
+                    risk: .regenerable,
+                    scope: .exact,
+                    minimumAgeDays: nil,
+                    explanation: "Targeted cache",
+                    blockedProcessNames: []
+                ),
+            ],
+            homeDirectory: fixture.root
+        )
+
+        XCTAssertEqual(report.candidates.map(\.ruleID), ["homebrew-cache"])
+    }
+
     func testChildrenRuleOnlyIncludesOldEnoughDirectChildren() async throws {
         let fixture = try TemporaryCleanupFixture()
         defer { fixture.remove() }

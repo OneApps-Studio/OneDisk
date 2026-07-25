@@ -74,7 +74,9 @@ actor CleanupScanner {
             return results
         }
 
-        var candidates = ruleResults.flatMap(\.candidates)
+        var candidates = Self.removingCoveredDiscoveryCandidates(
+            ruleResults.flatMap(\.candidates)
+        )
         let issues = ruleResults.flatMap(\.issues)
         guard candidates.count <= maximumCandidateCount else {
             throw CleanupSafetyGuard.SafetyError.tooManyCandidates(candidates.count)
@@ -173,6 +175,7 @@ actor CleanupScanner {
                         id: "\(rule.id)|\(standardizedURL.path)",
                         ruleID: rule.id,
                         ruleTitle: rule.title,
+                        category: rule.category,
                         url: standardizedURL,
                         title: rule.scope == .children
                             ? "\(rule.title) · \(standardizedURL.lastPathComponent)"
@@ -302,5 +305,31 @@ actor CleanupScanner {
             path: url.path,
             message: error.localizedDescription
         )
+    }
+
+    private nonisolated static func removingCoveredDiscoveryCandidates(
+        _ candidates: [CleanupCandidate]
+    ) -> [CleanupCandidate] {
+        let targetedCandidates = candidates.filter {
+            !CleanupCatalog.discoveryRuleIDs.contains($0.ruleID)
+        }
+        return candidates.filter { candidate in
+            guard CleanupCatalog.discoveryRuleIDs.contains(candidate.ruleID) else {
+                return true
+            }
+            let candidatePath = candidate.url.standardizedFileURL.path
+            return !targetedCandidates.contains { targeted in
+                pathsOverlap(
+                    candidatePath,
+                    targeted.url.standardizedFileURL.path
+                )
+            }
+        }
+    }
+
+    private nonisolated static func pathsOverlap(_ lhs: String, _ rhs: String) -> Bool {
+        lhs == rhs
+            || rhs.hasPrefix(lhs.hasSuffix("/") ? lhs : lhs + "/")
+            || lhs.hasPrefix(rhs.hasSuffix("/") ? rhs : rhs + "/")
     }
 }
