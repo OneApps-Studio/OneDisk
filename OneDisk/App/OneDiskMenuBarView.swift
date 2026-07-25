@@ -4,6 +4,7 @@ import SwiftUI
 struct OneDiskMenuBarView: View {
     @Environment(\.openWindow) private var openWindow
     @EnvironmentObject private var appModel: AppModel
+    @AppStorage(MenuBarDisplayStyle.storageKey) private var menuBarDisplayStyle = MenuBarDisplayStyle.compact
     @ObservedObject var diskStatus: DiskStatusModel
 
     var body: some View {
@@ -38,6 +39,12 @@ struct OneDiskMenuBarView: View {
         .disabled(appModel.scanState.isScanOperationInProgress)
 
         Divider()
+
+        Picker("Menu Bar Display", selection: $menuBarDisplayStyle) {
+            ForEach(MenuBarDisplayStyle.allCases) { style in
+                Text(style.title).tag(style)
+            }
+        }
 
         SettingsLink {
             Label("Settings…", systemImage: "gearshape")

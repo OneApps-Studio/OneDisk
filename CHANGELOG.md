@@ -2,6 +2,20 @@
 
 All notable OneDisk changes are documented here.
 
+## 0.3.1 — 2026-07-25
+
+### 中文
+
+- 菜单栏默认使用四舍五入的紧凑可用空间，例如 `19G`，减少常驻宽度。
+- 新增紧凑、百分比、详细和仅图标四种菜单栏样式，可从菜单栏菜单或设置中随时切换。
+- 完成菜单栏样式的英语、简体中文、德语、西班牙语、法语和意大利语适配。
+
+### English
+
+- Made a rounded compact free-space value such as `19G` the default menu bar display.
+- Added Compact, Percentage, Detailed, and Icon Only styles, selectable from the menu bar menu or Settings.
+- Localized the new menu bar controls in English, Simplified Chinese, German, Spanish, French, and Italian.
+
 ## 0.3.0 — 2026-07-25
 
 ### 中文

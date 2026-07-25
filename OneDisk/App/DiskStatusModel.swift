@@ -13,8 +13,8 @@ final class DiskStatusModel: ObservableObject {
     @Published private(set) var snapshot = DiskStatusSnapshot.unknown
     private var refreshTask: Task<Void, Never>?
 
-    var menuBarLabel: String {
-        snapshot.available.map(OneDiskFormatters.size) ?? "—"
+    func menuBarText(style: MenuBarDisplayStyle) -> String? {
+        style.text(available: snapshot.available, total: snapshot.total)
     }
 
     var detail: String {

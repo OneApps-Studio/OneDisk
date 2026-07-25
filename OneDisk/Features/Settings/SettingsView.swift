@@ -41,6 +41,7 @@ private struct GeneralSettingsPane: View {
     @AppStorage(ScheduledScanController.intervalHoursKey) private var scheduledScanIntervalHours = 24
     @AppStorage(ScheduledScanController.targetPathKey) private var scheduledScanTargetPath = "/"
     @AppStorage(ScheduledScanController.lastStartedAtKey) private var scheduledScanLastStartedAt = 0.0
+    @AppStorage(MenuBarDisplayStyle.storageKey) private var menuBarDisplayStyle = MenuBarDisplayStyle.compact
     @StateObject private var loginItemController = LoginItemController()
 
     var body: some View {
@@ -103,6 +104,18 @@ private struct GeneralSettingsPane: View {
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
+            }
+
+            Section("Menu Bar") {
+                Picker("Disk space display", selection: $menuBarDisplayStyle) {
+                    ForEach(MenuBarDisplayStyle.allCases) { style in
+                        Text(style.title).tag(style)
+                    }
+                }
+
+                Text("Compact is the default and rounds available space to a short value such as 19G. Percentage shows the share of disk space still available.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
             }
 
             Section("Exclusions") {

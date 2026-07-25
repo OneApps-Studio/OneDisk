@@ -14,6 +14,23 @@ nonisolated enum OneDiskFormatters {
         formatterCache.size(bytes)
     }
 
+    static func roundedSize(_ bytes: Int64, compactUnit: Bool = false) -> String {
+        let magnitude = bytes.magnitude
+        let units: [(divisor: UInt64, standard: String, compact: String)] = [
+            (1_000_000_000_000, "TB", "T"),
+            (1_000_000_000, "GB", "G"),
+            (1_000_000, "MB", "M"),
+            (1_000, "KB", "K"),
+            (1, "B", "B"),
+        ]
+        let unit = units.first { magnitude >= $0.divisor } ?? units[units.count - 1]
+        let value = (Double(bytes) / Double(unit.divisor)).rounded()
+        let number = value.formatted(.number.precision(.fractionLength(0)))
+        return compactUnit
+            ? "\(number)\(unit.compact)"
+            : "\(number) \(unit.standard)"
+    }
+
     static func date(_ date: Date?) -> String {
         guard let date else {
             return "Unknown"
@@ -25,6 +42,12 @@ nonisolated enum OneDiskFormatters {
         guard total > 0 else { return nil }
         return (Double(part) / Double(total))
             .formatted(.percent.precision(.fractionLength(1)))
+    }
+
+    static func roundedPercentage(part: Int64, total: Int64) -> String? {
+        guard total > 0 else { return nil }
+        let value = (Double(part) / Double(total) * 100).rounded()
+        return "\(value.formatted(.number.precision(.fractionLength(0))))%"
     }
 }
 

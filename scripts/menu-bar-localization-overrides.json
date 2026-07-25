@@ -1,0 +1,60 @@
+{
+  "translations": {
+    "Compact": {
+      "de": "Kompakt",
+      "es": "Compacto",
+      "fr": "Compact",
+      "it": "Compatto",
+      "zh-Hans": "紧凑"
+    },
+    "Compact is the default and rounds available space to a short value such as 19G. Percentage shows the share of disk space still available.": {
+      "de": "Kompakt ist die Standardeinstellung und rundet den verfügbaren Speicher auf einen kurzen Wert wie 19G. Prozent zeigt den noch verfügbaren Anteil des Speicherplatzes.",
+      "es": "Compacto es el modo predeterminado y redondea el espacio disponible a un valor corto como 19G. Porcentaje muestra la proporción de disco que aún está disponible.",
+      "fr": "Compact est le mode par défaut et arrondit l’espace disponible à une valeur courte telle que 19G. Pourcentage indique la part d’espace disque encore disponible.",
+      "it": "Compatto è la modalità predefinita e arrotonda lo spazio disponibile a un valore breve come 19G. Percentuale mostra la quota di spazio su disco ancora disponibile.",
+      "zh-Hans": "默认使用紧凑模式，将可用空间四舍五入为 19G 这样的短值；百分比模式显示磁盘剩余空间占比。"
+    },
+    "Detailed": {
+      "de": "Detailliert",
+      "es": "Detallado",
+      "fr": "Détaillé",
+      "it": "Dettagliato",
+      "zh-Hans": "详细"
+    },
+    "Disk space display": {
+      "de": "Speicherplatzanzeige",
+      "es": "Visualización del espacio en disco",
+      "fr": "Affichage de l’espace disque",
+      "it": "Visualizzazione spazio su disco",
+      "zh-Hans": "磁盘空间显示"
+    },
+    "Icon Only": {
+      "de": "Nur Symbol",
+      "es": "Solo icono",
+      "fr": "Icône uniquement",
+      "it": "Solo icona",
+      "zh-Hans": "仅图标"
+    },
+    "Menu Bar": {
+      "de": "Menüleiste",
+      "es": "Barra de menús",
+      "fr": "Barre des menus",
+      "it": "Barra dei menu",
+      "zh-Hans": "菜单栏"
+    },
+    "Menu Bar Display": {
+      "de": "Menüleistenanzeige",
+      "es": "Visualización en la barra de menús",
+      "fr": "Affichage dans la barre des menus",
+      "it": "Visualizzazione barra dei menu",
+      "zh-Hans": "菜单栏显示"
+    },
+    "Percentage": {
+      "de": "Prozent",
+      "es": "Porcentaje",
+      "fr": "Pourcentage",
+      "it": "Percentuale",
+      "zh-Hans": "百分比"
+    }
+  }
+}

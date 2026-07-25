@@ -14,6 +14,7 @@ struct OneDiskApp: App {
     @StateObject private var diskStatus = DiskStatusModel()
     @AppStorage(ScheduledScanController.enabledKey) private var scheduledScanEnabled = false
     @AppStorage(ScheduledScanController.intervalHoursKey) private var scheduledScanIntervalHours = 24
+    @AppStorage(MenuBarDisplayStyle.storageKey) private var menuBarDisplayStyle = MenuBarDisplayStyle.compact
     private let issueReportURL = URL(string: "https://github.com/OneApps-Studio/OneDisk/issues/new/choose")
 
     init() {
@@ -57,9 +58,15 @@ struct OneDiskApp: App {
                 }
         } label: {
             HStack(spacing: 4) {
-                Image(systemName: "internaldrive")
-                Text(diskStatus.menuBarLabel)
+                if menuBarDisplayStyle.showsIcon {
+                    Image(systemName: "internaldrive")
+                }
+                if let text = diskStatus.menuBarText(style: menuBarDisplayStyle) {
+                    Text(text)
+                        .monospacedDigit()
+                }
             }
+            .accessibilityLabel(diskStatus.detail)
             .task {
                 diskStatus.start()
             }

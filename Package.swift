@@ -39,6 +39,7 @@ let package = Package(
                 "Models/GrowthNodeRecord.swift",
                 "Models/GrowthRecordComparison.swift",
                 "Models/GrowthSnapshotRecord.swift",
+                "Models/MenuBarDisplayStyle.swift",
                 "Models/ScanProgress.swift",
                 "Models/ScanSnapshot.swift",
                 "Models/ScanTarget.swift",

@@ -34,4 +34,43 @@ final class FileSizeFormatterTests: XCTestCase {
         // allocated-vs-logical accounting); the formatter reports the raw ratio.
         XCTAssertEqual(OneDiskFormatters.percentage(part: 3, total: 2), "150.0%")
     }
+
+    func testRoundedSizeUsesWholeDecimalUnits() {
+        XCTAssertEqual(OneDiskFormatters.roundedSize(19_170_000_000), "19 GB")
+        XCTAssertEqual(
+            OneDiskFormatters.roundedSize(19_500_000_000, compactUnit: true),
+            "20G"
+        )
+        XCTAssertEqual(OneDiskFormatters.roundedSize(842_000_000), "842 MB")
+    }
+
+    func testRoundedPercentageUsesWholePercent() {
+        XCTAssertEqual(
+            OneDiskFormatters.roundedPercentage(
+                part: 19_170_000_000,
+                total: 494_380_000_000
+            ),
+            "4%"
+        )
+        XCTAssertNil(OneDiskFormatters.roundedPercentage(part: 1, total: 0))
+    }
+
+    func testMenuBarDisplayStylesStayCompactAndExplicit() {
+        let available: Int64 = 19_170_000_000
+        let total: Int64 = 494_380_000_000
+
+        XCTAssertEqual(
+            MenuBarDisplayStyle.compact.text(available: available, total: total),
+            "19G"
+        )
+        XCTAssertEqual(
+            MenuBarDisplayStyle.percentage.text(available: available, total: total),
+            "4%"
+        )
+        XCTAssertEqual(
+            MenuBarDisplayStyle.detailed.text(available: available, total: total),
+            OneDiskFormatters.size(available)
+        )
+        XCTAssertNil(MenuBarDisplayStyle.iconOnly.text(available: available, total: total))
+    }
 }
