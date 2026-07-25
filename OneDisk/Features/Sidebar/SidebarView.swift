@@ -32,10 +32,12 @@ struct SidebarView: View {
                 if !volumeRows.isEmpty {
                     Section("Disks") {
                         ForEach(volumeRows) { row in
+                            let isActive = model.activeTargetID == row.id
                             SidebarTargetButton(
                                 target: row.target,
                                 subtitle: row.subtitle,
-                                isActive: model.activeTargetID == row.id,
+                                isActive: isActive,
+                                scanProgress: activeScanProgress(isActive: isActive),
                                 select: {
                                     appModel.workspaceMode = .storage
                                     actions.selectTargetAfterViewUpdate(row.id)
@@ -49,10 +51,12 @@ struct SidebarView: View {
                 if !model.recentScanTargetRows.isEmpty {
                     Section("Recent Scans") {
                         ForEach(model.recentScanTargetRows) { row in
+                            let isActive = model.activeTargetID == row.id
                             SidebarTargetButton(
                                 target: row.target,
                                 subtitle: row.subtitle,
-                                isActive: model.activeTargetID == row.id,
+                                isActive: isActive,
+                                scanProgress: activeScanProgress(isActive: isActive),
                                 select: {
                                     appModel.workspaceMode = .storage
                                     actions.selectTargetAfterViewUpdate(row.id)
@@ -85,6 +89,11 @@ struct SidebarView: View {
 
     private var volumeRows: [SidebarTargetDisplay] {
         model.smartTargetRows.filter { $0.target.kind == .volume }
+    }
+
+    private func activeScanProgress(isActive: Bool) -> ScanProgressState? {
+        guard isActive, scanState.isScanOperationInProgress else { return nil }
+        return scanState.progress
     }
 
     private func addDroppedPayloadsToDiscardPile(_ payloads: [DiscardPileDragPayload]) -> Bool {
@@ -278,6 +287,7 @@ private struct SidebarTargetButton: View {
     let target: ScanTarget
     let subtitle: String
     let isActive: Bool
+    let scanProgress: ScanProgressState?
     let select: () -> Void
     let revealInFinder: () -> Void
     let removeFromRecentScans: (() -> Void)?
@@ -286,6 +296,7 @@ private struct SidebarTargetButton: View {
         target: ScanTarget,
         subtitle: String,
         isActive: Bool,
+        scanProgress: ScanProgressState? = nil,
         select: @escaping () -> Void,
         revealInFinder: @escaping () -> Void,
         removeFromRecentScans: (() -> Void)? = nil
@@ -293,6 +304,7 @@ private struct SidebarTargetButton: View {
         self.target = target
         self.subtitle = subtitle
         self.isActive = isActive
+        self.scanProgress = scanProgress
         self.select = select
         self.revealInFinder = revealInFinder
         self.removeFromRecentScans = removeFromRecentScans
@@ -312,7 +324,9 @@ private struct SidebarTargetButton: View {
 
                     Spacer(minLength: 0)
 
-                    if isActive {
+                    if let scanProgress {
+                        SidebarScanProgressIndicator(progress: scanProgress)
+                    } else if isActive {
                         Image(systemName: "checkmark.circle.fill")
                             .foregroundStyle(Color.accentColor)
                             .accessibilityLabel("Current scan")
@@ -337,5 +351,36 @@ private struct SidebarTargetButton: View {
             }
         }
         .help(target.url.path)
+    }
+}
+
+private struct SidebarScanProgressIndicator: View {
+    @ObservedObject var progress: ScanProgressState
+
+    var body: some View {
+        if progress.executionMode == .preparingIncremental {
+            ProgressView()
+                .controlSize(.mini)
+                .accessibilityLabel("Preparing scan")
+        } else {
+            let percentage = progress.metrics.progressPercentage
+            HStack(spacing: 5) {
+                ProgressView(value: progress.metrics.progressFraction, total: 1)
+                    .controlSize(.mini)
+                    .frame(width: 34)
+                Text(verbatim: "\(percentage)%")
+                    .font(.caption2.monospacedDigit().weight(.semibold))
+                    .foregroundStyle(.secondary)
+                    .contentTransition(.numericText())
+            }
+            .accessibilityElement(children: .combine)
+            .accessibilityLabel("Scan progress")
+            .accessibilityValue(
+                Text(
+                    Double(percentage) / 100,
+                    format: .percent.precision(.fractionLength(0))
+                )
+            )
+        }
     }
 }

@@ -189,25 +189,11 @@ struct GrowthOverviewWorkspaceView: View {
     }
 
     private var activeScanBanner: some View {
-        HStack(spacing: 12) {
-            ProgressView(value: scanState.progress.metrics.progressFraction)
-                .frame(width: 150)
-            VStack(alignment: .leading, spacing: 2) {
-                Text("Updating Growth Baseline")
-                    .font(.subheadline.weight(.semibold))
-                Text(scanState.progress.metrics.currentPath)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(1)
-                    .truncationMode(.middle)
-            }
-            Spacer()
-            Button("Stop") {
-                actions.stopScan()
-            }
-        }
-        .padding(13)
-        .background(Color.accentColor.opacity(0.08), in: .rect(cornerRadius: 12))
+        ScanActivityCard(
+            progress: scanState.progress,
+            selectedTarget: scanState.selectedTarget,
+            stopScan: actions.stopScan
+        )
     }
 
     private func baselineReadyCard(_ history: GrowthTargetHistory) -> some View {
@@ -460,7 +446,8 @@ private struct GrowthTimelineCard: View {
 
                 AreaMark(
                     x: .value("Date", record.scannedAt),
-                    y: .value("Used Space", chartValue(record))
+                    yStart: .value("Used Space", chartDomain.lowerBound),
+                    yEnd: .value("Used Space", chartValue(record))
                 )
                 .foregroundStyle(
                     .linearGradient(
@@ -476,6 +463,9 @@ private struct GrowthTimelineCard: View {
                 )
                 .symbolSize(record.id == selectedAfterID ? 70 : 35)
                 .foregroundStyle(record.id == selectedAfterID ? Color.accentColor : Color.secondary)
+            }
+            .chartPlotStyle { plotArea in
+                plotArea.clipped()
             }
             .chartYAxis {
                 AxisMarks(position: .leading) { value in

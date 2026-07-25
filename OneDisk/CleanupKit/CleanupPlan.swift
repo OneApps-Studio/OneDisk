@@ -63,6 +63,17 @@ nonisolated struct CleanupScanIssue: Identifiable, Hashable, Sendable {
     let message: String
 }
 
+nonisolated struct CleanupScanProgress: Equatable, Sendable {
+    let completedRuleCount: Int
+    let totalRuleCount: Int
+    let latestRuleTitle: String?
+
+    var fractionCompleted: Double {
+        guard totalRuleCount > 0 else { return 0 }
+        return min(max(Double(completedRuleCount) / Double(totalRuleCount), 0), 1)
+    }
+}
+
 nonisolated struct CleanupScanReport: Sendable {
     let scannedAt: Date
     let candidates: [CleanupCandidate]

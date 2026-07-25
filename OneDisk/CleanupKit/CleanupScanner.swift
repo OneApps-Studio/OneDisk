@@ -19,6 +19,7 @@ actor CleanupScanner {
     }
 
     private struct RuleScanResult: Sendable {
+        let ruleTitle: String
         let candidates: [CleanupCandidate]
         let issues: [CleanupScanIssue]
     }
@@ -37,9 +38,17 @@ actor CleanupScanner {
     func scan(
         rules: [CleanupRule] = CleanupCatalog.rules,
         homeDirectory: URL = FileManager.default.homeDirectoryForCurrentUser,
-        now: Date = .now
+        now: Date = .now,
+        progressHandler: (@Sendable (CleanupScanProgress) async -> Void)? = nil
     ) async throws -> CleanupScanReport {
         let measuredRules = rules.filter { $0.risk != .protected }
+        await progressHandler?(
+            CleanupScanProgress(
+                completedRuleCount: 0,
+                totalRuleCount: measuredRules.count,
+                latestRuleTitle: nil
+            )
+        )
         let workerLimit = min(max(ProcessInfo.processInfo.activeProcessorCount / 2, 2), 4)
         let safetyGuard = safetyGuard
         let ruleResults = try await withThrowingTaskGroup(
@@ -69,6 +78,13 @@ actor CleanupScanner {
             }
             while let result = try await group.next() {
                 results.append(result)
+                await progressHandler?(
+                    CleanupScanProgress(
+                        completedRuleCount: results.count,
+                        totalRuleCount: measuredRules.count,
+                        latestRuleTitle: result.ruleTitle
+                    )
+                )
                 addNextRule()
             }
             return results
@@ -115,7 +131,7 @@ actor CleanupScanner {
         let rootURL = URL(filePath: rule.resolvedPath(homeDirectory: homeDirectory), directoryHint: .isDirectory)
             .standardizedFileURL
         guard fileManager.fileExists(atPath: rootURL.path) else {
-            return RuleScanResult(candidates: [], issues: [])
+            return RuleScanResult(ruleTitle: rule.title, candidates: [], issues: [])
         }
 
         let candidateURLs: [URL]
@@ -131,6 +147,7 @@ actor CleanupScanner {
                 )
             } catch {
                 return RuleScanResult(
+                    ruleTitle: rule.title,
                     candidates: [],
                     issues: [issue(rule: rule, url: rootURL, error: error)]
                 )
@@ -196,7 +213,11 @@ actor CleanupScanner {
             }
         }
 
-        return RuleScanResult(candidates: candidates, issues: issues)
+        return RuleScanResult(
+            ruleTitle: rule.title,
+            candidates: candidates,
+            issues: issues
+        )
     }
 
     private nonisolated static func allocatedSize(

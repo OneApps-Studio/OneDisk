@@ -101,6 +101,8 @@ struct WorkspaceView: View {
                 LargeFilesWorkspaceView(
                     snapshot: scanState.snapshot,
                     isScanning: scanState.isScanning,
+                    scanProgress: scanState.progress,
+                    selectedTarget: scanState.selectedTarget,
                     startupDiskTarget: startupDiskTarget,
                     actions: actions
                 )

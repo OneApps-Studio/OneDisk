@@ -1,0 +1,95 @@
+{
+  "translations": {
+    "%lld files • %lld folders": {
+      "de": "%1$lld Dateien • %2$lld Ordner",
+      "es": "%1$lld archivos • %2$lld carpetas",
+      "fr": "%1$lld fichiers • %2$lld dossiers",
+      "it": "%1$lld file • %2$lld cartelle",
+      "zh-Hans": "%1$lld 个文件 • %2$lld 个文件夹"
+    },
+    "%lld changed paths": {
+      "de": "%lld geänderte Pfade",
+      "es": "%lld rutas modificadas",
+      "fr": "%lld chemins modifiés",
+      "it": "%lld percorsi modificati",
+      "zh-Hans": "%lld 个变化路径"
+    },
+    "Building an accurate map of files and folders.": {
+      "de": "Eine genaue Übersicht über Dateien und Ordner wird erstellt.",
+      "es": "Creando un mapa preciso de archivos y carpetas.",
+      "fr": "Création d’une carte précise des fichiers et dossiers.",
+      "it": "Creazione di una mappa accurata di file e cartelle.",
+      "zh-Hans": "正在建立准确的文件与文件夹空间图。"
+    },
+    "Checked %lld of %lld cleanup locations": {
+      "de": "%1$lld von %2$lld Bereinigungsorten geprüft",
+      "es": "Se revisaron %1$lld de %2$lld ubicaciones de limpieza",
+      "fr": "%1$lld emplacements de nettoyage vérifiés sur %2$lld",
+      "it": "Controllate %1$lld di %2$lld posizioni di pulizia",
+      "zh-Hans": "已检查 %1$lld / %2$lld 个清理位置"
+    },
+    "Daily Scans Enabled": {
+      "de": "Tägliche Scans aktiviert",
+      "es": "Análisis diarios activados",
+      "fr": "Analyses quotidiennes activées",
+      "it": "Scansioni giornaliere attivate",
+      "zh-Hans": "已启用每日扫描"
+    },
+    "Finishing the scan and assembling results.": {
+      "de": "Scan wird abgeschlossen und die Ergebnisse werden zusammengestellt.",
+      "es": "Finalizando el análisis y preparando los resultados.",
+      "fr": "Finalisation de l’analyse et assemblage des résultats.",
+      "it": "Completamento della scansione e preparazione dei risultati.",
+      "zh-Hans": "正在完成扫描并整理结果。"
+    },
+    "Large-file ranking starts automatically when the scan finishes.": {
+      "de": "Die Rangliste großer Dateien wird nach dem Scan automatisch erstellt.",
+      "es": "La clasificación de archivos grandes comenzará automáticamente al terminar el análisis.",
+      "fr": "Le classement des fichiers volumineux démarrera automatiquement à la fin de l’analyse.",
+      "it": "La classifica dei file di grandi dimensioni verrà creata automaticamente al termine della scansione.",
+      "zh-Hans": "扫描完成后会自动生成大文件排行。"
+    },
+    "Preparing an incremental scan…": {
+      "de": "Inkrementeller Scan wird vorbereitet …",
+      "es": "Preparando un análisis incremental…",
+      "fr": "Préparation d’une analyse incrémentielle…",
+      "it": "Preparazione di una scansione incrementale…",
+      "zh-Hans": "正在准备增量扫描…"
+    },
+    "Preparing scan": {
+      "de": "Scan wird vorbereitet",
+      "es": "Preparando el análisis",
+      "fr": "Préparation de l’analyse",
+      "it": "Preparazione della scansione",
+      "zh-Hans": "正在准备扫描"
+    },
+    "Scan progress": {
+      "de": "Scanfortschritt",
+      "es": "Progreso del análisis",
+      "fr": "Progression de l’analyse",
+      "it": "Avanzamento scansione",
+      "zh-Hans": "扫描进度"
+    },
+    "Storage Analysis": {
+      "de": "Speicheranalyse",
+      "es": "Análisis de almacenamiento",
+      "fr": "Analyse du stockage",
+      "it": "Analisi dello spazio",
+      "zh-Hans": "空间分析"
+    },
+    "Used Space": {
+      "de": "Belegter Speicher",
+      "es": "Espacio usado",
+      "fr": "Espace utilisé",
+      "it": "Spazio utilizzato",
+      "zh-Hans": "已用空间"
+    },
+    "You can continue using OneDisk while this scan runs.": {
+      "de": "OneDisk kann während des Scans weiter verwendet werden.",
+      "es": "Puedes seguir usando OneDisk mientras se realiza el análisis.",
+      "fr": "Vous pouvez continuer à utiliser OneDisk pendant l’analyse.",
+      "it": "Puoi continuare a usare OneDisk durante la scansione.",
+      "zh-Hans": "扫描期间仍可继续使用 OneDisk。"
+    }
+  }
+}

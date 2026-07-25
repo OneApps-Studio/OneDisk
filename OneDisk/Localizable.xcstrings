@@ -697,6 +697,7 @@
       }
     },
     "%lld baselines" : {
+      "comment" : "Number of saved disk-growth baselines.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -730,7 +731,83 @@
         }
       }
     },
+    "%lld changed paths" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld geänderte Pfade"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld rutas modificadas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld chemins modifiés"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld percorsi modificati"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld 个变化路径"
+          }
+        }
+      }
+    },
+    "%lld files • %lld folders" : {
+      "comment" : "Scan progress detail showing visited file and folder counts.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld Dateien • %2$lld Ordner"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld files • %2$lld folders"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld archivos • %2$lld carpetas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld fichiers • %2$lld dossiers"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld file • %2$lld cartelle"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld 个文件 • %2$lld 个文件夹"
+          }
+        }
+      }
+    },
     "%lld items" : {
+      "comment" : "Cleanup category card candidate count.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -907,6 +984,7 @@
       }
     },
     "%lld items, %@" : {
+      "comment" : "Cleanup category card accessibility value.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -941,6 +1019,7 @@
       }
     },
     "%lld large items" : {
+      "comment" : "Count of items in the large-files ranking.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -2677,6 +2756,7 @@
       }
     },
     "Application Caches" : {
+      "comment" : "Cleanup category for general app caches.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -2848,6 +2928,7 @@
       }
     },
     "Apps & Packages" : {
+      "comment" : "Large-file category.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -2985,6 +3066,7 @@
       }
     },
     "Archives & Installers" : {
+      "comment" : "Large-file category.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -3462,6 +3544,7 @@
       }
     },
     "Browser Caches" : {
+      "comment" : "Cleanup category for browser caches.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -3593,6 +3676,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "构建产物、索引和包下载缓存。"
+          }
+        }
+      }
+    },
+    "Building an accurate map of files and folders." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine genaue Übersicht über Dateien und Ordner wird erstellt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Creando un mapa preciso de archivos y carpetas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Création d’une carte précise des fichiers et dossiers."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Creazione di una mappa accurata di file e cartelle."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在建立准确的文件与文件夹空间图。"
           }
         }
       }
@@ -3935,6 +4052,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "检查更新…"
+          }
+        }
+      }
+    },
+    "Checked %lld of %lld cleanup locations" : {
+      "comment" : "Cleanup scan progress showing completed and total rule counts.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld von %2$lld Bereinigungsorten geprüft"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Checked %1$lld of %2$lld cleanup locations"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se revisaron %1$lld de %2$lld ubicaciones de limpieza"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld emplacements de nettoyage vérifiés sur %2$lld"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controllate %1$lld di %2$lld posizioni di pulizia"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已检查 %1$lld / %2$lld 个清理位置"
           }
         }
       }
@@ -6032,6 +6190,7 @@
       }
     },
     "Compact" : {
+      "comment" : "Menu bar disk-space display style.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -7539,6 +7698,40 @@
         }
       }
     },
+    "Daily Scans Enabled" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tägliche Scans aktiviert"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Análisis diarios activados"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analyses quotidiennes activées"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scansioni giornaliere attivate"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已启用每日扫描"
+          }
+        }
+      }
+    },
     "Date" : {
       "localizations" : {
         "de" : {
@@ -7713,6 +7906,7 @@
       }
     },
     "Detailed" : {
+      "comment" : "Menu bar disk-space display style.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -7815,6 +8009,7 @@
       }
     },
     "Developer Artifacts" : {
+      "comment" : "Large-file category.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -7849,6 +8044,7 @@
       }
     },
     "Developer Caches" : {
+      "comment" : "Cleanup category for developer tool caches.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -10781,6 +10977,40 @@
         }
       }
     },
+    "Finishing the scan and assembling results." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scan wird abgeschlossen und die Ergebnisse werden zusammengestellt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finalizando el análisis y preparando los resultados."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finalisation de l’analyse et assemblage des résultats."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Completamento della scansione e preparazione dei risultati."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在完成扫描并整理结果。"
+          }
+        }
+      }
+    },
     "Firefox Cache" : {
       "localizations" : {
         "de" : {
@@ -12018,6 +12248,7 @@
       }
     },
     "Icon Only" : {
+      "comment" : "Menu bar disk-space display style.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -12705,6 +12936,7 @@
       }
     },
     "Large Files" : {
+      "comment" : "Workspace mode for ranking large files.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -12734,6 +12966,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "大文件"
+          }
+        }
+      }
+    },
+    "Large-file ranking starts automatically when the scan finishes." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Rangliste großer Dateien wird nach dem Scan automatisch erstellt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La clasificación de archivos grandes comenzará automáticamente al terminar el análisis."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le classement des fichiers volumineux démarrera automatiquement à la fin de l’analyse."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La classifica dei file di grandi dimensioni verrà creata automaticamente al termine della scansione."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "扫描完成后会自动生成大文件排行。"
           }
         }
       }
@@ -12773,6 +13039,7 @@
       }
     },
     "Largest items in %@" : {
+      "comment" : "Large-files workspace subtitle naming the scanned location.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -18765,6 +19032,7 @@
       }
     },
     "Other Files" : {
+      "comment" : "Large-file category.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -19109,6 +19377,7 @@
       }
     },
     "Percentage" : {
+      "comment" : "Menu bar disk-space display style.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -19346,6 +19615,40 @@
         }
       }
     },
+    "Preparing an incremental scan…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inkrementeller Scan wird vorbereitet …"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preparando un análisis incremental…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Préparation d’une analyse incrémentielle…"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preparazione di una scansione incrementale…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在准备增量扫描…"
+          }
+        }
+      }
+    },
     "Preparing archive" : {
       "comment" : "Progress banner message while preparing an exported snapshot.\nProgress message while preparing a scan archive.",
       "localizations" : {
@@ -19447,6 +19750,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "正在准备文件夹扫描"
+          }
+        }
+      }
+    },
+    "Preparing scan" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scan wird vorbereitet"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preparando el análisis"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Préparation de l’analyse"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preparazione della scansione"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在准备扫描"
           }
         }
       }
@@ -21853,6 +22190,7 @@
       }
     },
     "Scan %@" : {
+      "comment" : "Button that starts a large-file scan of the startup disk.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -22257,6 +22595,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "扫描选项指纹不匹配"
+          }
+        }
+      }
+    },
+    "Scan progress" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scanfortschritt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Progreso del análisis"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Progression de l’analyse"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avanzamento scansione"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "扫描进度"
           }
         }
       }
@@ -23426,6 +23798,7 @@
       }
     },
     "Show all %lld items" : {
+      "comment" : "Expands a cleanup category to reveal every candidate.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -24768,6 +25141,40 @@
         }
       }
     },
+    "Storage Analysis" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Speicheranalyse"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Análisis de almacenamiento"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analyse du stockage"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analisi dello spazio"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "空间分析"
+          }
+        }
+      }
+    },
     "Storage Changes" : {
       "localizations" : {
         "de" : {
@@ -25251,6 +25658,7 @@
       }
     },
     "System Junk" : {
+      "comment" : "Cleanup category for logs and diagnostics.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -27182,6 +27590,40 @@
         }
       }
     },
+    "Used Space" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Belegter Speicher"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Espacio usado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Espace utilisé"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spazio utilizzato"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已用空间"
+          }
+        }
+      }
+    },
     "Validating snapshot contents" : {
       "localizations" : {
         "de" : {
@@ -27217,6 +27659,7 @@
       }
     },
     "Videos" : {
+      "comment" : "Large-file category.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -27828,6 +28271,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yarn 下载缓存"
+          }
+        }
+      }
+    },
+    "You can continue using OneDisk while this scan runs." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OneDisk kann während des Scans weiter verwendet werden."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puedes seguir usando OneDisk mientras se realiza el análisis."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous pouvez continuer à utiliser OneDisk pendant l’analyse."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puoi continuare a usare OneDisk durante la scansione."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "扫描期间仍可继续使用 OneDisk。"
           }
         }
       }

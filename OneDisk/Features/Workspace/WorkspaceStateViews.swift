@@ -43,90 +43,168 @@ struct EmptyWorkspaceState: View {
 
 struct ScanningWorkspaceState: View {
     @ObservedObject var progress: ScanProgressState
-    @StateObject private var throttledItemCounts = ThrottledScanItemCounts()
-    @State private var isFallbackExplanationPresented = false
 
     let selectedTarget: ScanTarget?
     let actions: WorkspaceActions
 
     var body: some View {
-        VStack(spacing: 16) {
-            VStack(spacing: 6) {
-                if isPreparingIncremental {
-                    ProgressView()
-                        .controlSize(.small)
-                        .frame(width: 260)
-                } else {
-                    ProgressView(value: scanProgressFraction, total: 1)
-                        .frame(width: 260)
+        VStack(spacing: 0) {
+            HStack(spacing: 14) {
+                Image(systemName: "internaldrive.fill")
+                    .font(.system(size: 25, weight: .semibold))
+                    .foregroundStyle(Color.accentColor)
+                    .frame(width: 48, height: 48)
+                    .background(
+                        Color.accentColor.opacity(0.11),
+                        in: RoundedRectangle(cornerRadius: 12, style: .continuous)
+                    )
+                    .accessibilityHidden(true)
 
-                    HStack(spacing: 0) {
-                        if isFinalizingScan {
-                            Text("Finishing ")
-                        }
-
-                        ScanProgressNumberText(value: progress.metrics.progressPercentage)
-
-                        Text("%")
-                    }
-                    .font(.caption.monospacedDigit().weight(.semibold))
-                    .foregroundStyle(.secondary)
-                    .accessibilityElement(children: .combine)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("Storage Analysis")
+                        .font(.title2.weight(.semibold))
+                    Text("Building an accurate map of files and folders.")
+                        .foregroundStyle(.secondary)
                 }
+
+                Spacer()
+            }
+            .padding(.horizontal, 24)
+            .padding(.vertical, 18)
+
+            Divider()
+
+            ScrollView {
+                ScanActivityCard(
+                    progress: progress,
+                    selectedTarget: selectedTarget,
+                    stopScan: actions.stopScan
+                )
+                .padding(24)
+                .frame(maxWidth: 860)
+                .frame(maxWidth: .infinity, alignment: .top)
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+    }
+}
+
+struct ScanActivityCard: View {
+    @ObservedObject var progress: ScanProgressState
+    @StateObject private var throttledItemCounts = ThrottledScanItemCounts()
+    @State private var isFallbackExplanationPresented = false
+
+    let selectedTarget: ScanTarget?
+    let stopScan: () -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            HStack(alignment: .center, spacing: 12) {
+                Image(systemName: "waveform.path.ecg")
+                    .font(.title3.weight(.semibold))
+                    .foregroundStyle(Color.accentColor)
+                    .frame(width: 36, height: 36)
+                    .background(
+                        Color.accentColor.opacity(0.1),
+                        in: RoundedRectangle(cornerRadius: 9, style: .continuous)
+                    )
+                    .accessibilityHidden(true)
+
+                VStack(alignment: .leading, spacing: 2) {
+                    HStack(spacing: 6) {
+                        Text(scanTitle)
+                            .font(.headline)
+
+                        if let fallbackCategory {
+                            Button {
+                                isFallbackExplanationPresented.toggle()
+                            } label: {
+                                Image(systemName: "info.circle")
+                                    .foregroundStyle(.secondary)
+                            }
+                            .buttonStyle(.plain)
+                            .help("Why OneDisk is performing a complete scan")
+                            .accessibilityLabel("Why OneDisk is performing a complete scan")
+                            .popover(isPresented: $isFallbackExplanationPresented, arrowEdge: .bottom) {
+                                VStack(alignment: .leading, spacing: 8) {
+                                    Text("Why a complete scan?")
+                                        .font(.headline)
+                                    Text(fallbackCategory.userFacingCause)
+                                    Text("OneDisk is scanning the entire location to ensure accurate results.")
+                                        .foregroundStyle(.secondary)
+                                }
+                                .font(.callout)
+                                .padding(16)
+                                .frame(width: 310, alignment: .leading)
+                            }
+                        }
+                    }
+
+                    Text(scanStageDescription)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+
+                Spacer(minLength: 12)
+
+                if !isPreparingIncremental {
+                    let percentage = progress.metrics.progressPercentage
+                    Text(
+                        Double(percentage) / 100,
+                        format: .percent.precision(.fractionLength(0))
+                    )
+                    .font(.title3.monospacedDigit().weight(.semibold))
+                    .contentTransition(.numericText())
+                    .accessibilityLabel("Scan progress")
+                    .accessibilityValue(
+                        Text(
+                            Double(percentage) / 100,
+                            format: .percent.precision(.fractionLength(0))
+                        )
+                    )
+                }
+
+                Button("Stop Scan", systemImage: "stop.fill") {
+                    stopScan()
+                }
+                .buttonStyle(.bordered)
             }
 
-            HStack(spacing: 6) {
-                Text(scanTitle)
-                    .font(.title3.weight(.semibold))
-
-                if let fallbackCategory {
-                    Button {
-                        isFallbackExplanationPresented.toggle()
-                    } label: {
-                        Image(systemName: "info.circle")
-                            .foregroundStyle(.secondary)
-                    }
-                    .buttonStyle(.plain)
-                    .help("Why OneDisk is performing a complete scan")
-                    .accessibilityLabel("Why OneDisk is performing a complete scan")
-                    .popover(isPresented: $isFallbackExplanationPresented, arrowEdge: .bottom) {
-                        VStack(alignment: .leading, spacing: 8) {
-                            Text("Why a complete scan?")
-                                .font(.headline)
-                            Text(fallbackCategory.userFacingCause)
-                            Text("OneDisk is scanning the entire location to ensure accurate results.")
-                                .foregroundStyle(.secondary)
-                        }
-                        .font(.callout)
-                        .padding(16)
-                        .frame(width: 310, alignment: .leading)
-                    }
-                }
+            if isPreparingIncremental {
+                ProgressView()
+                    .controlSize(.small)
+                    .frame(maxWidth: .infinity)
+            } else {
+                ProgressView(value: progress.metrics.progressFraction, total: 1)
+                    .tint(Color.accentColor)
             }
 
             if !isPreparingIncremental {
-                ScanCurrentPathText(
-                    path: progress.metrics.currentPath,
-                    isFinalizing: isFinalizingScan
-                )
+                HStack(alignment: .firstTextBaseline, spacing: 12) {
+                    ScanCurrentPathText(
+                        path: progress.metrics.currentPath,
+                        isFinalizing: progress.metrics.isFinalizing
+                    )
+                    .frame(maxWidth: .infinity, alignment: .leading)
 
-                HStack(spacing: 0) {
-                    ScanProgressNumberText(value: throttledItemCounts.counts.filesVisited)
-                    Text(" files, ")
-                    ScanProgressNumberText(value: throttledItemCounts.counts.directoriesVisited)
-                    Text(" folders")
+                    Text(
+                        String(
+                            localized: "\(throttledItemCounts.counts.filesVisited) files • \(throttledItemCounts.counts.directoriesVisited) folders",
+                            comment: "Scan progress detail showing visited file and folder counts."
+                        )
+                    )
+                    .font(.caption.monospacedDigit())
+                    .foregroundStyle(.secondary)
+                    .fixedSize()
                 }
-                .font(.caption.monospacedDigit())
-                .foregroundStyle(.secondary)
-                .accessibilityElement(children: .combine)
-            }
-
-            Button("Stop Scan") {
-                actions.stopScan()
             }
         }
-        .padding(40)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .padding(16)
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .overlay {
+            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                .stroke(Color.accentColor.opacity(0.18))
+        }
         .onAppear {
             throttledItemCounts.bind(to: progress)
         }
@@ -138,14 +216,6 @@ struct ScanningWorkspaceState: View {
                 throttledItemCounts.bind(to: progress)
             }
         }
-    }
-
-    private var isFinalizingScan: Bool {
-        progress.metrics.isFinalizing
-    }
-
-    private var scanProgressFraction: Double {
-        progress.metrics.progressFraction
     }
 
     private var scanTitle: String {
@@ -172,6 +242,16 @@ struct ScanningWorkspaceState: View {
                 comment: "Progress title showing the current scan target."
             )
         }
+    }
+
+    private var scanStageDescription: String {
+        if isPreparingIncremental {
+            return String(localized: "Preparing an incremental scan…")
+        }
+        if progress.metrics.isFinalizing {
+            return String(localized: "Finishing the scan and assembling results.")
+        }
+        return String(localized: "You can continue using OneDisk while this scan runs.")
     }
 
     private var isPreparingIncremental: Bool {
@@ -346,19 +426,19 @@ private struct ScanCurrentPathText: View {
     var body: some View {
         Text(path)
             .foregroundStyle(.secondary)
-            .multilineTextAlignment(.center)
-            .lineLimit(2, reservesSpace: true)
+            .multilineTextAlignment(.leading)
+            .lineLimit(1)
             .truncationMode(.middle)
-            .frame(maxWidth: 540)
+            .frame(maxWidth: 540, alignment: .leading)
             .overlay {
                 if shouldShimmer {
                     ShimmeringTextHighlight(
                         text: path,
-                        lineLimit: 2,
-                        reservesSpace: true,
-                        multilineTextAlignment: .center,
+                        lineLimit: 1,
+                        reservesSpace: false,
+                        multilineTextAlignment: .leading,
                         truncationMode: .middle,
-                        frameAlignment: .center
+                        frameAlignment: .leading
                     )
                 }
             }
@@ -392,15 +472,5 @@ private final class ThrottledScanItemCounts: ObservableObject {
     func cancel() {
         cancellable?.cancel()
         cancellable = nil
-    }
-}
-
-private struct ScanProgressNumberText: View {
-    let value: Int
-
-    var body: some View {
-        Text(value.formatted(.number))
-            .contentTransition(.numericText(value: Double(value)))
-            .animation(.easeOut(duration: 0.2), value: value)
     }
 }

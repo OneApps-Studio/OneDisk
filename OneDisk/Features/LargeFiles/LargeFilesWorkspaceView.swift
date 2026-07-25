@@ -3,6 +3,8 @@ import SwiftUI
 struct LargeFilesWorkspaceView: View {
     let snapshot: ScanSnapshot?
     let isScanning: Bool
+    @ObservedObject var scanProgress: ScanProgressState
+    let selectedTarget: ScanTarget?
     let startupDiskTarget: ScanTarget?
     let actions: WorkspaceActions
 
@@ -20,6 +22,7 @@ struct LargeFilesWorkspaceView: View {
         .task(id: analysisRequestID) {
             await refreshRecords()
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
     }
 
     private var header: some View {
@@ -111,15 +114,24 @@ struct LargeFilesWorkspaceView: View {
     @ViewBuilder
     private var content: some View {
         if isScanning {
-            ContentUnavailableView {
-                ProgressView()
-                    .controlSize(.large)
-            } description: {
-                Text("Scanning files… Large-file results will appear when the scan finishes.")
-            } actions: {
-                Button("Stop Scan", systemImage: "stop.fill") {
-                    actions.stopScan()
+            ScrollView {
+                VStack(alignment: .leading, spacing: 14) {
+                    ScanActivityCard(
+                        progress: scanProgress,
+                        selectedTarget: selectedTarget,
+                        stopScan: actions.stopScan
+                    )
+
+                    Label(
+                        "Large-file ranking starts automatically when the scan finishes.",
+                        systemImage: "info.circle"
+                    )
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
                 }
+                .padding(24)
+                .frame(maxWidth: 860)
+                .frame(maxWidth: .infinity, alignment: .top)
             }
         } else if snapshot == nil {
             emptyScanState

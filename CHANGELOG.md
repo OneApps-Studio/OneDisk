@@ -2,6 +2,26 @@
 
 All notable OneDisk changes are documented here.
 
+## 0.4.1 — 2026-07-25
+
+### 中文
+
+- 修复大文件扫描页标题与加载状态垂直居中的布局问题，页面标题现在稳定显示在内容顶部。
+- 修复增长趋势图的面积填充使用零点基线时越过图表边界、覆盖下方页面内容的问题。
+- 空间占用、大文件和增长页统一使用实时扫描进度卡，显示百分比、当前路径、文件数、文件夹数和停止入口。
+- 扫描中的磁盘在侧边栏同步显示紧凑进度，切换工作区后仍能持续跟踪同一个任务。
+- 清理扫描改为按规则位置显示真实进度、已检查数量与当前项目，不再只显示不定进度动画。
+- 补充六种语言翻译、进度回调自动化测试，以及四个主要扫描场景的运行时界面审计。
+
+### English
+
+- Fixed the Large Files scan layout so its title and loading state stay pinned to the top instead of drifting into the vertical center.
+- Fixed the Growth area chart overflowing its plot and tinting the content below when a narrowed Y-axis excluded the zero baseline.
+- Added a shared live scan card across Storage, Large Files, and Growth with percentage, current path, file and folder counts, and a stop action.
+- Added compact synchronized progress to the active disk in the sidebar, keeping the same scan visible while switching workspaces.
+- Replaced Cleanup's indeterminate wait state with real rule-level progress, checked-location counts, and the current item.
+- Added six-language translations, progress callback tests, and runtime UI evidence for all four primary scan experiences.
+
 ## 0.4.0 — 2026-07-25
 
 ### 中文

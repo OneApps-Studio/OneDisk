@@ -16,6 +16,7 @@ final class CleanupCoordinator: ObservableObject {
     @Published private(set) var receipt: CleanupExecutionReceipt?
     @Published private(set) var errorMessage: String?
     @Published private(set) var blockedCandidateIDs = Set<CleanupCandidate.ID>()
+    @Published private(set) var scanProgress: CleanupScanProgress?
     @Published var selectedCandidateIDs = Set<CleanupCandidate.ID>()
 
     private let scanner: CleanupScanner
@@ -63,22 +64,28 @@ final class CleanupCoordinator: ObservableObject {
     func scan() {
         operationTask?.cancel()
         phase = .scanning
+        scanProgress = nil
         errorMessage = nil
         operationTask = Task { [weak self] in
             guard let self else { return }
             do {
-                let report = try await scanner.scan()
+                let report = try await scanner.scan { [weak self] progress in
+                    await self?.publishScanProgress(progress)
+                }
                 guard !Task.isCancelled else { return }
                 self.report = report
                 self.applyDefaultSelection(for: report)
                 self.phase = .ready
+                self.scanProgress = nil
                 self.operationTask = nil
             } catch is CancellationError {
                 self.phase = self.report == nil ? .idle : .ready
+                self.scanProgress = nil
                 self.operationTask = nil
             } catch {
                 self.errorMessage = error.localizedDescription
                 self.phase = self.report == nil ? .idle : .ready
+                self.scanProgress = nil
                 self.operationTask = nil
             }
         }
@@ -127,6 +134,7 @@ final class CleanupCoordinator: ObservableObject {
         operationTask?.cancel()
         operationTask = nil
         phase = report == nil ? .idle : .ready
+        scanProgress = nil
     }
 
     func setSelected(_ isSelected: Bool, candidateID: CleanupCandidate.ID) {
@@ -194,5 +202,10 @@ final class CleanupCoordinator: ObservableObject {
                 }
                 .map(\.id)
         )
+    }
+
+    private func publishScanProgress(_ progress: CleanupScanProgress) {
+        guard phase == .scanning else { return }
+        scanProgress = progress
     }
 }

@@ -468,10 +468,63 @@ private struct CleanupDashboardView: View {
     }
 
     private var scanningCard: some View {
-        statusCard(
-            title: String(localized: "Finding safe cleanup candidates…"),
-            subtitle: String(localized: "Measuring only known cache locations without scanning personal folders.")
-        )
+        VStack(alignment: .leading, spacing: 14) {
+            HStack(spacing: 12) {
+                Image(systemName: "sparkles")
+                    .font(.title3.weight(.semibold))
+                    .foregroundStyle(.green)
+                    .frame(width: 36, height: 36)
+                    .background(.green.opacity(0.1), in: RoundedRectangle(cornerRadius: 9))
+                    .accessibilityHidden(true)
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Finding safe cleanup candidates…")
+                        .font(.headline)
+                    Text("Measuring only known cache locations without scanning personal folders.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+
+                Spacer()
+
+                if let progress = coordinator.scanProgress {
+                    Text(progress.fractionCompleted, format: .percent.precision(.fractionLength(0)))
+                        .font(.title3.monospacedDigit().weight(.semibold))
+                        .contentTransition(.numericText())
+                }
+            }
+
+            if let progress = coordinator.scanProgress {
+                ProgressView(value: progress.fractionCompleted, total: 1)
+                    .tint(.green)
+
+                HStack {
+                    Text(
+                        String(
+                            localized: "Checked \(progress.completedRuleCount) of \(progress.totalRuleCount) cleanup locations",
+                            comment: "Cleanup scan progress showing completed and total rule counts."
+                        )
+                    )
+                    if let latestRuleTitle = progress.latestRuleTitle {
+                        Spacer()
+                        Text(latestRuleTitle)
+                            .lineLimit(1)
+                    }
+                }
+                .font(.caption)
+                .foregroundStyle(.secondary)
+            } else {
+                ProgressView()
+                    .controlSize(.small)
+            }
+        }
+        .padding(16)
+        .frame(maxWidth: .infinity)
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .overlay {
+            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                .stroke(.green.opacity(0.2))
+        }
     }
 
     private var cleaningCard: some View {

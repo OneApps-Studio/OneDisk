@@ -3,6 +3,52 @@ import XCTest
 @testable import OneDiskCore
 
 final class CleanupScannerTests: XCTestCase {
+    func testScanReportsRuleLevelProgressFromStartToCompletion() async throws {
+        let fixture = try TemporaryCleanupFixture()
+        defer { fixture.remove() }
+        let first = fixture.root.appending(path: "first", directoryHint: .isDirectory)
+        let second = fixture.root.appending(path: "second", directoryHint: .isDirectory)
+        try FileManager.default.createDirectory(at: first, withIntermediateDirectories: true)
+        try FileManager.default.createDirectory(at: second, withIntermediateDirectories: true)
+
+        let progressRecorder = CleanupProgressRecorder()
+        _ = try await CleanupScanner().scan(
+            rules: [
+                CleanupRule(
+                    id: "first",
+                    title: "First",
+                    pathTemplate: "~/first",
+                    risk: .regenerable,
+                    scope: .exact,
+                    minimumAgeDays: nil,
+                    explanation: "Test data",
+                    blockedProcessNames: []
+                ),
+                CleanupRule(
+                    id: "second",
+                    title: "Second",
+                    pathTemplate: "~/second",
+                    risk: .reviewRequired,
+                    scope: .exact,
+                    minimumAgeDays: nil,
+                    explanation: "Test data",
+                    blockedProcessNames: []
+                ),
+            ],
+            homeDirectory: fixture.root,
+            progressHandler: { progress in
+                await progressRecorder.append(progress)
+            }
+        )
+
+        let updates = await progressRecorder.updates
+        XCTAssertEqual(updates.first?.completedRuleCount, 0)
+        XCTAssertEqual(updates.first?.totalRuleCount, 2)
+        XCTAssertEqual(updates.last?.completedRuleCount, 2)
+        XCTAssertEqual(updates.last?.fractionCompleted, 1)
+        XCTAssertEqual(Set(updates.compactMap(\.latestRuleTitle)), ["First", "Second"])
+    }
+
     func testExactRuleMeasuresKnownCacheWithoutScanningHome() async throws {
         let fixture = try TemporaryCleanupFixture()
         defer { fixture.remove() }
@@ -170,6 +216,14 @@ final class CleanupScannerTests: XCTestCase {
 
         XCTAssertTrue(report.candidates.isEmpty)
         XCTAssertEqual(report.issues.count, 1)
+    }
+}
+
+private actor CleanupProgressRecorder {
+    private(set) var updates: [CleanupScanProgress] = []
+
+    func append(_ progress: CleanupScanProgress) {
+        updates.append(progress)
     }
 }
 
